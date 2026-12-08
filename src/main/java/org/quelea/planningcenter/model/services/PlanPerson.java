@@ -50,7 +50,7 @@ public class PlanPerson extends BaseModel {
     private Person person;
     @Relationship("plan")
     private Plan plan;
-    @Relationship("schedule_by")
+    @Relationship("scheduled_by")
     private Person scheduledBy;
     @Relationship("service_type")
     private ServiceType serviceType;

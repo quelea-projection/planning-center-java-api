@@ -25,8 +25,8 @@ public class Person extends BaseModel {
     private String nameSuffix;
     @JsonProperty("updated_at")
     private LocalDateTime updatedAt;
-    private LocalDateTime anniversary;
-    private LocalDateTime birthdate;
+    private java.time.LocalDate anniversary;
+    private java.time.LocalDate birthdate;
     @JsonProperty("given_name")
     private String givenName;
     @JsonProperty("middle_name")

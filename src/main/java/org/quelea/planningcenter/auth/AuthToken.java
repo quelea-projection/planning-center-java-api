@@ -23,7 +23,7 @@ public class AuthToken {
         this.token = new RefreshToken(refreshToken);
     }
 
-    public Optional<String> getCurrentAccessToken() {
+    public synchronized Optional<String> getCurrentAccessToken() {
         if (!token.toAccessToken().isTokenValid()) {
             token = TOKEN_CLIENT.getNewRefreshToken(clientDetails, token);
             if (refreshTokenUpdater != null && token.getRefreshToken()!=null) {

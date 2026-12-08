@@ -17,8 +17,6 @@ public class AccessToken {
     private long createdAt;
 
     public boolean isTokenValid() {
-        return LocalDateTime.ofInstant(Instant.ofEpochSecond(createdAt), ZoneOffset.UTC)
-                .plusSeconds(getExpiresInSeconds()-30)
-                .isAfter(LocalDateTime.now());
+        return Instant.ofEpochSecond(createdAt).plusSeconds(getExpiresInSeconds() - 30).isAfter(Instant.now());
     }
 }

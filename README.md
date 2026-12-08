@@ -43,3 +43,7 @@ Basic "getting started" example:
             e.printStackTrace();
         }
     }
+
+Collection service `get(Map<String, String>)` overloads accept Planning Center query parameters, including `per_page` and `offset`. Responses represent a single page; request subsequent offsets until all records are retrieved. The plans overload retains its default includes; callers may also supply their own query parameters.
+
+Person birthdates and anniversaries use `LocalDate`, and time preference days use `Integer`, matching the API. These types differ from earlier releases.

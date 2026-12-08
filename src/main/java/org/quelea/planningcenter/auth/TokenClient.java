@@ -15,6 +15,13 @@ import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKN
 
 public class TokenClient {
 
+    private final String tokenUrl;
+    private final OkHttpClient client;
+
+    public TokenClient() { this("https://api.planningcenteronline.com/oauth/token", new OkHttpClient()); }
+
+    TokenClient(String tokenUrl, OkHttpClient client) { this.tokenUrl = tokenUrl; this.client = client; }
+
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
             .configure(FAIL_ON_UNKNOWN_PROPERTIES, false)
             .enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
@@ -44,14 +51,21 @@ public class TokenClient {
 
     private RefreshToken makeRequest(RequestBody formBody) {
         Request request = new Request.Builder()
-                .url("https://api.planningcenteronline.com/oauth/token")
+                .url(tokenUrl)
                 .post(formBody)
                 .build();
 
-        Call call = new OkHttpClient().newCall(request);
+        Call call = client.newCall(request);
 
-        try {
-            return OBJECT_MAPPER.readValue(Objects.requireNonNull(call.execute().body()).charStream(), RefreshToken.class);
+        try (okhttp3.Response response = call.execute()) {
+            if (!response.isSuccessful() || response.body() == null) {
+                throw new IOException("Token request failed with HTTP " + response.code());
+            }
+            RefreshToken result = OBJECT_MAPPER.readValue(response.body().charStream(), RefreshToken.class);
+            if (result.getAccessToken() == null || result.getRefreshToken() == null || result.getExpiresInSeconds() <= 0) {
+                throw new IOException("Token response is missing required fields");
+            }
+            return result;
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }

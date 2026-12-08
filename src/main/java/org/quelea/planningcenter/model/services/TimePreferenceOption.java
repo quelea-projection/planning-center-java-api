@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 public class TimePreferenceOption extends BaseModel {
 
     @JsonProperty("day_of_week")
-    private String dayOfWeek;
+    private Integer dayOfWeek;
     @JsonProperty("created_at")
     private LocalDateTime createdAt;
     @JsonProperty("updated_at")

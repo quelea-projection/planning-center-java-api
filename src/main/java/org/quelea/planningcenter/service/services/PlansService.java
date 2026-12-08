@@ -13,6 +13,6 @@ public interface PlansService {
     @GET("?include=contributors,my_schedules,plan_times,series")
     Call<JSONAPIDocument<List<Plan>>> get();
 
-    @GET(".")
+    @GET("?include=contributors,my_schedules,plan_times,series")
     Call<JSONAPIDocument<List<Plan>>> get(@QueryMap Map<String, String> paramsMap);
 }
