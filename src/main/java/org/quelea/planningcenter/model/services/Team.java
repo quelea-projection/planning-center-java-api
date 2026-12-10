@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -22,11 +22,11 @@ public class Team extends BaseModel {
     @JsonProperty("default_prepare_notifications")
     private boolean defaultPrepareNotifications;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     @JsonProperty("archived_at")
-    private LocalDateTime archivedAt;
+    private Instant archivedAt;
     @JsonProperty("assigned_directly")
     private boolean assignedDirectly;
     @JsonProperty("last_plan_from")

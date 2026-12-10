@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -15,9 +15,9 @@ import java.util.List;
 public class Media extends BaseModel {
 
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private String themes;
     private String title;
     @JsonProperty("thumbnail_file_name")
@@ -27,7 +27,7 @@ public class Media extends BaseModel {
     @JsonProperty("thumbnail_file_size")
     private int thumbnailFileSize;
     @JsonProperty("thumbnail_updated_at")
-    private LocalDateTime thumbnailUpdatedAt;
+    private Instant thumbnailUpdatedAt;
     @JsonProperty("preview_file_name")
     private String previewFileName;
     @JsonProperty("preview_content_type")
@@ -35,7 +35,7 @@ public class Media extends BaseModel {
     @JsonProperty("preview_file_size")
     private int previewFileSize;
     @JsonProperty("preview_updated_at")
-    private LocalDateTime previewUpdatedAt;
+    private Instant previewUpdatedAt;
     private int length;
     @JsonProperty("media_type")
     private String mediaType;

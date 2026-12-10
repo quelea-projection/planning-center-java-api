@@ -55,4 +55,11 @@ class ServicesIntegrationTest {
         String item = services.serviceType("12").plan("34").item("56").api().get().request().url().toString();
         assertTrue(item.endsWith("/services/v2/service_types/12/plans/34/items/56/"));
     }
+    @Test void compoundResponsePopulatesPlanTimes() {
+        String json = "{\"data\":{\"type\":\"Plan\",\"id\":\"1\",\"attributes\":{},\"relationships\":{\"plan_times\":{\"data\":[{\"type\":\"PlanTime\",\"id\":\"2\"}]}}},\"included\":[{\"type\":\"PlanTime\",\"id\":\"2\",\"attributes\":{\"name\":\"Sunday\",\"starts_at\":\"2024-01-01T12:00:00Z\"}}]}";
+        com.github.jasminb.jsonapi.ResourceConverter converter = new com.github.jasminb.jsonapi.ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class, PlanTime.class, Team.class, Person.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, AttachmentType.class, TimePreferenceOption.class, PlanPerson.class);
+        Plan plan = converter.readDocument(json.getBytes(StandardCharsets.UTF_8), Plan.class).get();
+        assertEquals("Sunday", plan.getPlanTimes().get(0).getName());
+        assertEquals(java.time.Instant.parse("2024-01-01T12:00:00Z"), plan.getPlanTimes().get(0).getStartsAt());
+    }
 }

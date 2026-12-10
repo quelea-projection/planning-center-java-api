@@ -8,11 +8,11 @@ This is a Java implementation of the planning center API (v2). It's written to b
     <dependency>
     	<groupId>org.quelea</groupId>
     	<artifactId>planning-center</artifactId>
-    	<version>0.2</version>
+        <version>0.3.1</version>
     </dependency>
 
 ### Gradle
-    Compile 'org.quelea:planning-center:0.2'
+    implementation 'org.quelea:planning-center:0.3.1'
 
 At present only a subset of the "services" API is implemented, as that's all Quelea needs. We're more than happy to accept PR's for expanding this, however.
 
@@ -28,7 +28,7 @@ Basic "getting started" example:
             .build()
             .listenLocally(Duration.ofSeconds(10), Main::openBrowser)
             .get()
-            .withRefreshTokenUpdater(t -> System.out.println("New refresh token: " + t));
+            .withRefreshTokenUpdater(t -> secureTokenStore.save(t)); // Persist securely; propagate storage errors
 
     PlanningCenterClient client = new PlanningCenterClient(token);
 
@@ -44,6 +44,20 @@ Basic "getting started" example:
         }
     }
 
-Collection service `get(Map<String, String>)` overloads accept Planning Center query parameters, including `per_page` and `offset`. Responses represent a single page; request subsequent offsets until all records are retrieved. The plans overload retains its default includes; callers may also supply their own query parameters.
+Collection service `get(Map<String, String>)` overloads accept Planning Center query parameters, including `per_page` and `offset`. Responses represent a single page; request subsequent offsets until all records are retrieved. The collection overloads retain default includes unless the map supplies its own `include` value.
 
-Person birthdates and anniversaries use `LocalDate`, and time preference days use `Integer`, matching the API. These types differ from earlier releases.
+Person birthdates and anniversaries use `LocalDate`, and time preference days use `Integer`, matching the API. API timestamps use `Instant`, and attachment page order uses `String`. These types differ from earlier releases.
+
+## Releasing
+
+The published artifact is `org.quelea:planning-center`. Building and testing require JDK 17 or later; the library is compiled targeting Java 8. Before releasing, verify runtime compatibility with the Java versions you support.
+
+1. Choose an unpublished version, update `pom.xml` and the dependency examples above, and commit the release changes. Central releases are immutable.
+2. Run `mvn clean verify` and inspect the generated main, sources and Javadoc JARs.
+3. Configure a Sonatype Central Portal user token in Maven's `settings.xml` under server ID `central`, ensure the account can publish the `org.quelea` namespace, and configure GPG with an available signing key and published public key. Keep credentials and the private key outside the repository.
+4. Run `mvn -P gpg deploy`. This signs and uploads the artifacts. The configured `autoPublish` setting publishes after validation; verify the deployment status in the Central Portal. This command publishes externally.
+5. Tag the exact release commit, push the commit and tag, and announce the new version.
+
+See [Sonatype's Maven publishing guide](https://central.sonatype.org/publish/publish-portal-maven/) and [signing requirements](https://central.sonatype.org/publish/requirements/gpg/). The plugin's snapshot publishing support requires separate Central Portal setup.
+
+API callers should handle `429` responses and respect `Retry-After`; see [Planning Center rate limiting](https://api.planningcenteronline.com/docs/overview/rate-limiting/).

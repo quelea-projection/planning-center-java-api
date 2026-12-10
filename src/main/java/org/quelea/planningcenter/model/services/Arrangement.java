@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -16,7 +16,7 @@ public class Arrangement extends BaseModel {
 
     private double bpm;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     private String isrc;
     @JsonProperty("has_chords")
     private boolean hasChords;
@@ -31,7 +31,7 @@ public class Arrangement extends BaseModel {
     @JsonProperty("print_page_size")
     private String printPageSize;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     @JsonProperty("chord_chart")
     private String chordChart;
     @JsonProperty("chord_chart_font")
@@ -58,7 +58,7 @@ public class Arrangement extends BaseModel {
     @JsonProperty("chord_chart_chord_color")
     private int chordChartChordColor;
     @JsonProperty("archived_at")
-    private LocalDateTime archivedAt;
+    private Instant archivedAt;
     private String lyrics;
 
     @Relationship("updated_by")

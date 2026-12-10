@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -15,9 +15,9 @@ import java.util.List;
 public class ItemTime extends BaseModel {
 
     @JsonProperty("live_start_at")
-    private LocalDateTime liveStartAt;
+    private Instant liveStartAt;
     @JsonProperty("live_end_at")
-    private LocalDateTime liveEndAt;
+    private Instant liveEndAt;
     private boolean exclude;
     private int length;
     @JsonProperty("length_offset")

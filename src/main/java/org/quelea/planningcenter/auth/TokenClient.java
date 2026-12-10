@@ -9,7 +9,6 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.Objects;
 
 import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES;
 
@@ -27,15 +26,18 @@ public class TokenClient {
             .enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
 
     public RefreshToken getNewRefreshToken(ClientDetails clientDetails, String redirectUri, String code) {
-        RequestBody formBody = new FormBody.Builder()
+        return getNewRefreshToken(clientDetails, redirectUri, code, null);
+    }
+
+    public RefreshToken getNewRefreshToken(ClientDetails clientDetails, String redirectUri, String code, String verifier) {
+        FormBody.Builder builder = new FormBody.Builder()
                 .add("grant_type", "authorization_code")
                 .add("code", code)
                 .add("client_id", clientDetails.getClientId())
                 .add("client_secret", clientDetails.getClientSecret())
-                .add("redirect_uri", redirectUri)
-                .build();
-
-        return makeRequest(formBody);
+                .add("redirect_uri", redirectUri);
+        if (verifier != null) builder.add("code_verifier", verifier);
+        return makeRequest(builder.build());
     }
 
     public RefreshToken getNewRefreshToken(ClientDetails clientDetails, RefreshToken refreshToken) {

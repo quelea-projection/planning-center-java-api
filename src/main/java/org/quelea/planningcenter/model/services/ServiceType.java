@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -15,15 +15,15 @@ import java.util.List;
 public class ServiceType extends BaseModel {
 
     @JsonProperty("archived_at")
-    private LocalDateTime archivedAt;
+    private Instant archivedAt;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("deleted_at")
-    private LocalDateTime deletedAt;
+    private Instant deletedAt;
     private String name;
     private int sequence;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     @JsonProperty("attachment_types_enabled")
     private boolean attachmentTypesEnabled;
     @JsonProperty("background_check_permissions")

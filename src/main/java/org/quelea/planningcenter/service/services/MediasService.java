@@ -13,6 +13,12 @@ public interface MediasService {
     @GET("?include=attachments")
     Call<JSONAPIDocument<List<Media>>> get();
 
-    @GET("?include=attachments")
-    Call<JSONAPIDocument<List<Media>>> get(@QueryMap Map<String, String> paramsMap);
+    default Call<JSONAPIDocument<List<Media>>> get(Map<String, String> paramsMap) {
+        Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
+        params.putIfAbsent("include", "attachments");
+        return getWithParams(params);
+    }
+
+    @GET(".")
+    Call<JSONAPIDocument<List<Media>>> getWithParams(@QueryMap Map<String, String> paramsMap);
 }

@@ -13,6 +13,12 @@ public interface ServiceTypesService {
     @GET("?include=time_preference_options")
     Call<JSONAPIDocument<List<ServiceType>>> get();
 
-    @GET("?include=time_preference_options")
-    Call<JSONAPIDocument<List<ServiceType>>> get(@QueryMap Map<String, String> paramsMap);
+    default Call<JSONAPIDocument<List<ServiceType>>> get(Map<String, String> paramsMap) {
+        Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
+        params.putIfAbsent("include", "time_preference_options");
+        return getWithParams(params);
+    }
+
+    @GET(".")
+    Call<JSONAPIDocument<List<ServiceType>>> getWithParams(@QueryMap Map<String, String> paramsMap);
 }

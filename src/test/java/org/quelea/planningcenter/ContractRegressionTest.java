@@ -30,4 +30,16 @@ class ContractRegressionTest {
         assertTrue(plans.contains("offset=25"));
         assertTrue(plans.contains("include=contributors"));
     }
+    @Test void attachmentAndTimestampsFollowWireTypes() throws Exception {
+        ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        Attachment attachment = mapper.readValue("{\"page_order\":\"1,3,2\",\"created_at\":\"2024-02-01T10:00:00Z\"}", Attachment.class);
+        assertEquals("1,3,2", attachment.getPageOrder());
+        assertEquals(java.time.Instant.parse("2024-02-01T10:00:00Z"), attachment.getCreatedAt());
+    }
+    @Test void customIncludeReplacesDefault() {
+        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/")
+            .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class)).build();
+        okhttp3.HttpUrl url = retrofit.create(PlansService.class).get(Collections.singletonMap("include", "series")).request().url();
+        assertEquals(Collections.singletonList("series"), url.queryParameterValues("include"));
+    }
 }

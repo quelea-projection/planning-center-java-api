@@ -13,6 +13,12 @@ public interface PlansService {
     @GET("?include=contributors,my_schedules,plan_times,series")
     Call<JSONAPIDocument<List<Plan>>> get();
 
-    @GET("?include=contributors,my_schedules,plan_times,series")
-    Call<JSONAPIDocument<List<Plan>>> get(@QueryMap Map<String, String> paramsMap);
+    default Call<JSONAPIDocument<List<Plan>>> get(Map<String, String> paramsMap) {
+        Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
+        params.putIfAbsent("include", "contributors,my_schedules,plan_times,series");
+        return getWithParams(params);
+    }
+
+    @GET(".")
+    Call<JSONAPIDocument<List<Plan>>> getWithParams(@QueryMap Map<String, String> paramsMap);
 }

@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class Person extends BaseModel {
 
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("first_name")
     private String firstName;
     @JsonProperty("last_name")
@@ -24,7 +24,7 @@ public class Person extends BaseModel {
     @JsonProperty("name_suffix")
     private String nameSuffix;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private java.time.LocalDate anniversary;
     private java.time.LocalDate birthdate;
     @JsonProperty("given_name")
@@ -43,7 +43,7 @@ public class Person extends BaseModel {
     @JsonProperty("ical_code")
     private String icalCode;
     @JsonProperty("logged_in_at")
-    private LocalDateTime loggedInAt;
+    private Instant loggedInAt;
     private String notes;
     @JsonProperty("passed_background_check")
     private boolean passedBackgroundCheck;

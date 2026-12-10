@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -16,9 +16,9 @@ public class PlanPerson extends BaseModel {
 
     private String status;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private String notes;
     @JsonProperty("decline_reason")
     private String declineReason;
@@ -32,15 +32,15 @@ public class PlanPerson extends BaseModel {
     @JsonProperty("photo_thumbnail")
     private String photoThumbnail;
     @JsonProperty("status_updated_at")
-    private LocalDateTime statusUpdatedAt;
+    private Instant statusUpdatedAt;
     @JsonProperty("notification_changed_at")
-    private LocalDateTime notificationChangedAt;
+    private Instant notificationChangedAt;
     @JsonProperty("notification_prepared_at")
-    private LocalDateTime notificationPreparedAt;
+    private Instant notificationPreparedAt;
     @JsonProperty("notification_read_at")
-    private LocalDateTime notificationReadAt;
+    private Instant notificationReadAt;
     @JsonProperty("notification_sent_at")
-    private LocalDateTime notificationSentAt;
+    private Instant notificationSentAt;
     @JsonProperty("prepare_notification")
     private boolean prepareNotification;
     @JsonProperty("can_accept_partial")

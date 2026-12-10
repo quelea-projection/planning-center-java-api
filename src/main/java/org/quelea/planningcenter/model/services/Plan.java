@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -18,10 +18,10 @@ import java.util.List;
 public class Plan extends BaseModel {
 
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     private String title;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     @JsonProperty("public")
     @Getter(value = AccessLevel.NONE)
     @Setter(value = AccessLevel.NONE)
@@ -56,11 +56,11 @@ public class Plan extends BaseModel {
     @JsonProperty("multi_day")
     private boolean multiDay;
     @JsonProperty("files_expire_at")
-    private LocalDateTime filesExpireAt;
+    private Instant filesExpireAt;
     @JsonProperty("sort_date")
-    private LocalDateTime sortDate;
+    private Instant sortDate;
     @JsonProperty("last_time_at")
-    private LocalDateTime lastTimeAt;
+    private Instant lastTimeAt;
     private String permissions;
     private String dates;
     @JsonProperty("short_dates")
@@ -68,6 +68,13 @@ public class Plan extends BaseModel {
     @JsonProperty("reminders_disabled")
     private boolean remindersDisabled;
 
+
+    @Relationship("contributors")
+    private List<Contributor> contributors;
+    @Relationship("my_schedules")
+    private List<Schedule> mySchedules;
+    @Relationship("plan_times")
+    private List<PlanTime> planTimes;
 
     @Relationship("service_type")
     private ServiceType serviceType;

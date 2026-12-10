@@ -4,24 +4,13 @@ import lombok.AllArgsConstructor;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
-import java.nio.ByteBuffer;
-import java.nio.channels.AsynchronousServerSocketChannel;
-import java.nio.channels.AsynchronousSocketChannel;
 import java.time.Duration;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 @AllArgsConstructor
 public class LocalCodeServer {
 
     private static final String OUTPUT = "<html><head><script>window.close();</script></head><body>You may close this window now.</body></html>";
-    private static final String OUTPUT_HEADERS = "HTTP/1.1 200 OK\r\n" +
-            "Content-Type: text/html\r\n" +
-            "Content-Length: ";
-    private static final String OUTPUT_END_OF_HEADERS = "\r\n\r\n";
 
     private final int portNumber;
 
@@ -30,46 +19,58 @@ public class LocalCodeServer {
     }
 
     public Optional<String> getCode(Duration timeout, Runnable afterServerStarted, String expectedState) {
-        try (AsynchronousServerSocketChannel serverChannel = AsynchronousServerSocketChannel.open()) {
-            serverChannel.bind(new InetSocketAddress("127.0.0.1", portNumber));
+        return getCode(timeout, afterServerStarted, expectedState, null);
+    }
 
-            if (afterServerStarted != null) {
-                afterServerStarted.run();
-            }
-
-            try (AsynchronousSocketChannel clientChannel = serverChannel.accept().get(timeout.toNanos(), TimeUnit.NANOSECONDS)) {
-
-                StringBuilder headers = new StringBuilder();
-                while (clientChannel.isOpen() && (headers.indexOf("\r\n\r\n") < 0 && headers.indexOf("\n\n") < 0)) {
-                    ByteBuffer buffer = ByteBuffer.allocate(32);
-                    Future<Integer> readResult = clientChannel.read(buffer);
-                    int count = readResult.get(timeout.toNanos(), TimeUnit.NANOSECONDS);
-                    if (count < 0) return Optional.empty();
-                    headers.append(new String(buffer.array(), 0, count, java.nio.charset.StandardCharsets.US_ASCII));
+    public Optional<String> getCode(Duration timeout, Runnable afterServerStarted, String expectedState, String expectedPath) {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        try (java.net.ServerSocket server = new java.net.ServerSocket()) {
+            server.bind(new InetSocketAddress("127.0.0.1", portNumber));
+            if (afterServerStarted != null) afterServerStarted.run();
+            while (System.nanoTime() < deadline) {
+                server.setSoTimeout(remainingMillis(deadline));
+                try (java.net.Socket socket = server.accept()) {
+                    socket.setSoTimeout(remainingMillis(deadline));
+                    java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(socket.getInputStream(), java.nio.charset.StandardCharsets.US_ASCII));
+                    String firstLine = reader.readLine();
+                    Optional<String> code = firstLine == null ? Optional.empty() : parseCode(firstLine, expectedState, expectedPath);
+                    String body = code.isPresent() ? OUTPUT : "Invalid authorization callback.";
+                    byte[] bytes = body.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    String status = code.isPresent() ? "200 OK" : "400 Bad Request";
+                    socket.getOutputStream().write(("HTTP/1.1 " + status + "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + bytes.length + "\r\nConnection: close\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+                    socket.getOutputStream().write(bytes);
+                    if (code.isPresent()) return code;
+                } catch (java.net.SocketTimeoutException ex) {
+                    return Optional.empty();
+                } catch (IOException ex) {
+                    // A disconnected local client should not abort the login attempt.
                 }
-
-                String firstLine = headers.toString().split("\n")[0].trim();
-
-                byte[] toWrite = (OUTPUT_HEADERS + OUTPUT.length() + OUTPUT_END_OF_HEADERS + OUTPUT).getBytes();
-                ByteBuffer toWriteBuffer = ByteBuffer.wrap(toWrite);
-                clientChannel.write(toWriteBuffer).get();
-
-                return parseCode(firstLine, expectedState);
             }
-        } catch (TimeoutException | InterruptedException | ExecutionException ex) {
+            return Optional.empty();
+        } catch (java.net.SocketTimeoutException ex) {
             return Optional.empty();
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }
+    }
 
-
+    private static int remainingMillis(long deadline) throws java.net.SocketTimeoutException {
+        long remaining = deadline - System.nanoTime();
+        if (remaining <= 0) throw new java.net.SocketTimeoutException();
+        return (int) Math.min(Integer.MAX_VALUE, Math.max(1, java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(remaining)));
     }
 
     static Optional<String> parseCode(String firstLine, String expectedState) {
+        return parseCode(firstLine, expectedState, null);
+    }
+
+    static Optional<String> parseCode(String firstLine, String expectedState, String expectedPath) {
         try {
             String[] parts = firstLine.split(" ");
-            if (parts.length < 2) return Optional.empty();
-            String query = java.net.URI.create(parts[1]).getRawQuery();
+            if (parts.length < 3 || !"GET".equals(parts[0])) return Optional.empty();
+            java.net.URI uri = java.net.URI.create(parts[1]);
+            if (expectedPath != null && !expectedPath.equals(uri.getPath())) return Optional.empty();
+            String query = uri.getRawQuery();
             if (query == null) return Optional.empty();
             java.util.Map<String, String> params = new java.util.HashMap<>();
             for (String pair : query.split("&")) {

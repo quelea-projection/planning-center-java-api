@@ -13,6 +13,12 @@ public interface FoldersService {
     @GET("?include=service_types")
     Call<JSONAPIDocument<List<Folder>>> get();
 
-    @GET("?include=service_types")
-    Call<JSONAPIDocument<List<Folder>>> get(@QueryMap Map<String, String> paramsMap);
+    default Call<JSONAPIDocument<List<Folder>>> get(Map<String, String> paramsMap) {
+        Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
+        params.putIfAbsent("include", "service_types");
+        return getWithParams(params);
+    }
+
+    @GET(".")
+    Call<JSONAPIDocument<List<Folder>>> getWithParams(@QueryMap Map<String, String> paramsMap);
 }

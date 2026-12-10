@@ -13,6 +13,12 @@ public interface ItemsService {
     @GET("?include=arrangement,item_notes,item_times,key,media,selected_attachment,song")
     Call<JSONAPIDocument<List<Item>>> get();
 
-    @GET("?include=arrangement,item_notes,item_times,key,media,selected_attachment,song")
-    Call<JSONAPIDocument<List<Item>>> get(@QueryMap Map<String, String> paramsMap);
+    default Call<JSONAPIDocument<List<Item>>> get(Map<String, String> paramsMap) {
+        Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
+        params.putIfAbsent("include", "arrangement,item_notes,item_times,key,media,selected_attachment,song");
+        return getWithParams(params);
+    }
+
+    @GET(".")
+    Call<JSONAPIDocument<List<Item>>> getWithParams(@QueryMap Map<String, String> paramsMap);
 }

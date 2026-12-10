@@ -5,7 +5,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -15,9 +15,9 @@ public class TimePreferenceOption extends BaseModel {
     @JsonProperty("day_of_week")
     private Integer dayOfWeek;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private String description;
     @JsonProperty("sort_index")
     private String sortIndex;
@@ -26,7 +26,7 @@ public class TimePreferenceOption extends BaseModel {
     @JsonProperty("minute_of_day")
     private int minuteOfDay;
     @JsonProperty("starts_at")
-    private LocalDateTime startsAt;
+    private Instant startsAt;
 
 
 }

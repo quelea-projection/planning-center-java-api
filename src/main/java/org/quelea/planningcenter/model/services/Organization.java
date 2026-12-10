@@ -5,7 +5,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -14,7 +14,7 @@ public class Organization extends BaseModel {
 
     private String ccli;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("date_format")
     private String dateFormat;
     @JsonProperty("music_stand_enabled")
@@ -27,7 +27,7 @@ public class Organization extends BaseModel {
     @JsonProperty("twenty_four_hour_time")
     private boolean twentyFourHourTime;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     @JsonProperty("owner_name")
     private String ownerName;
     private String secret;

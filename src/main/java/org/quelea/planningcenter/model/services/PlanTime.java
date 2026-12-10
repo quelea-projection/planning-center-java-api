@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -15,9 +15,9 @@ import java.util.List;
 public class PlanTime extends BaseModel {
 
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private String name;
     @JsonProperty("time_type")
     private String timeType;
@@ -25,13 +25,13 @@ public class PlanTime extends BaseModel {
     @JsonProperty("team_reminders")
     private List<Reminder> teamReminders;
     @JsonProperty("starts_at")
-    private LocalDateTime startsAt;
+    private Instant startsAt;
     @JsonProperty("ends_at")
-    private LocalDateTime endsAt;
+    private Instant endsAt;
     @JsonProperty("live_starts_at")
-    private LocalDateTime liveStartsAt;
+    private Instant liveStartsAt;
     @JsonProperty("live_ends_at")
-    private LocalDateTime liveEndsAt;
+    private Instant liveEndsAt;
 
     @Relationship("assigned_teams")
     private List<Team> assignedTeams;

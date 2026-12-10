@@ -6,7 +6,7 @@ import com.github.jasminb.jsonapi.annotations.Type;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Data
@@ -17,9 +17,9 @@ public class Item extends BaseModel {
     private String title;
     private int sequence;
     @JsonProperty("created_at")
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     @JsonProperty("updated_at")
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
     private int length;
     @JsonProperty("item_type")
     private String itemType;
@@ -36,6 +36,15 @@ public class Item extends BaseModel {
     private List<String> customArrangementSequenceShort;
     @JsonProperty("custom_arrangement_sequence_full")
     private List<String> customArrangementSequenceFull;
+
+    @Relationship("item_notes")
+    private List<ItemNote> itemNotes;
+    @Relationship("item_times")
+    private List<ItemTime> itemTimes;
+    @Relationship("media")
+    private Media media;
+    @Relationship("selected_attachment")
+    private Attachment selectedAttachment;
 
     @Relationship("plan")
     private Plan plan;
