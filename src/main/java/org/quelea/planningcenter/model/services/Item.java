@@ -37,6 +37,8 @@ public class Item extends BaseModel implements Attachable {
     @JsonProperty("custom_arrangement_sequence_full")
     private List<String> customArrangementSequenceFull;
 
+    @Relationship("item_assignments")
+    private List<ItemAssignment> itemAssignments;
     @Relationship("item_notes")
     private List<ItemNote> itemNotes;
     @Relationship("item_times")

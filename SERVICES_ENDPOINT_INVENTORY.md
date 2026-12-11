@@ -280,11 +280,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors/{contributor_id}`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/import`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/item_reorder`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`

@@ -25,4 +25,5 @@ public interface ItemsService {
     @GET(".")
     Call<JSONAPIDocument<List<Item>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<Item>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Item>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }
