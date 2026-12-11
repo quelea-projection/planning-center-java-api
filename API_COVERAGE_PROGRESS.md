@@ -8,7 +8,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-template collection and individual reads, with item, note and team-member collection paths.
 - Completed: Services plan-template create, update and delete operations.
 - Completed: Services plan and plan-template item reorder actions.
-- Completed: Services plan create, update and delete endpoints.
+- Completed: Services plan and plan-item create, update and delete endpoints.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata.
 - Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Current, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
 - Tests use local fixtures; real-account integration remains to be verified.
