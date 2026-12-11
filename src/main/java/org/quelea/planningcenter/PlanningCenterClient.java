@@ -135,6 +135,19 @@ public class PlanningCenterClient {
         return current.create(org.quelea.planningcenter.service.current.CurrentService.class);
     }
 
+    /** Webhooks API resources have their own JSON:API type registry. */
+    public org.quelea.planningcenter.service.webhooks.WebhooksService webhooks() {
+        Retrofit webhooks = new Retrofit.Builder()
+                .baseUrl(retrofit.baseUrl().resolve("webhooks/v2/"))
+                .callFactory(retrofit.callFactory())
+                .addConverterFactory(new JSONAPIConverterFactory(
+                        new ObjectMapper().registerModule(new JavaTimeModule()).configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
+                        org.quelea.planningcenter.model.webhooks.WebhookOrganization.class,
+                        org.quelea.planningcenter.model.webhooks.AvailableEvent.class))
+                .build();
+        return webhooks.create(org.quelea.planningcenter.service.webhooks.WebhooksService.class);
+    }
+
     public OrganizationPath services() {
         return new OrganizationPath(RetrofitUtil.appendPath(retrofit, "services/v2/"));
     }

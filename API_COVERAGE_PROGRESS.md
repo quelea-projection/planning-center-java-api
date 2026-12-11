@@ -4,6 +4,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 
 - Completed: multipart file-upload request using the separate Planning Center upload host (raw response).
 - Completed: Current API organization, person and current-user reads, including person organization association.
+- Completed: Webhooks API organization and available-event reads.
 - Completed: webhook HMAC-SHA256 authenticity verification for raw delivery bytes.
 - Completed: authenticated same-origin raw requests for APIs without typed wrappers; typed resource coverage remains incomplete.
 - Completed: OAuth scope selection for other Planning Center applications (Services remains the default).
