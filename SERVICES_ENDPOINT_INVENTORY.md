@@ -276,8 +276,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/attendances`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/attendances/{attendance_id}`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/autoschedule` ? action and documented-example builder added; request shape needs live verification because the example differs from JSON:API
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors/{contributor_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors/{contributor_id}`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/import`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/item_reorder`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
