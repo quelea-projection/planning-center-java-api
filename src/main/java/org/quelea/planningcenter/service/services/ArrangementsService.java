@@ -17,4 +17,5 @@ public interface ArrangementsService {
     @GET(".")
     Call<JSONAPIDocument<List<Arrangement>>> get(@QueryMap Map<String, String> params);
     @POST(".") Call<JSONAPIDocument<Arrangement>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Arrangement>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

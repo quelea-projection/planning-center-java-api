@@ -4,6 +4,8 @@ import com.github.jasminb.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Arrangement;
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 import retrofit2.http.POST;
 import retrofit2.http.PATCH;
 import retrofit2.http.DELETE;
@@ -17,6 +19,8 @@ public interface ArrangementService {
     @POST("archive") Call<ResponseBody> archive();
     @GET(".")
     Call<JSONAPIDocument<Arrangement>> get();
+    @GET(".") Call<JSONAPIDocument<Arrangement>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Arrangement>> update(@Body RequestBody document);
+    @PATCH(".") Call<JSONAPIDocument<Arrangement>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @DELETE(".") Call<Void> delete();
 }

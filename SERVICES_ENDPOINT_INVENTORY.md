@@ -398,16 +398,16 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Song
 
-- [ ] `GET /services/v2/songs`
-- [ ] `POST /services/v2/songs`
-- [ ] `DELETE /services/v2/songs/{song_id}`
-- [ ] `GET /services/v2/songs/{song_id}`
-- [ ] `PATCH /services/v2/songs/{song_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements`
-- [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
-- [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
+- [x] `GET /services/v2/songs`
+- [x] `POST /services/v2/songs`
+- [x] `DELETE /services/v2/songs/{song_id}`
+- [x] `GET /services/v2/songs/{song_id}`
+- [x] `PATCH /services/v2/songs/{song_id}`
+- [x] `GET /services/v2/songs/{song_id}/arrangements`
+- [x] `POST /services/v2/songs/{song_id}/arrangements`
+- [x] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
+- [x] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
 - [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/archive`
 - [x] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/assign_tags`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments`
@@ -415,11 +415,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys`
-- [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
-- [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys`
+- [x] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys`
+- [x] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
+- [x] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments`
 - [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments`
 - [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments/{attachment_id}`
@@ -441,8 +441,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [x] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category`
 - [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category/{item_note_category_id}`
-- [ ] `GET /services/v2/songs/{song_id}/song_schedules`
-- [ ] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`
+- [x] `GET /services/v2/songs/{song_id}/song_schedules`
+- [x] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`
 - [x] `GET /services/v2/songs/{song_id}/tags`
 - [ ] `GET /services/v2/songs/{song_id}/tags/{tag_id}`
 - [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements`

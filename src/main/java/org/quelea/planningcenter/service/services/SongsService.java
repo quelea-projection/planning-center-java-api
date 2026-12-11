@@ -19,4 +19,5 @@ public interface SongsService {
     @GET(".")
     Call<JSONAPIDocument<List<Song>>> get(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<Song>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Song>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

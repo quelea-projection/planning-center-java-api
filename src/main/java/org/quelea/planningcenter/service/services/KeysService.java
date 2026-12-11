@@ -17,4 +17,5 @@ public interface KeysService {
     @GET(".")
     Call<JSONAPIDocument<List<Key>>> get(@QueryMap Map<String, String> params);
     @POST(".") Call<JSONAPIDocument<Key>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Key>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

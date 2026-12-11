@@ -18,6 +18,9 @@ public class Arrangement extends BaseModel {
     @JsonProperty("created_at")
     private Instant createdAt;
     private String isrc;
+    private String mtid;
+    @JsonProperty("rehearsal_mix_id") private String rehearsalMixId;
+    @JsonProperty("rehearsal_mix_thumbnail") private String rehearsalMixThumbnail;
     @JsonProperty("has_chords")
     private boolean hasChords;
     private int length;

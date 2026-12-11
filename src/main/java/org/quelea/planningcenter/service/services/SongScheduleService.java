@@ -4,7 +4,10 @@ import com.github.jasminb.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.SongSchedule;
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 
 public interface SongScheduleService {
     @GET(".") Call<JSONAPIDocument<SongSchedule>> get();
+    @GET(".") Call<JSONAPIDocument<SongSchedule>> get(@QueryMap Map<String, String> parameters);
 }

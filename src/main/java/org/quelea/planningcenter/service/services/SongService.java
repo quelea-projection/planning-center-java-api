@@ -5,6 +5,8 @@ import org.quelea.planningcenter.model.services.Song;
 import org.quelea.planningcenter.model.services.Item;
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 import retrofit2.http.POST;
 import retrofit2.http.PATCH;
 import retrofit2.http.DELETE;
@@ -24,6 +26,8 @@ public interface SongService {
     @GET("last_scheduled_item") Call<JSONAPIDocument<Item>> lastScheduledItem(@Query("service_type") String serviceTypeId);
     @GET(".")
     Call<JSONAPIDocument<Song>> get();
+    @GET(".") Call<JSONAPIDocument<Song>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Song>> update(@Body RequestBody document);
+    @PATCH(".") Call<JSONAPIDocument<Song>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @DELETE(".") Call<Void> delete();
 }
