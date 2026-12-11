@@ -14,6 +14,8 @@ public class ServiceTypePath {
     public TeamPositionPath teamPosition(String id) { return new TeamPositionPath(RetrofitUtil.appendPath(retrofit, "team_positions/" + id + "/")); }
     public TimePreferenceOptionsPath timePreferenceOptions() { return new TimePreferenceOptionsPath(RetrofitUtil.appendPath(retrofit, "time_preference_options/")); }
     public TimePreferenceOptionPath timePreferenceOption(String id) { return new TimePreferenceOptionPath(RetrofitUtil.appendPath(retrofit, "time_preference_options/" + id + "/")); }
+    public PlanPersonTimesPath planPersonTimes() { return new PlanPersonTimesPath(RetrofitUtil.appendPath(retrofit, "plan_person_times/")); }
+    public PlanPersonTimePath planPersonTime(String id) { return new PlanPersonTimePath(RetrofitUtil.appendPath(retrofit, "plan_person_times/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));

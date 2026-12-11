@@ -124,8 +124,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times/{plan_person_time_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times/{plan_person_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times`
 - [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
@@ -222,8 +222,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/live_controllers/{live_controller_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_note_categories`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_note_categories/{plan_note_category_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_person_times`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_person_times/{plan_person_time_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_person_times`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_person_times/{plan_person_time_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
