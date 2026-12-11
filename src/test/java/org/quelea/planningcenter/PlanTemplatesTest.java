@@ -25,4 +25,27 @@ class PlanTemplatesTest {
             assertTrue(client.services().serviceType("1").planTemplate("7").teamMembers().api().get().request().url().encodedPath().endsWith("/plan_templates/7/team_members/"));
         } finally { server.stop(0); }
     }
+    @Test void writesTemplateUsingJsonApiDocuments() throws Exception {
+        java.util.List<String> received = new java.util.ArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream(); byte[] chunk = new byte[256]; int count;
+            while ((count = exchange.getRequestBody().read(chunk)) != -1) output.write(chunk, 0, count);
+            received.add(exchange.getRequestMethod() + " " + exchange.getRequestURI().getPath() + " " + new String(output.toByteArray(), StandardCharsets.UTF_8));
+            if (exchange.getRequestMethod().equals("DELETE")) { exchange.sendResponseHeaders(204, -1); exchange.close(); return; }
+            byte[] bytes = "{\"data\":{\"type\":\"PlanTemplate\",\"id\":\"7\",\"attributes\":{\"name\":\"Sunday\"}}}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, bytes.length); exchange.getResponseBody().write(bytes); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            assertTrue(client.services().serviceType("1").planTemplates().api().create("Sunday").execute().isSuccessful());
+            assertTrue(client.services().serviceType("1").planTemplate("7").api().update(org.quelea.planningcenter.service.services.PlanTemplateWrite.name("7", "Updated")).execute().isSuccessful());
+            assertTrue(client.services().serviceType("1").planTemplate("7").api().delete().execute().isSuccessful());
+            assertTrue(received.get(0).startsWith("POST /services/v2/service_types/1/plan_templates/ "));
+            assertTrue(received.get(0).contains("\"type\":\"PlanTemplate\""));
+            assertTrue(received.get(1).startsWith("PATCH /services/v2/service_types/1/plan_templates/7/ "));
+            assertTrue(received.get(1).contains("\"id\":\"7\""));
+            assertTrue(received.get(2).startsWith("DELETE /services/v2/service_types/1/plan_templates/7/ "));
+        } finally { server.stop(0); }
+    }
 }
