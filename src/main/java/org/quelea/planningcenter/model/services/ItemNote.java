@@ -19,7 +19,7 @@ public class ItemNote extends BaseModel {
     private Instant updatedAt;
     private String content;
     @JsonProperty("category_name")
-    private int categoryName;
+    private String categoryName;
 
     @Relationship("item")
     private Item item;

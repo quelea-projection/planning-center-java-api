@@ -42,8 +42,12 @@ public class PlanningCenterClient {
     private final Retrofit retrofit;
 
     public PlanningCenterClient(AuthToken authToken) {
+        this(authToken, "https://api.planningcenteronline.com/");
+    }
+
+    PlanningCenterClient(AuthToken authToken, String baseUrl) {
         retrofit = new Retrofit.Builder()
-                .baseUrl("https://api.planningcenteronline.com/")
+                .baseUrl(baseUrl)
                 .client(new OkHttpClient.Builder()
                         .addInterceptor(chain ->
                                 chain.proceed(chain.request().newBuilder()

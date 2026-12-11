@@ -10,7 +10,7 @@ import java.time.Instant;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@Type("ItemNote")
+@Type("ItemNoteCategory")
 public class ItemNoteCategory extends BaseModel {
 
     @JsonProperty("created_at")

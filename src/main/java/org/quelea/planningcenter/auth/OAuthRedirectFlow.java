@@ -9,7 +9,8 @@ import java.util.Optional;
 @Builder
 public class OAuthRedirectFlow {
 
-    private static final TokenClient TOKEN_CLIENT = new TokenClient();
+    @Builder.Default
+    private final TokenClient tokenClient = new TokenClient();
 
     @Builder.Default
     private final String base = "https://api.planningcenteronline.com/";
@@ -45,7 +46,7 @@ public class OAuthRedirectFlow {
         String path = uri.getPath().isEmpty() ? "/" : uri.getPath();
         return new LocalCodeServer(uri.getPort())
                 .getCode(timeout, () -> callback.browseToUrl(authorizationUrl(state, challenge)), state, path)
-                .map(c -> TOKEN_CLIENT.getNewRefreshToken(clientDetails, redirect, c, verifier))
+                .map(c -> tokenClient.getNewRefreshToken(clientDetails, redirect, c, verifier))
                 .map(t -> new AuthToken(clientDetails, t));
     }
 }

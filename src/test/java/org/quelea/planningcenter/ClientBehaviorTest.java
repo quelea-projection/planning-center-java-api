@@ -1,0 +1,31 @@
+package org.quelea.planningcenter;
+
+import com.sun.net.httpserver.HttpServer;
+import org.junit.jupiter.api.Test;
+import org.quelea.planningcenter.auth.*;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.concurrent.atomic.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ClientBehaviorTest {
+    @Test void sendsBearerAndPreservesErrorsAndConnectivity() throws Exception {
+        AtomicInteger status = new AtomicInteger(200); AtomicReference<String> authorization = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
+            byte[] body = (status.get() == 200 ? "{\"data\":{\"type\":\"Organization\",\"id\":\"1\",\"attributes\":{}}}" : "{\"errors\":[]}").getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Retry-After", "17"); exchange.sendResponseHeaders(status.get(), body.length); exchange.getResponseBody().write(body); exchange.close();
+        }); server.start();
+        RefreshToken token = new RefreshToken("refresh"); token.setAccessToken("access"); token.setCreatedAt(Instant.now().getEpochSecond()); token.setExpiresInSeconds(7200);
+        PlanningCenterClient client = new PlanningCenterClient(new AuthToken(new ClientDetails("id", "secret"), token), "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+        try {
+            assertTrue(client.isConnected()); assertEquals("Bearer access", authorization.get());
+            status.set(401); assertFalse(client.isConnected()); assertEquals(401, client.services().api().get().execute().code());
+            status.set(429); retrofit2.Response<?> response = client.services().api().get().execute();
+            assertEquals(429, response.code()); assertEquals("17", response.headers().get("Retry-After")); assertNotNull(response.errorBody());
+        } finally { server.stop(0); }
+        assertFalse(client.isConnected());
+    }
+}

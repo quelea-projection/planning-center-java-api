@@ -62,4 +62,27 @@ class ServicesIntegrationTest {
         assertEquals("Sunday", plan.getPlanTimes().get(0).getName());
         assertEquals(java.time.Instant.parse("2024-01-01T12:00:00Z"), plan.getPlanTimes().get(0).getStartsAt());
     }
+    @Test void compoundItemIncludesNotesTimesMediaAndAttachment() throws Exception {
+        ObjectMapper mapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        com.fasterxml.jackson.databind.node.ObjectNode root = mapper.createObjectNode();
+        com.fasterxml.jackson.databind.node.ObjectNode data = root.putObject("data"); data.put("type", "Item"); data.put("id", "1"); data.putObject("attributes");
+        com.fasterxml.jackson.databind.node.ObjectNode rel = data.putObject("relationships");
+        rel.putObject("item_notes").putArray("data").addObject().put("type", "ItemNote").put("id", "2");
+        rel.putObject("item_times").putArray("data").addObject().put("type", "ItemTime").put("id", "3");
+        rel.putObject("media").putObject("data").put("type", "Media").put("id", "4");
+        rel.putObject("selected_attachment").putObject("data").put("type", "Attachment").put("id", "5");
+        com.fasterxml.jackson.databind.node.ArrayNode included = root.putArray("included");
+        com.fasterxml.jackson.databind.node.ObjectNode note = included.addObject(); note.put("type", "ItemNote"); note.put("id", "2"); note.putObject("attributes").put("content", "Sing softly").put("category_name", "Worship"); note.putObject("relationships").putObject("item_note_category").putObject("data").put("type", "ItemNoteCategory").put("id", "6");
+        com.fasterxml.jackson.databind.node.ObjectNode category = included.addObject(); category.put("type", "ItemNoteCategory"); category.put("id", "6"); category.putObject("attributes").put("name", "Worship");
+        com.fasterxml.jackson.databind.node.ObjectNode time = included.addObject(); time.put("type", "ItemTime"); time.put("id", "3"); time.putObject("attributes").put("length", 60);
+        com.fasterxml.jackson.databind.node.ObjectNode media = included.addObject(); media.put("type", "Media"); media.put("id", "4"); media.putObject("attributes").put("title", "Background");
+        com.fasterxml.jackson.databind.node.ObjectNode attachment = included.addObject(); attachment.put("type", "Attachment"); attachment.put("id", "5"); attachment.putObject("attributes").put("filename", "image.jpg");
+        com.github.jasminb.jsonapi.ResourceConverter converter = new com.github.jasminb.jsonapi.ResourceConverter(mapper, Item.class, ItemNote.class, ItemNoteCategory.class, ItemTime.class, Media.class, Attachment.class, AttachmentType.class, Arrangement.class, Key.class, Layout.class, Song.class, Person.class, Plan.class, PlanTime.class, PlanPerson.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, Team.class, TimePreferenceOption.class);
+        Item item = converter.readDocument(mapper.writeValueAsBytes(root), Item.class).get();
+        assertEquals("Worship", item.getItemNotes().get(0).getCategoryName());
+        assertEquals("Sing softly", item.getItemNotes().get(0).getContent());
+        assertEquals("Worship", item.getItemNotes().get(0).getItemNoteCategory().getName());
+        assertEquals(60, item.getItemTimes().get(0).getLength());
+        assertEquals("Background", item.getMedia().getTitle()); assertEquals("image.jpg", item.getSelectedAttachment().getFilename());
+    }
 }
