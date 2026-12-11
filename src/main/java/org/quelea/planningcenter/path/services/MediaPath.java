@@ -10,6 +10,9 @@ public class MediaPath {
 
     private final Retrofit retrofit;
 
+    public MediaSchedulesPath schedules() { return new MediaSchedulesPath(RetrofitUtil.appendPath(retrofit, "media_schedules/")); }
+    public MediaSchedulePath schedule(String id) { return new MediaSchedulePath(RetrofitUtil.appendPath(retrofit, "media_schedules/" + id + "/")); }
+
     public AttachmentsPath attachments() {
         return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
     }
