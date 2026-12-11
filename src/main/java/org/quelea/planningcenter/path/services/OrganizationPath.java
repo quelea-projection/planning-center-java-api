@@ -12,6 +12,12 @@ public class OrganizationPath {
 
     public TagGroupsPath tagGroups() { return new TagGroupsPath(RetrofitUtil.appendPath(retrofit, "tag_groups/")); }
     public TagGroupPath tagGroup(String id) { return new TagGroupPath(RetrofitUtil.appendPath(retrofit, "tag_groups/" + id + "/")); }
+    /** OpenAPI uses the singular chat path. */
+    public ChatsPath chat() { return new ChatsPath(RetrofitUtil.appendPath(retrofit, "chat/")); }
+    public ChatPath chat(String id) { return new ChatPath(RetrofitUtil.appendPath(retrofit, "chat/" + id + "/")); }
+    /** The vertex reference separately documents the plural chats path. */
+    public ChatsPath chats() { return new ChatsPath(RetrofitUtil.appendPath(retrofit, "chats/")); }
+    public ChatPath chats(String id) { return new ChatPath(RetrofitUtil.appendPath(retrofit, "chats/" + id + "/")); }
     public EmailTemplatesPath emailTemplates() { return new EmailTemplatesPath(RetrofitUtil.appendPath(retrofit, "email_templates/")); }
     public EmailTemplatePath emailTemplate(String id) { return new EmailTemplatePath(RetrofitUtil.appendPath(retrofit, "email_templates/" + id + "/")); }
     public ReportTemplatesPath reportTemplates() { return new ReportTemplatesPath(RetrofitUtil.appendPath(retrofit, "report_templates/")); }
