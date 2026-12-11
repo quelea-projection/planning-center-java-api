@@ -11,7 +11,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: OAuth token introspection and revocation.
 - Completed: OAuth scope selection for other Planning Center applications (Services remains the default).
 - Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
-- Completed: template note reads, updates and deletes, and plan note creation.
+- Completed: plan and template note reads, creation, updates and deletion.
 - Completed: individual plan-note-category reads and template-note category association.
 - Completed: Services plan-template collection and individual reads, with item, note and team-member collection paths.
 - Completed: Services plan-template create, update and delete operations.

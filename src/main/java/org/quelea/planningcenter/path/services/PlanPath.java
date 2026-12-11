@@ -12,6 +12,7 @@ public class PlanPath {
 
     public AttendancesPath attendances() { return new AttendancesPath(RetrofitUtil.appendPath(retrofit, "attendances/")); }
     public AttendancePath attendance(String id) { return new AttendancePath(RetrofitUtil.appendPath(retrofit, "attendances/" + id + "/")); }
+    public PlanNotePath note(String id) { return new PlanNotePath(RetrofitUtil.appendPath(retrofit, "notes/" + id + "/")); }
     public PlanNotesPath notes() {
         return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
     }
