@@ -150,12 +150,12 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
 - [ ] `GET /services/v2/people/{person_id}/tags`
 - [ ] `GET /services/v2/people/{person_id}/tags/{tag_id}`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people`
+- [x] `GET /services/v2/people/{person_id}/team_leaders`
+- [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}`
+- [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people`
 - [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team`
+- [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team/{team_id}`
 - [x] `GET /services/v2/people/{person_id}/text_settings`
 - [x] `GET /services/v2/people/{person_id}/text_settings/{text_setting_id}`
@@ -479,7 +479,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [ ] `GET /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [ ] `PATCH /services/v2/teams/{team_id}/service_types/{service_type_id}`
-- [ ] `GET /services/v2/teams/{team_id}/team_leaders`
+- [x] `GET /services/v2/teams/{team_id}/team_leaders`
 - [ ] `GET /services/v2/teams/{team_id}/team_leaders/{team_leader_id}`
 - [ ] `GET /services/v2/teams/{team_id}/team_positions`
 - [ ] `GET /services/v2/teams/{team_id}/team_positions/{team_position_id}`
