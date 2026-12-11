@@ -361,8 +361,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series/{series_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams/{signup_team_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams/{signup_team_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
@@ -468,8 +468,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `POST /services/v2/teams`
 - [ ] `GET /services/v2/teams/{team_id}`
 - [ ] `POST /services/v2/teams/{team_id}/archive`
-- [ ] `GET /services/v2/teams/{team_id}/people`
-- [ ] `GET /services/v2/teams/{team_id}/people/{person_id}`
+- [x] `GET /services/v2/teams/{team_id}/people`
+- [x] `GET /services/v2/teams/{team_id}/people/{person_id}`
 - [ ] `PATCH /services/v2/teams/{team_id}/people/{person_id}`
 - [ ] `GET /services/v2/teams/{team_id}/person_team_position_assignments`
 - [ ] `DELETE /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
