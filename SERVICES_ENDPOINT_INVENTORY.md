@@ -109,28 +109,28 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/people/{person_id}/person_team_position_assignments/{person_team_position_assignment_id}`
 - [ ] `GET /services/v2/people/{person_id}/person_team_position_assignments/{person_team_position_assignment_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people`
-- [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times`
+- [x] `GET /services/v2/people/{person_id}/plan_people`
+- [x] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}`
+- [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times`
 - [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan`
 - [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times/{plan_person_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times`
 - [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team/{team_id}`
 - [ ] `GET /services/v2/people/{person_id}/schedules`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}`
@@ -364,7 +364,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams/{signup_team_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
