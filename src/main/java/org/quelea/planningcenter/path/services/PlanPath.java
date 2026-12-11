@@ -29,6 +29,7 @@ public class PlanPath {
         return new TeamMembersPath(RetrofitUtil.appendPath(retrofit, "team_members/"));
     }
 
+    public AttachmentsPath allAttachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "all_attachments/")); }
     public AttachmentsPath attachments() {
         return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
     }

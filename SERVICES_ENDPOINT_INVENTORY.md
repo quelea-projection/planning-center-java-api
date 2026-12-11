@@ -53,10 +53,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `PATCH /services/v2/media/{media_id}`
 - [x] `POST /services/v2/media/{media_id}/archive`
 - [x] `POST /services/v2/media/{media_id}/assign_tags`
-- [ ] `GET /services/v2/media/{media_id}/attachments`
+- [x] `GET /services/v2/media/{media_id}/attachments`
 - [ ] `POST /services/v2/media/{media_id}/attachments`
 - [ ] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}`
-- [ ] `GET /services/v2/media/{media_id}/attachments/{attachment_id}`
+- [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}`
 - [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/open`
 - [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/preview`
@@ -210,7 +210,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/attachments`
+- [x] `GET /services/v2/service_types/{service_type_id}/attachments`
 - [ ] `POST /services/v2/service_types/{service_type_id}/attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
@@ -264,7 +264,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`

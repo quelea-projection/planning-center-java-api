@@ -20,6 +20,19 @@ public class Attachment extends BaseModel {
     private Instant updatedAt;
     @JsonProperty("page_order")
     private String pageOrder;
+    @JsonProperty("deleted_at")
+    private Instant deletedAt;
+    @JsonProperty("attachable_type")
+    private String attachableType;
+    private String content;
+    @JsonProperty("import_to_item_details")
+    private Boolean importToItemDetails;
+    @JsonProperty("licenses_purchased")
+    private Integer licensesPurchased;
+    @JsonProperty("licenses_remaining")
+    private Integer licensesRemaining;
+    @JsonProperty("licenses_used")
+    private Integer licensesUsed;
     private String filename;
     @JsonProperty("file_size")
     private int fileSize;
@@ -55,6 +68,8 @@ public class Attachment extends BaseModel {
     private List<AttachmentType> attachmentTypes;
     @Relationship("created_by")
     private Person createdBy;
+    @Relationship("administrator")
+    private Person administrator;
     @Relationship("updated_by")
     private Person updatedBy;
 
