@@ -9,4 +9,7 @@ public interface AttachmentService {
 
     @POST("open")
     Call<JSONAPIDocument<AttachmentActivity>> open();
+
+    @POST("preview")
+    Call<JSONAPIDocument<AttachmentActivity>> preview();
 }
