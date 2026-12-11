@@ -1,0 +1,17 @@
+package org.quelea.planningcenter.path.services;
+
+import lombok.AllArgsConstructor;
+import retrofit2.Retrofit;
+import org.quelea.planningcenter.util.RetrofitUtil;
+import org.quelea.planningcenter.service.services.SongService;
+
+@AllArgsConstructor
+public class SongPath {
+    private final Retrofit retrofit;
+
+    public ArrangementsPath arrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "arrangements/")); }
+    public ArrangementPath arrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangements/" + id + "/")); }
+    public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
+    public AttachmentPath attachment(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/")); }
+    public SongService api() { return retrofit.create(SongService.class); }
+}

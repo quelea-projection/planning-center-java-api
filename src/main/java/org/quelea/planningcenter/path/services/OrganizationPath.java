@@ -14,6 +14,8 @@ public class OrganizationPath {
         return new SongsPath(RetrofitUtil.appendPath(retrofit, "songs/"));
     }
 
+    public SongPath song(String id) { return new SongPath(RetrofitUtil.appendPath(retrofit, "songs/" + id + "/")); }
+
     public PeoplePath people() {
         return new PeoplePath(RetrofitUtil.appendPath(retrofit, "people/"));
     }

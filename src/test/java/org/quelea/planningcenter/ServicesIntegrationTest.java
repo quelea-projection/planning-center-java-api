@@ -85,4 +85,14 @@ class ServicesIntegrationTest {
         assertEquals(60, item.getItemTimes().get(0).getLength());
         assertEquals("Background", item.getMedia().getTitle()); assertEquals("image.jpg", item.getSelectedAttachment().getFilename());
     }
+    @Test void songArrangementAndKeyPaths() {
+        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
+                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Arrangement.class, Key.class, Attachment.class)).build();
+        OrganizationPath root = new OrganizationPath(retrofit);
+        assertTrue(root.song("1").api().get().request().url().encodedPath().endsWith("/songs/1/"));
+        assertTrue(root.song("1").arrangements().api().get().request().url().encodedPath().endsWith("/songs/1/arrangements/"));
+        assertTrue(root.song("1").arrangement("2").keys().api().get().request().url().encodedPath().endsWith("/songs/1/arrangements/2/keys/"));
+        assertTrue(root.song("1").arrangement("2").key("3").attachments().api().get().request().url().encodedPath().endsWith("/songs/1/arrangements/2/keys/3/attachments/"));
+        assertTrue(root.song("1").attachments().api().get().request().url().encodedPath().endsWith("/songs/1/attachments/"));
+    }
 }
