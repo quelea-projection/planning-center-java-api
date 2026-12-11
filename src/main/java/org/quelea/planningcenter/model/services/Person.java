@@ -11,7 +11,7 @@ import java.time.Instant;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Person")
-public class Person extends BaseModel {
+public class Person extends BaseModel implements ItemAssignable {
 
     @JsonProperty("created_at")
     private Instant createdAt;

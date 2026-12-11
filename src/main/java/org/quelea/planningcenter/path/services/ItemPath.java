@@ -10,6 +10,8 @@ public class ItemPath {
 
     private final Retrofit retrofit;
 
+    public ItemAssignmentsPath itemAssignments() { return new ItemAssignmentsPath(RetrofitUtil.appendPath(retrofit, "item_assignments/")); }
+    public ItemAssignmentPath itemAssignment(String id) { return new ItemAssignmentPath(RetrofitUtil.appendPath(retrofit, "item_assignments/" + id + "/")); }
     public AttachmentsPath attachments() {
         return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
     }

@@ -12,7 +12,7 @@ import org.quelea.planningcenter.model.BaseModel;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("TeamPosition")
-public class TeamPosition extends BaseModel {
+public class TeamPosition extends BaseModel implements ItemAssignable {
     private String name;
     private Integer sequence;
     @JsonProperty("negative_tag_groups") private List<JsonNode> negativeTagGroups;

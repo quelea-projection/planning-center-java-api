@@ -34,6 +34,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services available-signup and signup-sheet reads, scheduled people, metadata and sheet acceptance (raw action response).
 - Completed: Services time-preference-option collection and individual reads.
 - Completed: Services plan needed-position CRUD.
+- Completed: Services plan item-assignment reads, creation and deletion, including person and team-position linkages.
 - Completed: Services individual person reads and updates.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
 - Completed: Services tag groups, group folder and tags; tag collections on people, songs, arrangements and media, and individual media tag reads.
