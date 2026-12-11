@@ -13,5 +13,6 @@ public class ArrangementPath {
     public KeyPath key(String id) { return new KeyPath(RetrofitUtil.appendPath(retrofit, "keys/" + id + "/")); }
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
     public AttachmentPath attachment(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/")); }
+    public TagsPath tags() { return new TagsPath(RetrofitUtil.appendPath(retrofit, "tags/")); }
     public ArrangementService api() { return retrofit.create(ArrangementService.class); }
 }

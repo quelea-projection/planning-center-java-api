@@ -10,6 +10,8 @@ public class OrganizationPath {
 
     private final Retrofit retrofit;
 
+    public TagGroupsPath tagGroups() { return new TagGroupsPath(RetrofitUtil.appendPath(retrofit, "tag_groups/")); }
+    public TagGroupPath tagGroup(String id) { return new TagGroupPath(RetrofitUtil.appendPath(retrofit, "tag_groups/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
     public SongsPath songs() {

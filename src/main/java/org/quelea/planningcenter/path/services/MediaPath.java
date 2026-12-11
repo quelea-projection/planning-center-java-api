@@ -18,6 +18,8 @@ public class MediaPath {
         return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/"));
     }
 
+    public TagPath tag(String id) { return new TagPath(RetrofitUtil.appendPath(retrofit, "tags/" + id + "/")); }
+    public TagsPath tags() { return new TagsPath(RetrofitUtil.appendPath(retrofit, "tags/")); }
     public MediaService api() {
         return retrofit.create(MediaService.class);
     }
