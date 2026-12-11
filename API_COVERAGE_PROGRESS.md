@@ -32,5 +32,6 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services attachment preview action, media attachment read/update/delete, and arrangement attachment creation.
 - Completed: Services folder individual reads, create/update/delete and nested folder/service-type collection paths.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata.
+- Services endpoint-by-endpoint audit inventory: [SERVICES_ENDPOINT_INVENTORY.md](SERVICES_ENDPOINT_INVENTORY.md) (439 operations in specification revision 16.5.0; unchecked entries still need individual contract verification).
 - Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
 - Tests use local fixtures; real-account integration remains to be verified.
