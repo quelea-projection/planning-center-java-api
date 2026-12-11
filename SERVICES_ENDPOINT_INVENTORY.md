@@ -78,7 +78,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Person
 
-- [ ] `GET /services/v2/me`
+- [x] `GET /services/v2/me`
 - [x] `GET /services/v2/people`
 - [x] `GET /services/v2/people/{person_id}`
 - [x] `PATCH /services/v2/people/{person_id}`

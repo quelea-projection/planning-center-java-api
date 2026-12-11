@@ -34,6 +34,8 @@ public class OrganizationPath {
 
     public SongPath song(String id) { return new SongPath(RetrofitUtil.appendPath(retrofit, "songs/" + id + "/")); }
 
+    /** The Services person associated with the current credentials. */
+    public PersonPath me() { return new PersonPath(RetrofitUtil.appendPath(retrofit, "me/")); }
     public PersonPath person(String id) { return new PersonPath(RetrofitUtil.appendPath(retrofit, "people/" + id + "/")); }
     public PeoplePath people() {
         return new PeoplePath(RetrofitUtil.appendPath(retrofit, "people/"));

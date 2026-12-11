@@ -52,7 +52,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan item song, arrangement, key, media, selected attachment and selected background associations.
 - Completed: Services person scheduling-preference reads, including household member relationships.
 - Completed: Services schedules and plan my-schedules reads, schedule associations and accept/decline actions.
-- Completed: Services person read/update, documented attributes and query parameters; tag assignment and tag/group reads audited.
+- Completed: Services current-person, person read/update, documented attributes and query parameters; tag assignment and tag/group reads audited.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
 - Completed: Services tag groups, group folder and tags; tag collections on people, songs, arrangements and media, and individual media tag reads.
 - Completed: Services song- and media-schedule collection and individual reads, and song last scheduled item lookup.
