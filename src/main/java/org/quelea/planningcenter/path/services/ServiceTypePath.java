@@ -18,6 +18,10 @@ public class ServiceTypePath {
         return new PlanTemplatePath(RetrofitUtil.appendPath(retrofit, "plan_templates/" + id + "/"));
     }
 
+    public PlanNoteCategoryPath planNoteCategory(String id) {
+        return new PlanNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/" + id + "/"));
+    }
+
     public PlanNoteCategoriesPath planNoteCategories() {
         return new PlanNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/"));
     }

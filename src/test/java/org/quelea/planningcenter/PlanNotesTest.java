@@ -49,4 +49,20 @@ class PlanNotesTest {
             assertTrue(requests.get(3).startsWith("DELETE /services/v2/service_types/1/plan_templates/4/notes/3/ "));
         } finally { server.stop(0); }
     }
+    @Test void readsIndividualAndAssociatedCategories() throws Exception {
+        java.util.List<String> paths = new java.util.ArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            paths.add(exchange.getRequestURI().getPath());
+            byte[] body = "{\"data\":{\"type\":\"PlanNoteCategory\",\"id\":\"5\",\"attributes\":{\"name\":\"Music\"}}}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length); exchange.getResponseBody().write(body); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            assertEquals("Music", client.services().serviceType("1").planNoteCategory("5").api().get().execute().body().get().getName());
+            assertEquals("5", client.services().serviceType("1").planTemplate("2").note("3").category().api().get().execute().body().get().getId());
+            assertTrue(paths.get(0).endsWith("/service_types/1/plan_note_categories/5/"));
+            assertTrue(paths.get(1).endsWith("/plan_templates/2/notes/3/plan_note_category/"));
+        } finally { server.stop(0); }
+    }
 }
