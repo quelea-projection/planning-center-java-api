@@ -91,13 +91,13 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people`
 - [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people/{scheduled_person_id}`
 - [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/signup_sheet_metadata`
-- [ ] `GET /services/v2/people/{person_id}/blockouts`
-- [ ] `POST /services/v2/people/{person_id}/blockouts`
-- [ ] `DELETE /services/v2/people/{person_id}/blockouts/{blockout_id}`
-- [ ] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/blockouts/{blockout_id}`
-- [ ] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_dates`
-- [ ] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_dates/{blockout_date_id}`
+- [x] `GET /services/v2/people/{person_id}/blockouts`
+- [x] `POST /services/v2/people/{person_id}/blockouts`
+- [x] `DELETE /services/v2/people/{person_id}/blockouts/{blockout_id}`
+- [x] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}`
+- [x] `PATCH /services/v2/people/{person_id}/blockouts/{blockout_id}`
+- [x] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_dates`
+- [x] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_dates/{blockout_date_id}`
 - [ ] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_exceptions`
 - [ ] `POST /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_exceptions`
 - [ ] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_exceptions/{blockout_exception_id}`
