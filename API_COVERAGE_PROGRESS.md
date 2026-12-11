@@ -2,6 +2,7 @@
 
 Objective: comprehensive Planning Center API coverage, preserving existing APIs. Work proceeds in independently tested commits. Published API reference: https://api.planningcenteronline.com/docs/apps
 
+- Completed: Current API organization, person and current-user reads, including person organization association.
 - Completed: webhook HMAC-SHA256 authenticity verification for raw delivery bytes.
 - Completed: authenticated same-origin raw requests for APIs without typed wrappers; typed resource coverage remains incomplete.
 - Completed: OAuth scope selection for other Planning Center applications (Services remains the default).
@@ -17,5 +18,5 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services attachment preview action, media attachment read/update/delete, and arrangement attachment creation.
 - Completed: Services folder individual reads, create/update/delete and nested folder/service-type collection paths.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata.
-- Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Current, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
+- Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
 - Tests use local fixtures; real-account integration remains to be verified.

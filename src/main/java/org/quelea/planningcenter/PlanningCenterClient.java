@@ -107,6 +107,19 @@ public class PlanningCenterClient {
         }
     }
 
+    /** Current API resources use their own JSON:API type registry. */
+    public org.quelea.planningcenter.service.current.CurrentService current() {
+        Retrofit current = new Retrofit.Builder()
+                .baseUrl(retrofit.baseUrl().resolve("current/v2/"))
+                .callFactory(retrofit.callFactory())
+                .addConverterFactory(new JSONAPIConverterFactory(
+                        new ObjectMapper().registerModule(new JavaTimeModule()).configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
+                        org.quelea.planningcenter.model.current.CurrentPerson.class,
+                        org.quelea.planningcenter.model.current.CurrentOrganization.class))
+                .build();
+        return current.create(org.quelea.planningcenter.service.current.CurrentService.class);
+    }
+
     public OrganizationPath services() {
         return new OrganizationPath(RetrofitUtil.appendPath(retrofit, "services/v2/"));
     }
