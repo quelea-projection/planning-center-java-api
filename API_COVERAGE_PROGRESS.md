@@ -24,6 +24,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services arrangement section collection and individual reads.
 - Completed: Services organization/service-type team collections, individual reads, service-type team creation and team archive/unarchive actions (raw action responses).
 - Completed: Services team position collection and individual reads, plus position tags and team associations.
+- Completed: Services person team-position assignment reads, writes and person/position associations.
 - Completed: Services individual person reads and updates.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
 - Completed: Services tag groups, group folder and tags; tag collections on people, songs, arrangements and media, and individual media tag reads.
