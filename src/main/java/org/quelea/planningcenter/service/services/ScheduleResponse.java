@@ -1,0 +1,56 @@
+package org.quelea.planningcenter.service.services;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.Objects;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+
+/** JSON:API bodies for responding to a schedule request. */
+public final class ScheduleResponse {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final MediaType JSON = MediaType.get("application/vnd.api+json");
+    private ScheduleResponse() { }
+
+    /** Accepts all times. */
+    public static RequestBody acceptAll() { return RequestBody.create("{}", JSON); }
+
+    /**
+     * Accepts the schedule while declining the listed plan times. Replacement fields are optional;
+     * replacementId is the proposed person's account_center_id, not necessarily their Services ID.
+     */
+    public static RequestBody acceptPartial(String reason, Iterable<String> declinedTimeIds,
+                                            String replacementId, Boolean replacementConfirmed) {
+        ObjectNode root = MAPPER.createObjectNode();
+        ObjectNode data = root.putObject("data"); data.put("type", "ScheduleAccept");
+        ObjectNode attributes = data.putObject("attributes");
+        if (reason != null) attributes.put("reason", reason);
+        addReplacement(attributes, replacementId, replacementConfirmed);
+        ArrayNode times = data.putObject("relationships").putObject("declined_plan_times").putArray("data");
+        for (String id : Objects.requireNonNull(declinedTimeIds, "declinedTimeIds")) {
+            ObjectNode time = times.addObject(); time.put("type", "PlanTime");
+            time.put("id", Objects.requireNonNull(id, "declined plan time id"));
+        }
+        return RequestBody.create(root.toString(), JSON);
+    }
+
+    /**
+     * Declines every time. Optional replacementId is the proposed person's account_center_id;
+     * the API does not validate that the replacement is eligible.
+     */
+    public static RequestBody decline(String reason, String replacementId, Boolean replacementConfirmed) {
+        ObjectNode root = MAPPER.createObjectNode();
+        ObjectNode data = root.putObject("data"); data.put("type", "ScheduleDecline");
+        ObjectNode attributes = data.putObject("attributes");
+        attributes.put("reason", Objects.requireNonNull(reason, "reason"));
+        addReplacement(attributes, replacementId, replacementConfirmed);
+        data.putNull("relationships");
+        return RequestBody.create(root.toString(), JSON);
+    }
+
+    private static void addReplacement(ObjectNode attributes, String id, Boolean confirmed) {
+        if (id != null) attributes.put("replacement_id", id);
+        if (confirmed != null) attributes.put("replacement_confirmed", confirmed);
+    }
+}

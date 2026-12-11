@@ -45,6 +45,10 @@ public class Schedule extends BaseModel {
     private boolean canAcceptPartial;
     @JsonProperty("can_accept_partial_one_time")
     private boolean canAcceptPartialOneTime;
+    @JsonProperty("can_rehearse")
+    private Boolean canRehearse;
+    @JsonProperty("reschedule_declines")
+    private String rescheduleDeclines;
     @JsonProperty("plan_visible")
     private boolean planVisible;
     @JsonProperty("plan_visible_to_me")

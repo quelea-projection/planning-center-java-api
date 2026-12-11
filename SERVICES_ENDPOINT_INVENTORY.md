@@ -132,19 +132,19 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team/{team_id}`
-- [ ] `GET /services/v2/people/{person_id}/schedules`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}`
-- [ ] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/accept`
-- [ ] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/decline`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times`
+- [x] `GET /services/v2/people/{person_id}/schedules`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}`
+- [x] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/accept`
+- [x] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/decline`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times`
 - [ ] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times`
 - [ ] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
 - [ ] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team/{team_id}`
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences`
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
@@ -334,7 +334,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules/{my_schedule_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`

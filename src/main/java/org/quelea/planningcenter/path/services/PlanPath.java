@@ -19,6 +19,7 @@ public class PlanPath {
     public LivePath live(String id) { return new LivePath(RetrofitUtil.appendPath(retrofit, "live/" + id + "/")); }
     public ContributorsPath contributors() { return new ContributorsPath(RetrofitUtil.appendPath(retrofit, "contributors/")); }
     public ContributorPath contributor(String id) { return new ContributorPath(RetrofitUtil.appendPath(retrofit, "contributors/" + id + "/")); }
+    public SchedulesPath mySchedules() { return new SchedulesPath(RetrofitUtil.appendPath(retrofit, "my_schedules/")); }
     public PlanNotesPath notes() {
         return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
     }
