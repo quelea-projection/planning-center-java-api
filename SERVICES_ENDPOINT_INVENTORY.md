@@ -28,11 +28,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Folder
 
-- [ ] `GET /services/v2/folders`
-- [ ] `POST /services/v2/folders`
-- [ ] `DELETE /services/v2/folders/{folder_id}`
-- [ ] `GET /services/v2/folders/{folder_id}`
-- [ ] `PATCH /services/v2/folders/{folder_id}`
+- [x] `GET /services/v2/folders`
+- [x] `POST /services/v2/folders`
+- [x] `DELETE /services/v2/folders/{folder_id}`
+- [x] `GET /services/v2/folders/{folder_id}`
+- [x] `PATCH /services/v2/folders/{folder_id}`
 - [ ] `GET /services/v2/folders/{folder_id}/folders`
 - [ ] `POST /services/v2/folders/{folder_id}/folders`
 - [ ] `DELETE /services/v2/folders/{folder_id}/folders/{folder_id}`
