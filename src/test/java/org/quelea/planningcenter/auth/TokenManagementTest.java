@@ -29,4 +29,21 @@ class TokenManagementTest {
             reply.set("invalid"); assertThrows(java.io.IOException.class, () -> client.introspect(new ClientDetails("id", "secret"), "x"));
         } finally { server.stop(0); }
     }
+    @Test void revokesTokensAndReportsServerErrors() throws Exception {
+        AtomicReference<String> request = new AtomicReference<>(); java.util.concurrent.atomic.AtomicInteger status = new java.util.concurrent.atomic.AtomicInteger(200);
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/oauth/revoke", exchange -> {
+            java.io.ByteArrayOutputStream body = new java.io.ByteArrayOutputStream(); byte[] b = new byte[128]; int n;
+            while ((n = exchange.getRequestBody().read(b)) != -1) body.write(b, 0, n);
+            request.set(new String(body.toByteArray(), StandardCharsets.UTF_8));
+            byte[] data = "{}".getBytes(StandardCharsets.UTF_8); exchange.sendResponseHeaders(status.get(), data.length); exchange.getResponseBody().write(data); exchange.close();
+        }); server.start();
+        try {
+            TokenManagementClient client = new TokenManagementClient(HttpUrl.get("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), new OkHttpClient());
+            client.revoke(new ClientDetails("id", "secret"), "token", TokenManagementClient.TokenType.REFRESH_TOKEN);
+            assertTrue(request.get().contains("token=token")); assertTrue(request.get().contains("token_type_hint=refresh_token"));
+            status.set(400);
+            assertThrows(java.io.IOException.class, () -> client.revoke(new ClientDetails("id", "secret"), "token", TokenManagementClient.TokenType.ACCESS_TOKEN));
+        } finally { server.stop(0); }
+    }
 }

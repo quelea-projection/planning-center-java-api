@@ -8,7 +8,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Webhooks API organization and available-event reads; subscription collection/individual reads, create, update, delete and rotate-secret action (raw action response).
 - Completed: webhook HMAC-SHA256 authenticity verification for raw delivery bytes.
 - Completed: authenticated same-origin raw requests for APIs without typed wrappers; typed resource coverage remains incomplete.
-- Completed: OAuth token introspection.
+- Completed: OAuth token introspection and revocation.
 - Completed: OAuth scope selection for other Planning Center applications (Services remains the default).
 - Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
 - Completed: template note reads, updates and deletes, and plan note creation.
