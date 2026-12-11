@@ -65,3 +65,5 @@ API callers should handle `429` responses and respect `Retry-After`; see [Planni
 For a single organization's own scripts, a Planning Center personal access token can be used with `PlanningCenterClient.withPersonalAccessToken(clientId, secret)`. Keep both values secret. Distributed integrations serving multiple organizations should use OAuth.
 
 To fetch a complete collection synchronously, use `Pagination.getAll(parameters, client.services().songs().api()::get)`. It follows the API's next-page offset, keeps the supplied filters, and throws `IOException` if a page fails. Existing `get()` calls still fetch one page.
+
+For an opt-in retry of rate-limited GET requests, call `RateLimitRetry.execute(call, maxRetries)`. It waits for the server's numeric `Retry-After` value and retries at most the specified number of times. Without a valid header, or once retries are exhausted, the 429 response is returned to the caller.
