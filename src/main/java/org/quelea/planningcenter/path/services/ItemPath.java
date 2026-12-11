@@ -30,6 +30,7 @@ public class ItemPath {
         return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/"));
     }
 
+    public CustomSlidePath customSlide(String id) { return new CustomSlidePath(RetrofitUtil.appendPath(retrofit, "custom_slides/" + id + "/")); }
     public CustomSlidesPath customSlides() {
         return new CustomSlidesPath(RetrofitUtil.appendPath(retrofit, "custom_slides/"));
     }
