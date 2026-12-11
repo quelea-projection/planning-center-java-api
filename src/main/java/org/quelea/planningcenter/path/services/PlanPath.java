@@ -10,6 +10,10 @@ public class PlanPath {
 
     private final Retrofit retrofit;
 
+    public PlanNotesPath notes() {
+        return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
+    }
+
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
     }

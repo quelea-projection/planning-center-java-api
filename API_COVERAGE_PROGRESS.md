@@ -1,0 +1,8 @@
+# API coverage progress
+
+Objective: comprehensive Planning Center API coverage, preserving existing APIs. Work proceeds in independently tested commits. Published API reference: https://api.planningcenteronline.com/docs/apps
+
+- Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
+- Remaining in this area: individual resource reads where supported, create/update/delete, template notes, and association endpoints.
+- Remaining: Services plan templates, other Services resources, actions and write operations; then Calendar, Check-Ins, Current, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
+- Tests use local fixtures; real-account integration remains to be verified.

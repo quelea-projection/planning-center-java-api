@@ -10,6 +10,10 @@ public class ServiceTypePath {
 
     private final Retrofit retrofit;
 
+    public PlanNoteCategoriesPath planNoteCategories() {
+        return new PlanNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/"));
+    }
+
     public PlansPath plans() {
         return new PlansPath(RetrofitUtil.appendPath(retrofit, "plans/"));
     }
