@@ -10,6 +10,8 @@ public class ServiceTypePath {
 
     private final Retrofit retrofit;
 
+    public TeamPositionsPath teamPositions() { return new TeamPositionsPath(RetrofitUtil.appendPath(retrofit, "team_positions/")); }
+    public TeamPositionPath teamPosition(String id) { return new TeamPositionPath(RetrofitUtil.appendPath(retrofit, "team_positions/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
