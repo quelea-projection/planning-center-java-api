@@ -20,5 +20,7 @@ public class PersonPath {
     public SchedulingPreferencePath schedulingPreference(String id) { return new SchedulingPreferencePath(RetrofitUtil.appendPath(retrofit, "scheduling_preferences/" + id + "/")); }
     public PlanPeoplePath planPeople() { return new PlanPeoplePath(RetrofitUtil.appendPath(retrofit, "plan_people/")); }
     public PlanPersonPath planPerson(String id) { return new PlanPersonPath(RetrofitUtil.appendPath(retrofit, "plan_people/" + id + "/")); }
+    public EmailsPath emails() { return new EmailsPath(RetrofitUtil.appendPath(retrofit, "emails/")); }
+    public EmailPath email(String id) { return new EmailPath(RetrofitUtil.appendPath(retrofit, "emails/" + id + "/")); }
     public PersonService api() { return retrofit.create(PersonService.class); }
 }

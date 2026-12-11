@@ -102,8 +102,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `POST /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_exceptions`
 - [x] `GET /services/v2/people/{person_id}/blockouts/{blockout_id}/blockout_exceptions/{blockout_exception_id}`
 - [x] `POST /services/v2/people/{person_id}/collapse_service_types`
-- [ ] `GET /services/v2/people/{person_id}/emails`
-- [ ] `GET /services/v2/people/{person_id}/emails/{email_id}`
+- [x] `GET /services/v2/people/{person_id}/emails`
+- [x] `GET /services/v2/people/{person_id}/emails/{email_id}`
 - [x] `POST /services/v2/people/{person_id}/expand_service_types`
 - [ ] `GET /services/v2/people/{person_id}/person_team_position_assignments`
 - [ ] `DELETE /services/v2/people/{person_id}/person_team_position_assignments/{person_team_position_assignment_id}`

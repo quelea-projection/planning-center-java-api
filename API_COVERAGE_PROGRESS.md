@@ -27,6 +27,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services team-leader reads and person/team associations.
 - Completed: Services person team-position assignment reads, writes and person/position associations.
 - Completed: Services person text setting collection and individual reads, and updates.
+- Completed: Services person email collection and individual reads.
 - Completed: Services person service-type collapse and expand actions.
 - Completed: Services chat reads with sparse fields; OpenAPI uses /chat while the vertex reference uses /chats, and both routes are exposed pending live verification.
 - Completed: Services report-template collection and individual reads.
