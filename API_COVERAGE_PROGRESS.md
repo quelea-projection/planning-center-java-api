@@ -2,6 +2,7 @@
 
 Objective: comprehensive Planning Center API coverage, preserving existing APIs. Work proceeds in independently tested commits. Published API reference: https://api.planningcenteronline.com/docs/apps
 
+- Completed: webhook HMAC-SHA256 authenticity verification for raw delivery bytes.
 - Completed: authenticated same-origin raw requests for APIs without typed wrappers; typed resource coverage remains incomplete.
 - Completed: OAuth scope selection for other Planning Center applications (Services remains the default).
 - Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
