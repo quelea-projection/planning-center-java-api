@@ -50,4 +50,11 @@ class RegressionTest {
         OAuthRedirectFlow flow = OAuthRedirectFlow.builder().clientDetails(new ClientDetails("id", "secret")).redirect("http://localhost:1234/").build();
         assertNotEquals(flow.getBrowserRedirectUrl(), flow.getBrowserRedirectUrl());
     }
+    @Test void supportsMultipleOAuthScopesAndKeepsServicesDefault() {
+        ClientDetails details = new ClientDetails("client", "secret");
+        OAuthRedirectFlow normal = OAuthRedirectFlow.builder().clientDetails(details).redirect("http://localhost:1234/").build();
+        OAuthRedirectFlow combined = OAuthRedirectFlow.builder().clientDetails(details).redirect("http://localhost:1234/").scope("services people check_ins").build();
+        assertEquals("services", okhttp3.HttpUrl.get(normal.getBrowserRedirectUrl()).queryParameter("scope"));
+        assertEquals("services people check_ins", okhttp3.HttpUrl.get(combined.getBrowserRedirectUrl()).queryParameter("scope"));
+    }
 }

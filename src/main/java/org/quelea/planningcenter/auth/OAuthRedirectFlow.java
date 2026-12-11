@@ -21,6 +21,8 @@ public class OAuthRedirectFlow {
 
     @Builder.Default
     private final String base = "https://api.planningcenteronline.com/";
+    @Builder.Default
+    private final String scope = "services";
     private final ClientDetails clientDetails;
     private final String redirect;
 
@@ -31,7 +33,7 @@ public class OAuthRedirectFlow {
     private String authorizationUrl(String state, String challenge) {
         String url = base + "oauth/authorize?client_id=" + encode(clientDetails.getClientId())
                 + "&redirect_uri=" + encode(redirect)
-                + "&response_type=code&scope=services&state=" + encode(state);
+                + "&response_type=code&scope=" + encode(scope) + "&state=" + encode(state);
         return challenge == null ? url : url + "&code_challenge=" + encode(challenge)
                 + "&code_challenge_method=S256";
     }
