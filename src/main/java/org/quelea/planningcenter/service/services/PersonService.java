@@ -10,6 +10,8 @@ import java.util.Map;
 import retrofit2.http.POST;
 import retrofit2.http.PATCH;
 public interface PersonService {
+    @POST("collapse_service_types") Call<Void> collapseServiceTypes(@Body RequestBody document);
+    @POST("expand_service_types") Call<Void> expandServiceTypes(@Body RequestBody document);
     /** Replaces all tags assigned to this resource. */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
     @GET(".") Call<JSONAPIDocument<Person>> get();

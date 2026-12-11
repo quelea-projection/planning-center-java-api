@@ -1,0 +1,36 @@
+package org.quelea.planningcenter.service.services;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.Objects;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+
+/** Builds person service-type collapse and expand action documents. */
+public final class ServiceTypeVisibility {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private ServiceTypeVisibility() { }
+
+    public static RequestBody collapse(Iterable<String> serviceTypeIds) {
+        return document("CollapseServiceTypes", serviceTypeIds);
+    }
+
+    public static RequestBody expand(Iterable<String> serviceTypeIds) {
+        return document("ExpandServiceTypes", serviceTypeIds);
+    }
+
+    private static RequestBody document(String type, Iterable<String> serviceTypeIds) {
+        ObjectNode root = MAPPER.createObjectNode();
+        ObjectNode data = root.putObject("data");
+        data.put("type", type);
+        data.putObject("attributes");
+        ArrayNode entries = data.putObject("relationships").putObject("service_type").putArray("data");
+        for (String id : Objects.requireNonNull(serviceTypeIds, "serviceTypeIds")) {
+            ObjectNode entry = entries.addObject();
+            entry.put("type", "ServiceType");
+            entry.put("id", Objects.requireNonNull(id, "service type id"));
+        }
+        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+    }
+}
