@@ -30,6 +30,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services report-template collection and individual reads.
 - Completed: Services email template CRUD and render action (raw render response).
 - Completed: Services person blockout CRUD and blockout-date reads, and exception reads and creation; conflicts remain to audit.
+- Completed: Services available-signup and signup-sheet reads, scheduled people, metadata and sheet acceptance (raw action response).
 - Completed: Services individual person reads and updates.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
 - Completed: Services tag groups, group folder and tags; tag collections on people, songs, arrangements and media, and individual media tag reads.

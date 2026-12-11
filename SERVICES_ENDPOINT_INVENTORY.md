@@ -83,14 +83,14 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/people/{person_id}`
 - [ ] `PATCH /services/v2/people/{person_id}`
 - [ ] `POST /services/v2/people/{person_id}/assign_tags`
-- [ ] `GET /services/v2/people/{person_id}/available_signups`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}`
-- [ ] `POST /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/accept`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people/{scheduled_person_id}`
-- [ ] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/signup_sheet_metadata`
+- [x] `GET /services/v2/people/{person_id}/available_signups`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}`
+- [x] `POST /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/accept`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/scheduled_people/{scheduled_person_id}`
+- [x] `GET /services/v2/people/{person_id}/available_signups/{available_signup_id}/signup_sheets/{signup_sheet_id}/signup_sheet_metadata`
 - [x] `GET /services/v2/people/{person_id}/blockouts`
 - [x] `POST /services/v2/people/{person_id}/blockouts`
 - [x] `DELETE /services/v2/people/{person_id}/blockouts/{blockout_id}`
