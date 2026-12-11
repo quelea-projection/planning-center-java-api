@@ -45,6 +45,9 @@ public class ServiceTypePath {
         return new PlanNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/"));
     }
 
+    /** Includes deleted plans when used with the documented deleted filter. */
+    public PlansPath unscopedPlans() { return new PlansPath(RetrofitUtil.appendPath(retrofit, "unscoped_plans/")); }
+    public PlanPath unscopedPlan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "unscoped_plans/" + id + "/")); }
     public PlansPath plans() {
         return new PlansPath(RetrofitUtil.appendPath(retrofit, "plans/"));
     }
