@@ -163,8 +163,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## ReportTemplate
 
-- [ ] `GET /services/v2/report_templates`
-- [ ] `GET /services/v2/report_templates/{report_template_id}`
+- [x] `GET /services/v2/report_templates`
+- [x] `GET /services/v2/report_templates/{report_template_id}`
 
 ## Series
 
