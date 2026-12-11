@@ -389,8 +389,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/teams`
 - [ ] `POST /services/v2/service_types/{service_type_id}/teams`
 - [ ] `GET /services/v2/service_types/{service_type_id}/teams/{team_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/time_preference_options`
-- [ ] `GET /services/v2/service_types/{service_type_id}/time_preference_options/{time_preference_option_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/time_preference_options`
+- [x] `GET /services/v2/service_types/{service_type_id}/time_preference_options/{time_preference_option_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/unscoped_plans`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
