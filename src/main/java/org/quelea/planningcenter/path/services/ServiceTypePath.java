@@ -10,6 +10,14 @@ public class ServiceTypePath {
 
     private final Retrofit retrofit;
 
+    public PlanTemplatesPath planTemplates() {
+        return new PlanTemplatesPath(RetrofitUtil.appendPath(retrofit, "plan_templates/"));
+    }
+
+    public PlanTemplatePath planTemplate(String id) {
+        return new PlanTemplatePath(RetrofitUtil.appendPath(retrofit, "plan_templates/" + id + "/"));
+    }
+
     public PlanNoteCategoriesPath planNoteCategories() {
         return new PlanNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/"));
     }

@@ -1,0 +1,15 @@
+package org.quelea.planningcenter.path.services;
+
+import lombok.AllArgsConstructor;
+import org.quelea.planningcenter.service.services.PlanTemplateService;
+import org.quelea.planningcenter.util.RetrofitUtil;
+import retrofit2.Retrofit;
+
+@AllArgsConstructor
+public class PlanTemplatePath {
+    private final Retrofit retrofit;
+    public PlanTemplateService api() { return retrofit.create(PlanTemplateService.class); }
+    public ItemsPath items() { return new ItemsPath(RetrofitUtil.appendPath(retrofit, "items/")); }
+    public PlanNotesPath notes() { return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/")); }
+    public TeamMembersPath teamMembers() { return new TeamMembersPath(RetrofitUtil.appendPath(retrofit, "team_members/")); }
+}
