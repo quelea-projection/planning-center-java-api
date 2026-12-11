@@ -1,0 +1,32 @@
+package org.quelea.planningcenter.auth;
+
+import com.sun.net.httpserver.HttpServer;
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import org.junit.jupiter.api.Test;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicReference;
+import static org.junit.jupiter.api.Assertions.*;
+
+class TokenManagementTest {
+    @Test void introspectsActiveAndInactiveTokensAndReportsErrors() throws Exception {
+        AtomicReference<String> request = new AtomicReference<>();
+        AtomicReference<String> reply = new AtomicReference<>("{\"active\":true,\"scope\":\"services\",\"client_id\":\"id\",\"exp\":100}");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/oauth/introspect", exchange -> {
+            java.io.ByteArrayOutputStream body = new java.io.ByteArrayOutputStream(); byte[] b = new byte[128]; int n;
+            while ((n = exchange.getRequestBody().read(b)) != -1) body.write(b, 0, n);
+            request.set(new String(body.toByteArray(), StandardCharsets.UTF_8));
+            byte[] data = reply.get().getBytes(StandardCharsets.UTF_8); exchange.sendResponseHeaders(200, data.length); exchange.getResponseBody().write(data); exchange.close();
+        }); server.start();
+        try {
+            TokenManagementClient client = new TokenManagementClient(HttpUrl.get("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), new OkHttpClient());
+            TokenIntrospection active = client.introspect(new ClientDetails("id", "secret"), "token");
+            assertTrue(active.isActive()); assertEquals("services", active.getScope()); assertEquals(Long.valueOf(100), active.getExpiresAt());
+            assertTrue(request.get().contains("token=token")); assertTrue(request.get().contains("client_id=id"));
+            reply.set("{\"active\":false}"); assertFalse(client.introspect(new ClientDetails("id", "secret"), "old").isActive());
+            reply.set("invalid"); assertThrows(java.io.IOException.class, () -> client.introspect(new ClientDetails("id", "secret"), "x"));
+        } finally { server.stop(0); }
+    }
+}
