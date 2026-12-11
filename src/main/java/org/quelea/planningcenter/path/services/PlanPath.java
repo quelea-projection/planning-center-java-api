@@ -41,6 +41,7 @@ public class PlanPath {
 
     public NeededPositionsPath neededPositions() { return new NeededPositionsPath(RetrofitUtil.appendPath(retrofit, "needed_positions/")); }
     public NeededPositionPath neededPosition(String id) { return new NeededPositionPath(RetrofitUtil.appendPath(retrofit, "needed_positions/" + id + "/")); }
+    public SeriesPath series() { return new SeriesPath(RetrofitUtil.appendPath(retrofit, "series/")); }
     public PlanService api() {
         return retrofit.create(PlanService.class);
     }

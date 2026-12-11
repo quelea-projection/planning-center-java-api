@@ -22,6 +22,8 @@ public class OrganizationPath {
     public EmailTemplatePath emailTemplate(String id) { return new EmailTemplatePath(RetrofitUtil.appendPath(retrofit, "email_templates/" + id + "/")); }
     public ReportTemplatesPath reportTemplates() { return new ReportTemplatesPath(RetrofitUtil.appendPath(retrofit, "report_templates/")); }
     public ReportTemplatePath reportTemplate(String id) { return new ReportTemplatePath(RetrofitUtil.appendPath(retrofit, "report_templates/" + id + "/")); }
+    public SeriesCollectionPath series() { return new SeriesCollectionPath(RetrofitUtil.appendPath(retrofit, "series/")); }
+    public SeriesPath series(String id) { return new SeriesPath(RetrofitUtil.appendPath(retrofit, "series/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
     public SongsPath songs() {

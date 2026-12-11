@@ -168,11 +168,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Series
 
-- [ ] `GET /services/v2/series`
-- [ ] `GET /services/v2/series/{series_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans`
+- [x] `GET /services/v2/series`
+- [x] `GET /services/v2/series/{series_id}`
+- [x] `GET /services/v2/series/{series_id}/plans`
 - [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}`
 - [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}`
 - [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller`
 - [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
@@ -359,7 +359,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series/{series_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams/{signup_team_id}`
