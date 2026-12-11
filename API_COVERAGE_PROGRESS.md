@@ -2,6 +2,7 @@
 
 Objective: comprehensive Planning Center API coverage, preserving existing APIs. Work proceeds in independently tested commits. Published API reference: https://api.planningcenteronline.com/docs/apps
 
+- Completed: multipart file-upload request using the separate Planning Center upload host (raw response).
 - Completed: Current API organization, person and current-user reads, including person organization association.
 - Completed: webhook HMAC-SHA256 authenticity verification for raw delivery bytes.
 - Completed: authenticated same-origin raw requests for APIs without typed wrappers; typed resource coverage remains incomplete.

@@ -99,6 +99,21 @@ public class PlanningCenterClient {
         return retrofit.callFactory().newCall(request);
     }
 
+    /** Uploads a file and returns the raw JSON:API response containing its file UUID. */
+    public okhttp3.Call uploadFile(String filename, okhttp3.RequestBody file) {
+        return uploadFile(filename, file, okhttp3.HttpUrl.get("https://upload.planningcenteronline.com/v2/files"));
+    }
+
+    okhttp3.Call uploadFile(String filename, okhttp3.RequestBody file, okhttp3.HttpUrl uploadUrl) {
+        okhttp3.RequestBody multipart = new okhttp3.MultipartBody.Builder()
+                .setType(okhttp3.MultipartBody.FORM)
+                .addFormDataPart("file", java.util.Objects.requireNonNull(filename, "filename"),
+                        java.util.Objects.requireNonNull(file, "file"))
+                .build();
+        okhttp3.Request request = new okhttp3.Request.Builder().url(uploadUrl).post(multipart).build();
+        return retrofit.callFactory().newCall(request);
+    }
+
     public boolean isConnected() {
         try {
             return services().api().get().execute().isSuccessful();
