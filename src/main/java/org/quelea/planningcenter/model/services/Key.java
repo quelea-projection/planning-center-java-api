@@ -19,6 +19,7 @@ public class Key extends BaseModel {
     @JsonProperty("updated_at")
     private Instant updatedAt;
     private String name;
+    @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = AlternateKeysDeserializer.class)
     @JsonProperty("alternate_keys")
     private List<String> alternateKeys;
     @JsonProperty("ending_key")

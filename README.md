@@ -67,3 +67,5 @@ For a single organization's own scripts, a Planning Center personal access token
 To fetch a complete collection synchronously, use `Pagination.getAll(parameters, client.services().songs().api()::get)`. It follows the API's next-page offset, keeps the supplied filters, and throws `IOException` if a page fails. Existing `get()` calls still fetch one page.
 
 For an opt-in retry of rate-limited GET requests, call `RateLimitRetry.execute(call, maxRetries)`. It waits for the server's numeric `Retry-After` value and retries at most the specified number of times. Without a valid header, or once retries are exhausted, the 429 response is returned to the caller.
+
+`Key.getAlternateKeys()` retains its list-of-strings API. A scalar alternate key is represented as one list entry; if the API returns an object entry, that entry is preserved as a JSON string.

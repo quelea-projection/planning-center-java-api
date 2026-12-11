@@ -25,7 +25,10 @@ public final class Pagination {
         List<T> result = new ArrayList<>();
         while (true) {
             Response<JSONAPIDocument<List<T>>> response = request.apply(new HashMap<>(params)).execute();
-            if (!response.isSuccessful()) throw new IOException("Page request failed with HTTP " + response.code());
+            if (!response.isSuccessful()) {
+                if (response.errorBody() != null) response.errorBody().close();
+                throw new IOException("Page request failed with HTTP " + response.code());
+            }
             JSONAPIDocument<List<T>> document = response.body();
             if (document == null || document.get() == null) throw new IOException("Page response has no data");
             result.addAll(document.get());
@@ -34,7 +37,7 @@ public final class Pagination {
             HttpUrl current = response.raw().request().url();
             HttpUrl target = current.resolve(next.getHref());
             if (target == null || !target.scheme().equals(current.scheme()) || !target.host().equals(current.host())
-                    || target.port() != current.port() || !target.encodedPath().equals(current.encodedPath())) {
+                    || target.port() != current.port() || !samePath(target.encodedPath(), current.encodedPath())) {
                 throw new IOException("Invalid next page link");
             }
             String offset = target.queryParameter("offset");
@@ -44,5 +47,13 @@ public final class Pagination {
             String perPage = target.queryParameter("per_page");
             if (perPage != null) params.put("per_page", perPage);
         }
+    }
+
+    private static boolean samePath(String first, String second) {
+        return stripTrailingSlash(first).equals(stripTrailingSlash(second));
+    }
+
+    private static String stripTrailingSlash(String path) {
+        return path.length() > 1 && path.endsWith("/") ? path.substring(0, path.length() - 1) : path;
     }
 }
