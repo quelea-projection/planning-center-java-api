@@ -470,15 +470,15 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `POST /services/v2/teams/{team_id}/archive`
 - [x] `GET /services/v2/teams/{team_id}/people`
 - [x] `GET /services/v2/teams/{team_id}/people/{person_id}`
-- [ ] `PATCH /services/v2/teams/{team_id}/people/{person_id}`
-- [ ] `GET /services/v2/teams/{team_id}/person_team_position_assignments`
-- [ ] `DELETE /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `GET /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `PATCH /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `PATCH /services/v2/teams/{team_id}/people/{person_id}`
+- [x] `GET /services/v2/teams/{team_id}/person_team_position_assignments`
+- [x] `DELETE /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `GET /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `PATCH /services/v2/teams/{team_id}/person_team_position_assignments/{person_team_position_assignment_id}`
 - [x] `GET /services/v2/teams/{team_id}/service_types`
-- [ ] `DELETE /services/v2/teams/{team_id}/service_types/{service_type_id}`
+- [x] `DELETE /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [x] `GET /services/v2/teams/{team_id}/service_types/{service_type_id}`
-- [ ] `PATCH /services/v2/teams/{team_id}/service_types/{service_type_id}`
+- [x] `PATCH /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [x] `GET /services/v2/teams/{team_id}/team_leaders`
 - [ ] `GET /services/v2/teams/{team_id}/team_leaders/{team_leader_id}`
 - [ ] `GET /services/v2/teams/{team_id}/team_positions`

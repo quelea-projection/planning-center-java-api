@@ -25,7 +25,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services organization/service-type team collections, individual reads, service-type team creation and team archive/unarchive actions (raw action responses); plan signup teams, team people and service-type reads; team attributes, creation document and query parameters audited.
 - Completed: Services team position collection and individual reads, plus position tags and team associations.
 - Completed: Services team-leader reads and person/team associations.
-- Completed: Services person team-position assignment reads, writes and person/position associations.
+- Completed: Services person team-position assignment reads, writes and person/position associations; team-scoped people, service-type and position-assignment routes.
 - Completed: Services person text setting collection and individual reads, and updates.
 - Completed: Services person email collection and individual reads.
 - Completed: Services person service-type collapse and expand actions.
