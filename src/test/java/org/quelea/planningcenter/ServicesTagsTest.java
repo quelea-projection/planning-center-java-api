@@ -41,7 +41,9 @@ class ServicesTagsTest {
             assertEquals("/services/v2/tag_groups/5/tags/", paths.get(2));
             assertEquals("/services/v2/tag_groups/5/folder/", paths.get(3));
             assertEquals("/services/v2/media/1/tags/5/", paths.get(4));
+            assertEquals("/services/v2/media/1/tags/", paths.get(5));
             assertEquals("/services/v2/people/2/tags/", paths.get(6));
+            assertEquals("/services/v2/songs/3/tags/", paths.get(7));
             assertEquals("/services/v2/songs/3/arrangements/4/tags/", paths.get(8));
         } finally { server.stop(0); }
     }

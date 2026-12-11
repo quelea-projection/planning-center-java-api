@@ -64,6 +64,30 @@ public class Person extends BaseModel implements ItemAssignable {
     @JsonProperty("people_tab")
     private String peopleTab;
 
+    @JsonProperty("access_media_attachments") private Boolean accessMediaAttachments;
+    @JsonProperty("access_plan_attachments") private Boolean accessPlanAttachments;
+    @JsonProperty("access_song_attachments") private Boolean accessSongAttachments;
+    @JsonProperty("archived") private Boolean archived;
+    @JsonProperty("archived_at") private Instant archivedAt;
+    @JsonProperty("assigned_to_rehearsal_team") private Boolean assignedToRehearsalTeam;
+    @JsonProperty("can_edit_all_people") private Boolean canEditAllPeople;
+    @JsonProperty("can_search") private Boolean canSearch;
+    @JsonProperty("can_view_all_people") private Boolean canViewAllPeople;
+    @JsonProperty("facebook_id") private String facebookId;
+    @JsonProperty("legacy_id") private String legacyId;
+    @JsonProperty("max_permissions_v2") private String maxPermissionsV2;
+    @JsonProperty("max_plan_permissions") private String maxPlanPermissions;
+    @JsonProperty("media_permissions") private String mediaPermissions;
+    @JsonProperty("onboardings") private java.util.List<com.fasterxml.jackson.databind.JsonNode> onboardings;
+    @JsonProperty("person_permissions") private String personPermissions;
+    @JsonProperty("plan_permissions") private String planPermissions;
+    @JsonProperty("preferred_app") private String preferredApp;
+    @JsonProperty("preferred_max_plans_per_day") private Integer preferredMaxPlansPerDay;
+    @JsonProperty("preferred_max_plans_per_month") private Integer preferredMaxPlansPerMonth;
+    @JsonProperty("profile_name") private String profileName;
+    @JsonProperty("signature") private String signature;
+    @JsonProperty("song_permissions") private String songPermissions;
+
     @Relationship("created_by")
     private Person createdBy;
     @Relationship("updated_by")

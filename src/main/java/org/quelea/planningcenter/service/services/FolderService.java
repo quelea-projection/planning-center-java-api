@@ -7,10 +7,13 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 import retrofit2.http.PATCH;
 
 public interface FolderService {
     @GET(".") Call<JSONAPIDocument<Folder>> get();
+    @GET(".") Call<JSONAPIDocument<Folder>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Folder>> update(@Body RequestBody document);
     @DELETE(".") Call<Void> delete();
 }
