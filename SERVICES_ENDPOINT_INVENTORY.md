@@ -146,8 +146,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team/{team_id}`
-- [ ] `GET /services/v2/people/{person_id}/scheduling_preferences`
-- [ ] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
+- [x] `GET /services/v2/people/{person_id}/scheduling_preferences`
+- [x] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
 - [ ] `GET /services/v2/people/{person_id}/tags`
 - [ ] `GET /services/v2/people/{person_id}/tags/{tag_id}`
 - [x] `GET /services/v2/people/{person_id}/team_leaders`

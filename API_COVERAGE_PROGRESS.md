@@ -36,6 +36,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services series collection and individual reads, series plan reads and plan series association.
 - Completed: Services plan needed-position CRUD.
 - Completed: Services plan item-assignment reads, creation and deletion, including person and team-position linkages.
+- Completed: Services person scheduling-preference reads, including household member relationships.
 - Completed: Services individual person reads and updates.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
 - Completed: Services tag groups, group folder and tags; tag collections on people, songs, arrangements and media, and individual media tag reads.
