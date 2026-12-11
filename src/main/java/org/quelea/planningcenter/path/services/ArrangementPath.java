@@ -9,6 +9,7 @@ import org.quelea.planningcenter.service.services.ArrangementService;
 public class ArrangementPath {
     private final Retrofit retrofit;
 
+    public ArrangementSectionsPath sections() { return new ArrangementSectionsPath(RetrofitUtil.appendPath(retrofit, "sections/")); }
     public KeysPath keys() { return new KeysPath(RetrofitUtil.appendPath(retrofit, "keys/")); }
     public KeyPath key(String id) { return new KeyPath(RetrofitUtil.appendPath(retrofit, "keys/" + id + "/")); }
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }

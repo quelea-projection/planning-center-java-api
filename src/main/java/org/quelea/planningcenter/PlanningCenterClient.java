@@ -6,6 +6,7 @@ import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
 import okhttp3.OkHttpClient;
 import org.quelea.planningcenter.auth.AuthToken;
 import org.quelea.planningcenter.model.services.Arrangement;
+import org.quelea.planningcenter.model.services.ArrangementSections;
 import org.quelea.planningcenter.model.services.Attachment;
 import org.quelea.planningcenter.model.services.AttachmentActivity;
 import org.quelea.planningcenter.model.services.AttachmentType;
@@ -85,7 +86,7 @@ public class PlanningCenterClient {
                                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
                         Organization.class, Song.class, SongSchedule.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class, PlanImportMetadata.class,
                         Schedule.class, PlanPerson.class, Person.class, AttachmentType.class, Series.class, Contributor.class, PlanTime.class, ItemTime.class, Team.class, Item.class, ItemNote.class, ItemNoteCategory.class,
-                        Arrangement.class, MediaSchedule.class, Tag.class, TagGroup.class, Key.class, Layout.class, Attachment.class, Media.class, CustomSlide.class, AttachmentActivity.class))
+                        Arrangement.class, ArrangementSections.class, MediaSchedule.class, Tag.class, TagGroup.class, Key.class, Layout.class, Attachment.class, Media.class, CustomSlide.class, AttachmentActivity.class))
                 .build();
     }
 
