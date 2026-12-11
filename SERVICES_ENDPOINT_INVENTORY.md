@@ -60,11 +60,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}`
 - [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/open`
 - [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/preview`
-- [ ] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
-- [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
-- [ ] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
-- [ ] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
-- [ ] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
+- [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
+- [x] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
+- [x] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
+- [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
+- [x] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
 - [ ] `GET /services/v2/media/{media_id}/media_schedules`
 - [ ] `GET /services/v2/media/{media_id}/media_schedules/{media_schedule_id}`
 - [ ] `GET /services/v2/media/{media_id}/tags`
