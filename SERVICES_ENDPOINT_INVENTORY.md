@@ -308,8 +308,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times/{item_time_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times/{item_time_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
