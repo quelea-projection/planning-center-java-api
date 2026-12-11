@@ -12,5 +12,7 @@ public class TeamPath {
     public TeamLeaderPath teamLeader(String id) { return new TeamLeaderPath(RetrofitUtil.appendPath(retrofit, "team_leaders/" + id + "/")); }
     public PeoplePath people() { return new PeoplePath(RetrofitUtil.appendPath(retrofit, "people/")); }
     public PersonPath person(String id) { return new PersonPath(RetrofitUtil.appendPath(retrofit, "people/" + id + "/")); }
+    public ServiceTypesPath serviceTypes() { return new ServiceTypesPath(RetrofitUtil.appendPath(retrofit, "service_types/")); }
+    public ServiceTypePath serviceType(String id) { return new ServiceTypePath(RetrofitUtil.appendPath(retrofit, "service_types/" + id + "/")); }
     public TeamService api() { return retrofit.create(TeamService.class); }
 }

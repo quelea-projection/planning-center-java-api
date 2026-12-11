@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.quelea.planningcenter.model.BaseModel;
 import java.time.Instant;
+import java.util.List;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -29,11 +30,27 @@ public class Team extends BaseModel {
     private Instant archivedAt;
     @JsonProperty("assigned_directly")
     private boolean assignedDirectly;
+    @JsonProperty("deleted_at")
+    private Instant deletedAt;
+    @JsonProperty("direct_messages_enabled")
+    private Boolean directMessagesEnabled;
+    @JsonProperty("rehearsal_team")
+    private Boolean rehearsalTeam;
+    @JsonProperty("secure_team")
+    private Boolean secureTeam;
+    @JsonProperty("stage_color")
+    private String stageColor;
+    @JsonProperty("stage_variant")
+    private String stageVariant;
+    @JsonProperty("viewers_see")
+    private Integer viewersSee;
     @JsonProperty("last_plan_from")
     private String lastPlanFrom;
 
     @Relationship("default_responds_to")
     private Person defaultRespondsTo;
+    @Relationship("service_types")
+    private List<ServiceType> serviceTypes;
     @Relationship("service_type")
     private ServiceType serviceType;
 }
