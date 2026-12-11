@@ -34,6 +34,9 @@ public class ServiceType extends BaseModel implements Attachable {
     @JsonProperty("last_plan_from")
     private String lastPlanFrom;
     private String permissions;
+    @JsonProperty("custom_item_types") private List<com.fasterxml.jackson.databind.JsonNode> customItemTypes;
+    @JsonProperty("standard_item_types") private List<com.fasterxml.jackson.databind.JsonNode> standardItemTypes;
+    @JsonProperty("scheduled_publish") private Boolean scheduledPublish;
 
     @Relationship("parent")
     private Folder parent;

@@ -25,4 +25,5 @@ public interface ServiceTypesService {
     @GET(".")
     Call<JSONAPIDocument<List<ServiceType>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<ServiceType>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<ServiceType>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

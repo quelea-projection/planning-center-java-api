@@ -15,5 +15,6 @@ public interface FolderService {
     @GET(".") Call<JSONAPIDocument<Folder>> get();
     @GET(".") Call<JSONAPIDocument<Folder>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Folder>> update(@Body RequestBody document);
+    @PATCH(".") Call<JSONAPIDocument<Folder>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @DELETE(".") Call<Void> delete();
 }

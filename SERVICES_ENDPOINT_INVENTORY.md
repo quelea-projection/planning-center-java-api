@@ -205,11 +205,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## ServiceType
 
-- [ ] `GET /services/v2/service_types`
-- [ ] `POST /services/v2/service_types`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}`
+- [x] `GET /services/v2/service_types`
+- [x] `POST /services/v2/service_types`
+- [x] `DELETE /services/v2/service_types/{service_type_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/attachments`
 - [ ] `POST /services/v2/service_types/{service_type_id}/attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`

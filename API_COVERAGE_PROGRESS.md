@@ -18,7 +18,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan and plan-template item reorder actions.
 - Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation.
 - Completed: Services plan, plan-item, song, arrangement and key create, update and delete endpoints; music resource query options and response fields audited.
-- Completed: Services service-type and media create, update and delete endpoints; media read/write query parameters audited.
+- Completed: Services service-type and media create, update and delete endpoints; media and service-type query parameters audited. Folder Campus relationship remains to audit.
 - Completed: Services media archive (immediate or scheduled) and unarchive actions.
 - Completed: Services arrangement archive, unscoped arrangement reads, and unarchive through its unscoped route.
 - Completed: Services arrangement section collection and individual reads.

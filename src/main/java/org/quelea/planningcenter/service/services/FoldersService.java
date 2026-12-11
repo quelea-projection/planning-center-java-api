@@ -25,4 +25,5 @@ public interface FoldersService {
     @GET(".")
     Call<JSONAPIDocument<List<Folder>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<Folder>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Folder>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }
