@@ -95,4 +95,12 @@ class ServicesIntegrationTest {
         assertTrue(root.song("1").arrangement("2").key("3").attachments().api().get().request().url().encodedPath().endsWith("/songs/1/arrangements/2/keys/3/attachments/"));
         assertTrue(root.song("1").attachments().api().get().request().url().encodedPath().endsWith("/songs/1/attachments/"));
     }
+    @Test void planAndItemAttachmentPaths() {
+        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
+                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Attachment.class, AttachmentActivity.class)).build();
+        org.quelea.planningcenter.path.services.PlanPath plan = new OrganizationPath(retrofit).serviceType("1").plan("2");
+        assertTrue(plan.attachments().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/attachments/"));
+        assertTrue(plan.item("3").attachments().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/items/3/attachments/"));
+        assertTrue(plan.item("3").attachment("4").api().open().request().url().encodedPath().endsWith("/items/3/attachments/4/open"));
+    }
 }

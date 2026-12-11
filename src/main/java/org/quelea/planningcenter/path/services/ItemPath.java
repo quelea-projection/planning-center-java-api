@@ -10,6 +10,14 @@ public class ItemPath {
 
     private final Retrofit retrofit;
 
+    public AttachmentsPath attachments() {
+        return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
+    }
+
+    public AttachmentPath attachment(String id) {
+        return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/"));
+    }
+
     public CustomSlidesPath customSlides() {
         return new CustomSlidesPath(RetrofitUtil.appendPath(retrofit, "custom_slides/"));
     }

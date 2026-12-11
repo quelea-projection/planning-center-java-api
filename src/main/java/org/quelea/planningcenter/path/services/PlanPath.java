@@ -10,6 +10,14 @@ public class PlanPath {
 
     private final Retrofit retrofit;
 
+    public AttachmentsPath attachments() {
+        return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
+    }
+
+    public AttachmentPath attachment(String id) {
+        return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/"));
+    }
+
     public ItemsPath items() {
         return new ItemsPath(RetrofitUtil.appendPath(retrofit, "items/"));
     }
