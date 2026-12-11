@@ -33,6 +33,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services person blockout CRUD and blockout-date reads, and exception reads and creation; conflicts remain to audit.
 - Completed: Services available-signup and signup-sheet reads, scheduled people, metadata and sheet acceptance (raw action response).
 - Completed: Services time-preference-option collection and individual reads.
+- Completed: Services public-view collection and individual reads.
 - Completed: Services plan-person time reads by service type or person assignment.
 - Completed: Services person plan-person reads, updates, deletion and associations; plan team-member creation.
 - Completed: Services split-team rehearsal assignment CRUD and team association.

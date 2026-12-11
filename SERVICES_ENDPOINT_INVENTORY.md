@@ -368,8 +368,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/public_view`
-- [ ] `GET /services/v2/service_types/{service_type_id}/public_view/{public_view_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/public_view`
+- [x] `GET /services/v2/service_types/{service_type_id}/public_view/{public_view_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments`
