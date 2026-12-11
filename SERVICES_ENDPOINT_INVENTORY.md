@@ -157,9 +157,9 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
 - [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team`
 - [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team/{team_id}`
-- [ ] `GET /services/v2/people/{person_id}/text_settings`
-- [ ] `GET /services/v2/people/{person_id}/text_settings/{text_setting_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/text_settings/{text_setting_id}`
+- [x] `GET /services/v2/people/{person_id}/text_settings`
+- [x] `GET /services/v2/people/{person_id}/text_settings/{text_setting_id}`
+- [x] `PATCH /services/v2/people/{person_id}/text_settings/{text_setting_id}`
 
 ## ReportTemplate
 
