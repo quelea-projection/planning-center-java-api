@@ -12,6 +12,8 @@ public class OrganizationPath {
 
     public TagGroupsPath tagGroups() { return new TagGroupsPath(RetrofitUtil.appendPath(retrofit, "tag_groups/")); }
     public TagGroupPath tagGroup(String id) { return new TagGroupPath(RetrofitUtil.appendPath(retrofit, "tag_groups/" + id + "/")); }
+    public EmailTemplatesPath emailTemplates() { return new EmailTemplatesPath(RetrofitUtil.appendPath(retrofit, "email_templates/")); }
+    public EmailTemplatePath emailTemplate(String id) { return new EmailTemplatePath(RetrofitUtil.appendPath(retrofit, "email_templates/" + id + "/")); }
     public ReportTemplatesPath reportTemplates() { return new ReportTemplatesPath(RetrofitUtil.appendPath(retrofit, "report_templates/")); }
     public ReportTemplatePath reportTemplate(String id) { return new ReportTemplatePath(RetrofitUtil.appendPath(retrofit, "report_templates/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }

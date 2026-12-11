@@ -19,12 +19,12 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## EmailTemplate
 
-- [ ] `GET /services/v2/email_templates`
-- [ ] `POST /services/v2/email_templates`
-- [ ] `DELETE /services/v2/email_templates/{email_template_id}`
-- [ ] `GET /services/v2/email_templates/{email_template_id}`
-- [ ] `PATCH /services/v2/email_templates/{email_template_id}`
-- [ ] `POST /services/v2/email_templates/{email_template_id}/render`
+- [x] `GET /services/v2/email_templates`
+- [x] `POST /services/v2/email_templates`
+- [x] `DELETE /services/v2/email_templates/{email_template_id}`
+- [x] `GET /services/v2/email_templates/{email_template_id}`
+- [x] `PATCH /services/v2/email_templates/{email_template_id}`
+- [x] `POST /services/v2/email_templates/{email_template_id}/render`
 
 ## Folder
 
