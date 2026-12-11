@@ -62,8 +62,8 @@ public class Attachment extends BaseModel {
     @JsonProperty("file_upload_identifier")
     private String fileUploadIdentifier;
 
-//    @Relationship("attachable")
-//    private Object attachable;
+    @Relationship("attachable")
+    private Attachable attachable;
     @Relationship("attachment_types")
     private List<AttachmentType> attachmentTypes;
     @Relationship("created_by")

@@ -12,7 +12,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Item")
-public class Item extends BaseModel {
+public class Item extends BaseModel implements Attachable {
 
     private String title;
     private int sequence;

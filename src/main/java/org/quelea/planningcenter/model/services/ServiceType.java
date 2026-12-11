@@ -12,7 +12,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("ServiceType")
-public class ServiceType extends BaseModel {
+public class ServiceType extends BaseModel implements Attachable {
 
     @JsonProperty("archived_at")
     private Instant archivedAt;

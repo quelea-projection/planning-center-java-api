@@ -15,7 +15,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Plan")
-public class Plan extends BaseModel {
+public class Plan extends BaseModel implements Attachable {
 
     @JsonProperty("created_at")
     private Instant createdAt;

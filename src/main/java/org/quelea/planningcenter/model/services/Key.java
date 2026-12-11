@@ -12,7 +12,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Key")
-public class Key extends BaseModel {
+public class Key extends BaseModel implements Attachable {
 
     @JsonProperty("created_at")
     private Instant createdAt;

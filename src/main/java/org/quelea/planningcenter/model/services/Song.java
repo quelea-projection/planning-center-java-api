@@ -10,7 +10,7 @@ import java.time.Instant;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Song")
-public class Song extends BaseModel {
+public class Song extends BaseModel implements Attachable {
 
     private String title;
     @JsonProperty("created_at")

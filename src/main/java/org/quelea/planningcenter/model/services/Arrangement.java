@@ -12,7 +12,7 @@ import java.util.List;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Arrangement")
-public class Arrangement extends BaseModel {
+public class Arrangement extends BaseModel implements Attachable {
 
     private double bpm;
     @JsonProperty("created_at")
