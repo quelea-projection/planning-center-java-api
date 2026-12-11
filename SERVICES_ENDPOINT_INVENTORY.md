@@ -435,7 +435,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/songs/{song_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/attachments/{attachment_id}`
-- [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item`
+- [x] `GET /services/v2/songs/{song_id}/last_scheduled_item`
 - [ ] `DELETE /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
