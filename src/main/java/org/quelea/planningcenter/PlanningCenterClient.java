@@ -143,7 +143,8 @@ public class PlanningCenterClient {
                 .addConverterFactory(new JSONAPIConverterFactory(
                         new ObjectMapper().registerModule(new JavaTimeModule()).configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
                         org.quelea.planningcenter.model.webhooks.WebhookOrganization.class,
-                        org.quelea.planningcenter.model.webhooks.AvailableEvent.class))
+                        org.quelea.planningcenter.model.webhooks.AvailableEvent.class,
+                        org.quelea.planningcenter.model.webhooks.WebhookSubscription.class))
                 .build();
         return webhooks.create(org.quelea.planningcenter.service.webhooks.WebhooksService.class);
     }
