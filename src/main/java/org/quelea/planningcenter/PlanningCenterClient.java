@@ -22,6 +22,7 @@ import org.quelea.planningcenter.model.services.Media;
 import org.quelea.planningcenter.model.services.Organization;
 import org.quelea.planningcenter.model.services.Person;
 import org.quelea.planningcenter.model.services.Plan;
+import org.quelea.planningcenter.model.services.PlanImportMetadata;
 import org.quelea.planningcenter.model.services.PlanNote;
 import org.quelea.planningcenter.model.services.PlanNoteCategory;
 import org.quelea.planningcenter.model.services.PlanPerson;
@@ -78,7 +79,7 @@ public class PlanningCenterClient {
                         new ObjectMapper()
                                 .registerModule(new JavaTimeModule())
                                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
-                        Organization.class, Song.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class,
+                        Organization.class, Song.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class, PlanImportMetadata.class,
                         Schedule.class, PlanPerson.class, Person.class, AttachmentType.class, Series.class, Contributor.class, PlanTime.class, ItemTime.class, Team.class, Item.class, ItemNote.class, ItemNoteCategory.class,
                         Arrangement.class, Key.class, Layout.class, Attachment.class, Media.class, CustomSlide.class, AttachmentActivity.class))
                 .build();
