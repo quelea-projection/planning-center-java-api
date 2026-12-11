@@ -4,6 +4,8 @@ import com.github.jasminb.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.webhooks.AvailableEvent;
 import org.quelea.planningcenter.model.webhooks.WebhookOrganization;
 import org.quelea.planningcenter.model.webhooks.WebhookSubscription;
+import org.quelea.planningcenter.model.webhooks.WebhookEvent;
+import org.quelea.planningcenter.model.webhooks.WebhookDelivery;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
 import retrofit2.http.Body;
@@ -29,4 +31,10 @@ public interface WebhooksService {
     @PATCH("webhook_subscriptions/{id}") Call<JSONAPIDocument<WebhookSubscription>> updateSubscription(@Path("id") String id, @Body RequestBody document);
     @DELETE("webhook_subscriptions/{id}") Call<Void> deleteSubscription(@Path("id") String id);
     @POST("webhook_subscriptions/{id}/rotate_secret") Call<ResponseBody> rotateSecret(@Path("id") String id);
+    @GET("webhook_subscriptions/{subscription}/events") Call<JSONAPIDocument<List<WebhookEvent>>> events(@Path("subscription") String subscription, @QueryMap Map<String, String> parameters);
+    @GET("webhook_subscriptions/{subscription}/events/{event}") Call<JSONAPIDocument<WebhookEvent>> event(@Path("subscription") String subscription, @Path("event") String event);
+    @POST("webhook_subscriptions/{subscription}/events/{event}/ignore") Call<ResponseBody> ignoreEvent(@Path("subscription") String subscription, @Path("event") String event);
+    @POST("webhook_subscriptions/{subscription}/events/{event}/redeliver") Call<ResponseBody> redeliverEvent(@Path("subscription") String subscription, @Path("event") String event);
+    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries") Call<JSONAPIDocument<List<WebhookDelivery>>> deliveries(@Path("subscription") String subscription, @Path("event") String event, @QueryMap Map<String, String> parameters);
+    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries/{delivery}") Call<JSONAPIDocument<WebhookDelivery>> delivery(@Path("subscription") String subscription, @Path("event") String event, @Path("delivery") String delivery);
 }

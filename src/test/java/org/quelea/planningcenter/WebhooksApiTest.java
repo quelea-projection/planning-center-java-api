@@ -52,4 +52,30 @@ class WebhooksApiTest {
             assertEquals("POST /webhooks/v2/webhook_subscriptions/3/rotate_secret", requests.get(4));
         } finally { server.stop(0); }
     }
+    @Test void readsEventAndDeliveryHistoryAndCallsActions() throws Exception {
+        java.util.List<String> requests = new java.util.ArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            String path = exchange.getRequestURI().getPath(); requests.add(exchange.getRequestMethod() + " " + exchange.getRequestURI());
+            if (exchange.getRequestMethod().equals("POST")) { exchange.sendResponseHeaders(204, -1); exchange.close(); return; }
+            boolean delivery = path.contains("/deliveries");
+            boolean list = path.endsWith("/events") || path.endsWith("/deliveries");
+            String item = delivery
+                ? "{\"type\":\"Delivery\",\"id\":\"9\",\"attributes\":{\"status\":200,\"timing\":1.5}}"
+                : "{\"type\":\"Event\",\"id\":\"8\",\"attributes\":{\"status\":\"delivered\",\"uuid\":\"event-uuid\"}}";
+            byte[] bytes = ("{\"data\":" + (list ? "[" + item + "]" : item) + "}").getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, bytes.length); exchange.getResponseBody().write(bytes); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            assertEquals("delivered", client.webhooks().events("3", Collections.singletonMap("per_page", "10")).execute().body().get().get(0).getStatus());
+            assertEquals("event-uuid", client.webhooks().event("3", "8").execute().body().get().getUuid());
+            assertEquals(Integer.valueOf(200), client.webhooks().deliveries("3", "8", Collections.emptyMap()).execute().body().get().get(0).getStatus());
+            assertEquals(Double.valueOf(1.5), client.webhooks().delivery("3", "8", "9").execute().body().get().getTiming());
+            assertTrue(client.webhooks().ignoreEvent("3", "8").execute().isSuccessful());
+            assertTrue(client.webhooks().redeliverEvent("3", "8").execute().isSuccessful());
+            assertTrue(requests.get(0).contains("/webhooks/v2/webhook_subscriptions/3/events?per_page=10"));
+            assertEquals("POST /webhooks/v2/webhook_subscriptions/3/events/8/redeliver", requests.get(5));
+        } finally { server.stop(0); }
+    }
 }
