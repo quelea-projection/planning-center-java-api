@@ -10,6 +10,8 @@ public class OrganizationPath {
 
     private final Retrofit retrofit;
 
+    public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
+    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
     public SongsPath songs() {
         return new SongsPath(RetrofitUtil.appendPath(retrofit, "songs/"));
     }
