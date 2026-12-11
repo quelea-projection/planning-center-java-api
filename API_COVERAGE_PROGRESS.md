@@ -20,6 +20,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan, plan-item, song, arrangement and key create, update and delete endpoints.
 - Completed: Services service-type and media create, update and delete endpoints.
 - Completed: Services organization/service-type team collections, individual reads, service-type team creation and team archive/unarchive actions (raw action responses).
+- Completed: Services individual person reads and updates.
 - Completed: Services song-schedule collection and individual reads.
 - Completed: Services attachment preview action, media attachment read/update/delete, and arrangement attachment creation.
 - Completed: Services folder individual reads, create/update/delete and nested folder/service-type collection paths.
