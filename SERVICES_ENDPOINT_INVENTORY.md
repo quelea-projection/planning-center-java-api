@@ -216,8 +216,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
 - [ ] `POST /services/v2/service_types/{service_type_id}/create_plans`
-- [ ] `GET /services/v2/service_types/{service_type_id}/item_note_categories`
-- [ ] `GET /services/v2/service_types/{service_type_id}/item_note_categories/{item_note_category_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories`
+- [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories/{item_note_category_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/live_controllers`
 - [ ] `GET /services/v2/service_types/{service_type_id}/live_controllers/{live_controller_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_note_categories`
@@ -303,11 +303,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_assignments`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_assignments/{item_assignment_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_assignments/{item_assignment_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_notes/{item_note_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times/{item_time_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key`
@@ -439,7 +439,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
-- [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category`
+- [x] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category`
 - [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category/{item_note_category_id}`
 - [ ] `GET /services/v2/songs/{song_id}/song_schedules`
 - [ ] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`

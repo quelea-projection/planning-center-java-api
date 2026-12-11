@@ -18,6 +18,8 @@ public class ServiceTypePath {
     public PlanPersonTimePath planPersonTime(String id) { return new PlanPersonTimePath(RetrofitUtil.appendPath(retrofit, "plan_person_times/" + id + "/")); }
     public PublicViewsPath publicViews() { return new PublicViewsPath(RetrofitUtil.appendPath(retrofit, "public_view/")); }
     public PublicViewPath publicView(String id) { return new PublicViewPath(RetrofitUtil.appendPath(retrofit, "public_view/" + id + "/")); }
+    public ItemNoteCategoriesPath itemNoteCategories() { return new ItemNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/")); }
+    public ItemNoteCategoryPath itemNoteCategory(String id) { return new ItemNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));

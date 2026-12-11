@@ -12,6 +12,8 @@ public class ItemPath {
 
     public ItemAssignmentsPath itemAssignments() { return new ItemAssignmentsPath(RetrofitUtil.appendPath(retrofit, "item_assignments/")); }
     public ItemAssignmentPath itemAssignment(String id) { return new ItemAssignmentPath(RetrofitUtil.appendPath(retrofit, "item_assignments/" + id + "/")); }
+    public ItemNotesPath itemNotes() { return new ItemNotesPath(RetrofitUtil.appendPath(retrofit, "item_notes/")); }
+    public ItemNotePath itemNote(String id) { return new ItemNotePath(RetrofitUtil.appendPath(retrofit, "item_notes/" + id + "/")); }
     public AttachmentsPath attachments() {
         return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
     }

@@ -19,5 +19,6 @@ public class SongPath {
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
     public AttachmentPath attachment(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/")); }
     public TagsPath tags() { return new TagsPath(RetrofitUtil.appendPath(retrofit, "tags/")); }
+    public ItemPath lastScheduledItem(String id) { return new ItemPath(RetrofitUtil.appendPath(retrofit, "last_scheduled_item/" + id + "/")); }
     public SongService api() { return retrofit.create(SongService.class); }
 }
