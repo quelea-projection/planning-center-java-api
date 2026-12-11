@@ -1,0 +1,27 @@
+package org.quelea.planningcenter.service.services;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.Objects;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+
+/** Builds a JSON:API team creation document from assignable attributes and relationships. */
+public final class TeamWrite {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private TeamWrite() { }
+
+    public static RequestBody document(ObjectNode attributes) {
+        return document(attributes, null);
+    }
+
+    /** Relationships may include a service_types data array. */
+    public static RequestBody document(ObjectNode attributes, ObjectNode relationships) {
+        ObjectNode root = MAPPER.createObjectNode();
+        ObjectNode data = root.putObject("data");
+        data.put("type", "Team");
+        data.set("attributes", Objects.requireNonNull(attributes, "attributes"));
+        if (relationships != null) data.set("relationships", relationships);
+        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+    }
+}

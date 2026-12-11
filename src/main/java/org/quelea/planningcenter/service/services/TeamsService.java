@@ -9,5 +9,7 @@ import java.util.Map;
 public interface TeamsService {
     @GET(".") Call<JSONAPIDocument<List<Team>>> get();
     @GET(".") Call<JSONAPIDocument<List<Team>>> get(@QueryMap Map<String, String> parameters);
+    /** Create via a service type. The root collection is listed in OpenAPI but not in the vertex reference. */
     @POST(".") Call<JSONAPIDocument<Team>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Team>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }
