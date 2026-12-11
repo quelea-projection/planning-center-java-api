@@ -234,7 +234,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items/{item_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items/{item_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items/{item_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items/{item_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes`
 - [x] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes`
@@ -246,7 +246,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_times`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
@@ -366,7 +366,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view/{public_view_id}`

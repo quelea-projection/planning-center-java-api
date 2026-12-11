@@ -25,6 +25,7 @@ public class PlanPath {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
     }
 
+    public PlanPersonPath teamMember(String id) { return new PlanPersonPath(RetrofitUtil.appendPath(retrofit, "team_members/" + id + "/")); }
     public TeamMembersPath teamMembers() {
         return new TeamMembersPath(RetrofitUtil.appendPath(retrofit, "team_members/"));
     }

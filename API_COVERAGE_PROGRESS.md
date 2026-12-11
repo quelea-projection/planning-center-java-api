@@ -13,7 +13,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
 - Completed: plan and template note reads, creation, updates and deletion.
 - Completed: individual plan-note-category reads and template-note category association.
-- Completed: Services plan-template collection and individual reads, with item, note and team-member collection paths.
+- Completed: Services plan-template collection and individual reads, with item, note and team-member collection and individual paths.
 - Completed: Services plan-template create, update and delete operations.
 - Completed: Services plan and plan-template item reorder actions.
 - Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation.
