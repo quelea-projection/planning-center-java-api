@@ -11,5 +11,6 @@ public class PlanTemplatePath {
     public PlanTemplateService api() { return retrofit.create(PlanTemplateService.class); }
     public ItemsPath items() { return new ItemsPath(RetrofitUtil.appendPath(retrofit, "items/")); }
     public PlanNotesPath notes() { return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/")); }
+    public PlanNotePath note(String id) { return new PlanNotePath(RetrofitUtil.appendPath(retrofit, "notes/" + id + "/")); }
     public TeamMembersPath teamMembers() { return new TeamMembersPath(RetrofitUtil.appendPath(retrofit, "team_members/")); }
 }

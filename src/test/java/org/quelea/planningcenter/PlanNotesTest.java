@@ -24,4 +24,29 @@ class PlanNotesTest {
             assertEquals("Music", client.services().serviceType("1").planNoteCategories().api().get().execute().body().get().get(0).getName());
         } finally { server.stop(0); }
     }
+    @Test void createsPlanNoteAndReadsUpdatesAndDeletesTemplateNote() throws Exception {
+        java.util.List<String> requests = new java.util.ArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(); byte[] buffer = new byte[256]; int n;
+            while ((n = exchange.getRequestBody().read(buffer)) != -1) out.write(buffer, 0, n);
+            requests.add(exchange.getRequestMethod() + " " + exchange.getRequestURI().getPath() + " " + new String(out.toByteArray(), StandardCharsets.UTF_8));
+            if (exchange.getRequestMethod().equals("DELETE")) { exchange.sendResponseHeaders(204, -1); exchange.close(); return; }
+            byte[] bytes = "{\"data\":{\"type\":\"PlanNote\",\"id\":\"3\",\"attributes\":{\"content\":\"Hello\"}}}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, bytes.length); exchange.getResponseBody().write(bytes); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            okhttp3.RequestBody create = org.quelea.planningcenter.service.services.PlanNoteWrite.content(null, "Hello", "9");
+            assertTrue(client.services().serviceType("1").plan("2").notes().api().create(create).execute().isSuccessful());
+            org.quelea.planningcenter.service.services.PlanNoteService note = client.services().serviceType("1").planTemplate("4").note("3").api();
+            assertEquals("Hello", note.get().execute().body().get().getContent());
+            assertTrue(note.update(org.quelea.planningcenter.service.services.PlanNoteWrite.content("3", "Updated", null)).execute().isSuccessful());
+            assertTrue(note.delete().execute().isSuccessful());
+            assertTrue(requests.get(0).startsWith("POST /services/v2/service_types/1/plans/2/notes/ "));
+            assertTrue(requests.get(0).contains("\"plan_note_category\""));
+            assertTrue(requests.get(2).startsWith("PATCH /services/v2/service_types/1/plan_templates/4/notes/3/ "));
+            assertTrue(requests.get(3).startsWith("DELETE /services/v2/service_types/1/plan_templates/4/notes/3/ "));
+        } finally { server.stop(0); }
+    }
 }
