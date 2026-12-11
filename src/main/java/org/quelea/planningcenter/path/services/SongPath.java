@@ -9,6 +9,8 @@ import org.quelea.planningcenter.service.services.SongService;
 public class SongPath {
     private final Retrofit retrofit;
 
+    public SongSchedulesPath schedules() { return new SongSchedulesPath(RetrofitUtil.appendPath(retrofit, "song_schedules/")); }
+    public SongSchedulePath schedule(String id) { return new SongSchedulePath(RetrofitUtil.appendPath(retrofit, "song_schedules/" + id + "/")); }
     public ArrangementsPath arrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "arrangements/")); }
     public ArrangementPath arrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangements/" + id + "/")); }
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
