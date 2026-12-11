@@ -9,10 +9,15 @@ import retrofit2.http.PATCH;
 import retrofit2.http.DELETE;
 import retrofit2.http.Body;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
+import retrofit2.http.Path;
 
 public interface SongService {
     /** Replaces all tags assigned to this resource. */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
+    /** Restores an archived arrangement through its unscoped endpoint. */
+    @POST("unscoped_arrangements/{arrangementId}/unarchive")
+    Call<ResponseBody> unarchiveArrangement(@Path("arrangementId") String arrangementId);
     @GET(".")
     Call<JSONAPIDocument<Song>> get();
     @PATCH(".") Call<JSONAPIDocument<Song>> update(@Body RequestBody document);

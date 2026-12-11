@@ -9,10 +9,12 @@ import retrofit2.http.PATCH;
 import retrofit2.http.DELETE;
 import retrofit2.http.Body;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 
 public interface ArrangementService {
     /** Replaces all tags assigned to this resource. */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
+    @POST("archive") Call<ResponseBody> archive();
     @GET(".")
     Call<JSONAPIDocument<Arrangement>> get();
     @PATCH(".") Call<JSONAPIDocument<Arrangement>> update(@Body RequestBody document);
