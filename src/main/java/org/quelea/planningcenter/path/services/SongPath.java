@@ -11,6 +11,9 @@ public class SongPath {
 
     public SongSchedulesPath schedules() { return new SongSchedulesPath(RetrofitUtil.appendPath(retrofit, "song_schedules/")); }
     public SongSchedulePath schedule(String id) { return new SongSchedulePath(RetrofitUtil.appendPath(retrofit, "song_schedules/" + id + "/")); }
+    /** Includes archived arrangements so they can be found for restoration. */
+    public ArrangementsPath unscopedArrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "unscoped_arrangements/")); }
+    public ArrangementPath unscopedArrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "unscoped_arrangements/" + id + "/")); }
     public ArrangementsPath arrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "arrangements/")); }
     public ArrangementPath arrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangements/" + id + "/")); }
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }

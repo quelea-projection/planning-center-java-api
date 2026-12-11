@@ -445,9 +445,9 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`
 - [ ] `GET /services/v2/songs/{song_id}/tags`
 - [ ] `GET /services/v2/songs/{song_id}/tags/{tag_id}`
-- [ ] `GET /services/v2/songs/{song_id}/unscoped_arrangements`
+- [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements`
 - [ ] `DELETE /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
-- [ ] `GET /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
+- [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
 
 ## TagGroup
