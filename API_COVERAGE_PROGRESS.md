@@ -16,7 +16,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-template collection and individual reads, with item, note and team-member collection and individual paths.
 - Completed: Services plan-template create, update and delete operations; plan and template query options and response fields audited.
 - Completed: Services plan and plan-template item reorder actions.
-- Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation.
+- Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation. Reminder array and documented map shapes are tested locally; map team IDs must fit the existing integer API and real response shape remains unverified.
 - Completed: Services plan, plan-item, song, arrangement and key create, update and delete endpoints; music resource query options and response fields audited.
 - Completed: Services service-type and media create, update and delete endpoints; media and service-type query parameters audited. Folder Campus linkage and documented singular ancestor mapping are supported.
 - Completed: Services media archive (immediate or scheduled) and unarchive actions.

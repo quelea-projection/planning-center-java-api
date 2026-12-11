@@ -248,10 +248,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_times`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_times`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments`
 - [x] `POST /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}`
@@ -351,7 +351,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes/{note_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes/{note_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`

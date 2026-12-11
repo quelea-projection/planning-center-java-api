@@ -23,7 +23,12 @@ public class PlanTime extends BaseModel {
     private String timeType;
     private boolean recorded;
     @JsonProperty("team_reminders")
+    @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TeamRemindersDeserializer.class)
     private List<Reminder> teamReminders;
+    @JsonProperty("scheduled_team_ids")
+    private List<String> scheduledTeamIds;
+    @JsonProperty("special_service_time")
+    private Boolean specialServiceTime;
     @JsonProperty("starts_at")
     private Instant startsAt;
     @JsonProperty("ends_at")
@@ -35,4 +40,6 @@ public class PlanTime extends BaseModel {
 
     @Relationship("assigned_teams")
     private List<Team> assignedTeams;
+    @Relationship("assigned_positions")
+    private List<TeamPosition> assignedPositions;
 }

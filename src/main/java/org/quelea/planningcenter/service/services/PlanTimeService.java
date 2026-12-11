@@ -8,9 +8,12 @@ import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.PATCH;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 
 public interface PlanTimeService {
     @GET(".") Call<JSONAPIDocument<PlanTime>> get();
+    @GET(".") Call<JSONAPIDocument<PlanTime>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<PlanTime>> update(@Body RequestBody document);
     @DELETE(".") Call<Void> delete();
 }
