@@ -61,3 +61,5 @@ The published artifact is `org.quelea:planning-center`. Building and testing req
 See [Sonatype's Maven publishing guide](https://central.sonatype.org/publish/publish-portal-maven/) and [signing requirements](https://central.sonatype.org/publish/requirements/gpg/). The plugin's snapshot publishing support requires separate Central Portal setup.
 
 API callers should handle `429` responses and respect `Retry-After`; see [Planning Center rate limiting](https://api.planningcenteronline.com/docs/overview/rate-limiting/).
+
+For a single organization's own scripts, a Planning Center personal access token can be used with `PlanningCenterClient.withPersonalAccessToken(clientId, secret)`. Keep both values secret. Distributed integrations serving multiple organizations should use OAuth.

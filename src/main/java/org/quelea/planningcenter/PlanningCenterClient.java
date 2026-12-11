@@ -46,12 +46,28 @@ public class PlanningCenterClient {
     }
 
     PlanningCenterClient(AuthToken authToken, String baseUrl) {
+        this(() -> "Bearer " + authToken.getCurrentAccessToken().orElse("0"), baseUrl);
+    }
+
+    /** Creates a client authenticated as the owner of a personal access token. */
+    public static PlanningCenterClient withPersonalAccessToken(String clientId, String secret) {
+        return withPersonalAccessToken(clientId, secret, "https://api.planningcenteronline.com/");
+    }
+
+    static PlanningCenterClient withPersonalAccessToken(String clientId, String secret, String baseUrl) {
+        String authorization = okhttp3.Credentials.basic(
+                java.util.Objects.requireNonNull(clientId, "clientId"),
+                java.util.Objects.requireNonNull(secret, "secret"));
+        return new PlanningCenterClient(() -> authorization, baseUrl);
+    }
+
+    private PlanningCenterClient(java.util.function.Supplier<String> authorization, String baseUrl) {
         retrofit = new Retrofit.Builder()
                 .baseUrl(baseUrl)
                 .client(new OkHttpClient.Builder()
                         .addInterceptor(chain ->
                                 chain.proceed(chain.request().newBuilder()
-                                        .header("Authorization", "Bearer " + authToken.getCurrentAccessToken().orElse("0"))
+                                        .header("Authorization", authorization.get())
                                         .build())
                         )
                         .build())
