@@ -336,11 +336,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules/{my_schedule_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`

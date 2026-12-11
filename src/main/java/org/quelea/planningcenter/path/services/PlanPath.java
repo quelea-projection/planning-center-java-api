@@ -39,6 +39,8 @@ public class PlanPath {
         return new ItemPath(RetrofitUtil.appendPath(retrofit, "items/" + id + "/"));
     }
 
+    public NeededPositionsPath neededPositions() { return new NeededPositionsPath(RetrofitUtil.appendPath(retrofit, "needed_positions/")); }
+    public NeededPositionPath neededPosition(String id) { return new NeededPositionPath(RetrofitUtil.appendPath(retrofit, "needed_positions/" + id + "/")); }
     public PlanService api() {
         return retrofit.create(PlanService.class);
     }
