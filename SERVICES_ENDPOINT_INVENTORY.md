@@ -9,8 +9,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## AttachmentType
 
-- [ ] `GET /services/v2/attachment_types`
-- [ ] `GET /services/v2/attachment_types/{attachment_type_id}`
+- [x] `GET /services/v2/attachment_types`
+- [x] `GET /services/v2/attachment_types/{attachment_type_id}`
 
 ## Chat
 

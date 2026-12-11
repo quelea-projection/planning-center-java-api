@@ -24,6 +24,8 @@ public class OrganizationPath {
     public ReportTemplatePath reportTemplate(String id) { return new ReportTemplatePath(RetrofitUtil.appendPath(retrofit, "report_templates/" + id + "/")); }
     public SeriesCollectionPath series() { return new SeriesCollectionPath(RetrofitUtil.appendPath(retrofit, "series/")); }
     public SeriesPath series(String id) { return new SeriesPath(RetrofitUtil.appendPath(retrofit, "series/" + id + "/")); }
+    public AttachmentTypesPath attachmentTypes() { return new AttachmentTypesPath(RetrofitUtil.appendPath(retrofit, "attachment_types/")); }
+    public AttachmentTypePath attachmentType(String id) { return new AttachmentTypePath(RetrofitUtil.appendPath(retrofit, "attachment_types/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
     public SongsPath songs() {
