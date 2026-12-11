@@ -8,6 +8,7 @@ import org.quelea.planningcenter.auth.AuthToken;
 import org.quelea.planningcenter.model.services.Arrangement;
 import org.quelea.planningcenter.model.services.ArrangementSections;
 import org.quelea.planningcenter.model.services.Attachment;
+import org.quelea.planningcenter.model.services.Attendance;
 import org.quelea.planningcenter.model.services.AttachmentActivity;
 import org.quelea.planningcenter.model.services.AttachmentType;
 import org.quelea.planningcenter.model.services.AttachmentTypeGroup;
@@ -105,7 +106,7 @@ public class PlanningCenterClient {
                                 .registerModule(new JavaTimeModule())
                                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
                         Organization.class, Song.class, SongSchedule.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class, PlanImportMetadata.class,
-                        Schedule.class, PlanPerson.class, PlanPersonTime.class, Person.class, AttachmentType.class, AttachmentTypeGroup.class, Series.class, Contributor.class, PlanTime.class, ItemTime.class, Team.class, SplitTeamRehearsalAssignment.class, SchedulingPreference.class, ItemAssignment.class, NeededPosition.class, TeamLeader.class, AvailableSignup.class, SignupSheet.class, SignupSheetMetadata.class, ScheduledPerson.class, Chat.class, Blockout.class, BlockoutDate.class, BlockoutException.class, EmailTemplate.class, ReportTemplate.class, TextSetting.class, TeamPosition.class, PersonTeamPositionAssignment.class, Item.class, ItemNote.class, ItemNoteCategory.class,
+                        Schedule.class, PlanPerson.class, PlanPersonTime.class, Person.class, AttachmentType.class, AttachmentTypeGroup.class, Series.class, Contributor.class, PlanTime.class, ItemTime.class, Team.class, Attendance.class, SplitTeamRehearsalAssignment.class, SchedulingPreference.class, ItemAssignment.class, NeededPosition.class, TeamLeader.class, AvailableSignup.class, SignupSheet.class, SignupSheetMetadata.class, ScheduledPerson.class, Chat.class, Blockout.class, BlockoutDate.class, BlockoutException.class, EmailTemplate.class, ReportTemplate.class, TextSetting.class, TeamPosition.class, PersonTeamPositionAssignment.class, Item.class, ItemNote.class, ItemNoteCategory.class,
                         Arrangement.class, ArrangementSections.class, MediaSchedule.class, Tag.class, TagGroup.class, Key.class, Layout.class, Attachment.class, Media.class, CustomSlide.class, AttachmentActivity.class))
                 .build();
     }

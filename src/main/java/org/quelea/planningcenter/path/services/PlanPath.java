@@ -10,6 +10,8 @@ public class PlanPath {
 
     private final Retrofit retrofit;
 
+    public AttendancesPath attendances() { return new AttendancesPath(RetrofitUtil.appendPath(retrofit, "attendances/")); }
+    public AttendancePath attendance(String id) { return new AttendancePath(RetrofitUtil.appendPath(retrofit, "attendances/" + id + "/")); }
     public PlanNotesPath notes() {
         return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
     }
