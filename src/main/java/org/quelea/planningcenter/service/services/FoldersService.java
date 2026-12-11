@@ -4,6 +4,9 @@ import com.github.jasminb.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Folder;
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.POST;
+import retrofit2.http.Body;
+import okhttp3.RequestBody;
 import retrofit2.http.QueryMap;
 import java.util.Map;
 import java.util.List;
@@ -21,4 +24,5 @@ public interface FoldersService {
 
     @GET(".")
     Call<JSONAPIDocument<List<Folder>>> getWithParams(@QueryMap Map<String, String> paramsMap);
+    @POST(".") Call<JSONAPIDocument<Folder>> create(@Body RequestBody document);
 }

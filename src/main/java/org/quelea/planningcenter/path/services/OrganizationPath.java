@@ -24,6 +24,10 @@ public class OrganizationPath {
         return new FoldersPath(RetrofitUtil.appendPath(retrofit, "folders/"));
     }
 
+    public FolderPath folder(String id) {
+        return new FolderPath(RetrofitUtil.appendPath(retrofit, "folders/" + id + "/"));
+    }
+
     public MediasPath media() {
         return new MediasPath(RetrofitUtil.appendPath(retrofit, "media/"));
     }
