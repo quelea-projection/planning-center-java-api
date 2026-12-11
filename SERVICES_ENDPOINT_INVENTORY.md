@@ -341,7 +341,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
@@ -355,7 +355,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`

@@ -38,6 +38,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services person plan-person reads, updates, deletion and associations; plan team-member creation.
 - Completed: Services split-team rehearsal assignment CRUD and team association.
 - Completed: Services series collection and individual reads, series plan reads and plan series association.
+- Completed: Services next- and previous-plan associations.
 - Completed: Services plan attendance collection and individual reads, including series-scoped routes.
 - Completed: Services plan needed-position CRUD.
 - Completed: Services plan item-assignment reads, creation and deletion, including person and team-position linkages.
