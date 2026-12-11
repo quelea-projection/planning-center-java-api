@@ -16,6 +16,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-template collection and individual reads, with item, note and team-member collection paths.
 - Completed: Services plan-template create, update and delete operations.
 - Completed: Services plan and plan-template item reorder actions.
+- Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation.
 - Completed: Services plan, plan-item, song, arrangement and key create, update and delete endpoints.
 - Completed: Services service-type and media create, update and delete endpoints.
 - Completed: Services song-schedule collection and individual reads.
