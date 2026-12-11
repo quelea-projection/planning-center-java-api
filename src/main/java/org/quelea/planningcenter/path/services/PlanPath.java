@@ -10,6 +10,14 @@ public class PlanPath {
 
     private final Retrofit retrofit;
 
+    public PlanTimesPath planTimes() {
+        return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
+    }
+
+    public TeamMembersPath teamMembers() {
+        return new TeamMembersPath(RetrofitUtil.appendPath(retrofit, "team_members/"));
+    }
+
     public AttachmentsPath attachments() {
         return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/"));
     }

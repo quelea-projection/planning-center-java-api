@@ -103,4 +103,13 @@ class ServicesIntegrationTest {
         assertTrue(plan.item("3").attachments().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/items/3/attachments/"));
         assertTrue(plan.item("3").attachment("4").api().open().request().url().encodedPath().endsWith("/items/3/attachments/4/open"));
     }
+    @Test void planTimesAndTeamMembersSupportQueries() {
+        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
+                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), PlanTime.class, PlanPerson.class)).build();
+        org.quelea.planningcenter.path.services.PlanPath plan = new OrganizationPath(retrofit).serviceType("1").plan("2");
+        assertTrue(plan.planTimes().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/plan_times/"));
+        okhttp3.HttpUrl url = plan.teamMembers().api().get(Collections.singletonMap("filter", "confirmed")).request().url();
+        assertTrue(url.encodedPath().endsWith("/service_types/1/plans/2/team_members/"));
+        assertEquals("confirmed", url.queryParameter("filter"));
+    }
 }
