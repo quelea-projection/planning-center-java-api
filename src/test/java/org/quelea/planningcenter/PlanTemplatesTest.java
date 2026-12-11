@@ -48,4 +48,22 @@ class PlanTemplatesTest {
             assertTrue(received.get(2).startsWith("DELETE /services/v2/service_types/1/plan_templates/7/ "));
         } finally { server.stop(0); }
     }
+    @Test void reordersPlanAndTemplateItems() throws Exception {
+        java.util.List<String> requests = new java.util.ArrayList<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream(); byte[] buffer = new byte[128]; int n;
+            while ((n = exchange.getRequestBody().read(buffer)) != -1) output.write(buffer, 0, n);
+            requests.add(exchange.getRequestURI().getPath() + " " + new String(output.toByteArray(), StandardCharsets.UTF_8));
+            exchange.sendResponseHeaders(204, -1); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            assertTrue(client.services().serviceType("1").plan("2").api().reorderItems(org.quelea.planningcenter.service.services.PlanItemReorder.sequence(java.util.Arrays.asList("5", "1"))).execute().isSuccessful());
+            assertTrue(client.services().serviceType("1").planTemplate("3").api().reorderItems(org.quelea.planningcenter.service.services.PlanItemReorder.sequence(java.util.Collections.singletonList("4"))).execute().isSuccessful());
+            assertTrue(requests.get(0).startsWith("/services/v2/service_types/1/plans/2/item_reorder "));
+            assertTrue(requests.get(0).contains("\"sequence\":[\"5\",\"1\"]"));
+            assertTrue(requests.get(1).startsWith("/services/v2/service_types/1/plan_templates/3/item_reorder "));
+        } finally { server.stop(0); }
+    }
 }
