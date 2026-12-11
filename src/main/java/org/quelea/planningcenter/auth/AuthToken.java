@@ -35,7 +35,7 @@ public class AuthToken {
     public synchronized Optional<String> getCurrentAccessToken() {
         if (!token.toAccessToken().isTokenValid()) {
             token = tokenClient.getNewRefreshToken(clientDetails, token);
-            if (refreshTokenUpdater != null && token.getRefreshToken()!=null) {
+            if (refreshTokenUpdater != null && token.getRefreshToken() != null) {
                 refreshTokenUpdater.tokenUpdated(token.getRefreshToken());
             }
         }
@@ -45,6 +45,4 @@ public class AuthToken {
     public synchronized String getCurrentRefreshToken() {
         return token.getRefreshToken();
     }
-
-
 }

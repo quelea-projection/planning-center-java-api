@@ -17,9 +17,14 @@ public class TokenClient {
     private final String tokenUrl;
     private final OkHttpClient client;
 
-    public TokenClient() { this("https://api.planningcenteronline.com/oauth/token", new OkHttpClient()); }
+    public TokenClient() {
+        this("https://api.planningcenteronline.com/oauth/token", new OkHttpClient());
+    }
 
-    TokenClient(String tokenUrl, OkHttpClient client) { this.tokenUrl = tokenUrl; this.client = client; }
+    TokenClient(String tokenUrl, OkHttpClient client) {
+        this.tokenUrl = tokenUrl;
+        this.client = client;
+    }
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
             .configure(FAIL_ON_UNKNOWN_PROPERTIES, false)
@@ -36,7 +41,9 @@ public class TokenClient {
                 .add("client_id", clientDetails.getClientId())
                 .add("client_secret", clientDetails.getClientSecret())
                 .add("redirect_uri", redirectUri);
-        if (verifier != null) builder.add("code_verifier", verifier);
+        if (verifier != null) {
+            builder.add("code_verifier", verifier);
+        }
         return makeRequest(builder.build());
     }
 
