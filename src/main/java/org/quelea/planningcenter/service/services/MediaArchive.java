@@ -1,0 +1,23 @@
+package org.quelea.planningcenter.service.services;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.Objects;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+
+/** Builds a scheduled media archive action document. */
+public final class MediaArchive {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private MediaArchive() { }
+
+    /** The time is an ISO 8601 date-time accepted by the Services API. */
+    public static RequestBody at(String time) {
+        ObjectNode data = MAPPER.createObjectNode();
+        data.put("type", "MediaArchive");
+        data.putObject("attributes").put("time", Objects.requireNonNull(time, "time"));
+        ObjectNode root = MAPPER.createObjectNode();
+        root.set("data", data);
+        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+    }
+}
