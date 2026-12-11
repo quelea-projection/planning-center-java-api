@@ -15,6 +15,8 @@ public class PlanPath {
     public PlanNotePath note(String id) { return new PlanNotePath(RetrofitUtil.appendPath(retrofit, "notes/" + id + "/")); }
     public PlanPath nextPlan() { return new PlanPath(RetrofitUtil.appendPath(retrofit, "next_plan/")); }
     public PlanPath previousPlan() { return new PlanPath(RetrofitUtil.appendPath(retrofit, "previous_plan/")); }
+    public LivesPath live() { return new LivesPath(RetrofitUtil.appendPath(retrofit, "live/")); }
+    public LivePath live(String id) { return new LivePath(RetrofitUtil.appendPath(retrofit, "live/" + id + "/")); }
     public PlanNotesPath notes() {
         return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
     }
