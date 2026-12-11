@@ -25,4 +25,5 @@ public interface MediasService {
     @GET(".")
     Call<JSONAPIDocument<List<Media>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<Media>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Media>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

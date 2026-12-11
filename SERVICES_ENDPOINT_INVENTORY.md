@@ -46,12 +46,12 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Media
 
-- [ ] `GET /services/v2/media`
-- [ ] `POST /services/v2/media`
-- [ ] `DELETE /services/v2/media/{media_id}`
-- [ ] `GET /services/v2/media/{media_id}`
-- [ ] `PATCH /services/v2/media/{media_id}`
-- [ ] `POST /services/v2/media/{media_id}/archive`
+- [x] `GET /services/v2/media`
+- [x] `POST /services/v2/media`
+- [x] `DELETE /services/v2/media/{media_id}`
+- [x] `GET /services/v2/media/{media_id}`
+- [x] `PATCH /services/v2/media/{media_id}`
+- [x] `POST /services/v2/media/{media_id}/archive`
 - [x] `POST /services/v2/media/{media_id}/assign_tags`
 - [ ] `GET /services/v2/media/{media_id}/attachments`
 - [ ] `POST /services/v2/media/{media_id}/attachments`
@@ -65,11 +65,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
 - [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
 - [x] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
-- [ ] `GET /services/v2/media/{media_id}/media_schedules`
-- [ ] `GET /services/v2/media/{media_id}/media_schedules/{media_schedule_id}`
+- [x] `GET /services/v2/media/{media_id}/media_schedules`
+- [x] `GET /services/v2/media/{media_id}/media_schedules/{media_schedule_id}`
 - [x] `GET /services/v2/media/{media_id}/tags`
 - [x] `GET /services/v2/media/{media_id}/tags/{tag_id}`
-- [ ] `POST /services/v2/media/{media_id}/unarchive`
+- [x] `POST /services/v2/media/{media_id}/unarchive`
 
 ## Organization
 

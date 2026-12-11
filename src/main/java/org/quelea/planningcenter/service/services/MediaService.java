@@ -4,6 +4,8 @@ import com.github.jasminb.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Media;
 import retrofit2.Call;
 import retrofit2.http.GET;
+import retrofit2.http.QueryMap;
+import java.util.Map;
 import retrofit2.http.POST;
 import retrofit2.http.PATCH;
 import retrofit2.http.DELETE;
@@ -22,6 +24,8 @@ public interface MediaService {
 
     @GET(".")
     Call<JSONAPIDocument<Media>> get();
+    @GET(".") Call<JSONAPIDocument<Media>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Media>> update(@Body RequestBody document);
+    @PATCH(".") Call<JSONAPIDocument<Media>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @DELETE(".") Call<Void> delete();
 }
