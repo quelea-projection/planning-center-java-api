@@ -41,4 +41,23 @@ class ClientBehaviorTest {
             assertTrue(client.isConnected()); assertEquals(okhttp3.Credentials.basic("identifier", "secret"), authorization.get());
         } finally { server.stop(0); }
     }
+    @Test void rawRequestsUseAuthenticationAndRejectAnotherOrigin() throws Exception {
+        AtomicReference<String> auth = new AtomicReference<>(); AtomicReference<String> path = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            auth.set(exchange.getRequestHeaders().getFirst("Authorization")); path.set(exchange.getRequestURI().toString());
+            byte[] body = "{\"data\":[]}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length); exchange.getResponseBody().write(body); exchange.close();
+        }); server.start();
+        try {
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
+            try (okhttp3.Response response = client.request("GET", "/people/v2/people?per_page=2", null).execute()) {
+                assertEquals(200, response.code()); assertEquals("{\"data\":[]}", response.body().string());
+            }
+            assertEquals(okhttp3.Credentials.basic("id", "secret"), auth.get());
+            assertEquals("/people/v2/people?per_page=2", path.get());
+            assertThrows(IllegalArgumentException.class, () -> client.request("GET", "https://example.com/steal", null));
+            assertThrows(IllegalArgumentException.class, () -> client.request("GET", "//evil.example/path", null));
+        } finally { server.stop(0); }
+    }
 }

@@ -85,6 +85,19 @@ public class PlanningCenterClient {
                 .build();
     }
 
+    /** Creates an authenticated request to a relative Planning Center API path. */
+    public okhttp3.Call request(String method, String path, okhttp3.RequestBody body) {
+        okhttp3.HttpUrl base = retrofit.baseUrl();
+        okhttp3.HttpUrl target = base.resolve(java.util.Objects.requireNonNull(path, "path"));
+        if (target == null || !target.scheme().equals(base.scheme()) || !target.host().equals(base.host())
+                || target.port() != base.port() || target.username().length() != 0 || target.password().length() != 0) {
+            throw new IllegalArgumentException("Request must use the configured API origin");
+        }
+        okhttp3.Request request = new okhttp3.Request.Builder().url(target)
+                .method(method, body).build();
+        return retrofit.callFactory().newCall(request);
+    }
+
     public boolean isConnected() {
         try {
             return services().api().get().execute().isSuccessful();
