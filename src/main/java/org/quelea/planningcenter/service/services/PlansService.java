@@ -25,4 +25,5 @@ public interface PlansService {
     @GET(".")
     Call<JSONAPIDocument<List<Plan>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     @POST(".") Call<JSONAPIDocument<Plan>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<Plan>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

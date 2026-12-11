@@ -61,6 +61,11 @@ public class Plan extends BaseModel {
     private Instant sortDate;
     @JsonProperty("last_time_at")
     private Instant lastTimeAt;
+    @JsonProperty("can_view_order") private Boolean canViewOrder;
+    @JsonProperty("planning_center_url") private String planningCenterUrl;
+    @JsonProperty("prefers_order_view") private Boolean prefersOrderView;
+    @JsonProperty("public_by_schedule") private Boolean publicBySchedule;
+    private Boolean rehearsable;
     private String permissions;
     private String dates;
     @JsonProperty("short_dates")

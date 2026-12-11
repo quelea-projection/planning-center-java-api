@@ -18,4 +18,5 @@ public interface PlanTemplatesService {
         return createDocument(PlanTemplateWrite.name(null, name));
     }
     @POST(".") Call<JSONAPIDocument<PlanTemplate>> createDocument(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<PlanTemplate>> createDocument(@Body RequestBody document, @QueryMap Map<String, String> parameters);
 }

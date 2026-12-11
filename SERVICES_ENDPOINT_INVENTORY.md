@@ -224,13 +224,13 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_note_categories/{plan_note_category_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_person_times`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_person_times/{plan_person_time_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/import`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/item_reorder`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_templates`
+- [x] `POST /services/v2/service_types/{service_type_id}/plan_templates`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}`
+- [x] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/import`
+- [x] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/item_reorder`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/items/{item_id}`
@@ -259,11 +259,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}/team`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}/team/{team_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
@@ -278,8 +278,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/autoschedule` ? action and documented-example builder added; request shape needs live verification because the example differs from JSON:API
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/contributors/{contributor_id}`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/import`
-- [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/item_reorder`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/import`
+- [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/item_reorder`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
