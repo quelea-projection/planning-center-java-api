@@ -175,27 +175,27 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}`
 - [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/current_item_time`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/current_item_time/{current_item_time_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/current_item_time/{current_item_time_id}`
 - [x] `POST /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/go_to_next_item`
 - [x] `POST /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/go_to_previous_item`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items`
-- [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
+- [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/items/{item_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/next_item_time`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/next_item_time/{next_item_time_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/next_item_time/{next_item_time_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type`
-- [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
+- [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/service_type/{service_type_id}`
 - [x] `POST /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/toggle_control`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans`
-- [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
+- [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
 - [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team`
 - [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team/{team_id}`
 - [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time`
