@@ -386,15 +386,15 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags/{tag_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team/{team_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/teams`
+- [x] `GET /services/v2/service_types/{service_type_id}/teams`
 - [x] `POST /services/v2/service_types/{service_type_id}/teams`
-- [ ] `GET /services/v2/service_types/{service_type_id}/teams/{team_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/teams/{team_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/time_preference_options`
 - [x] `GET /services/v2/service_types/{service_type_id}/time_preference_options/{time_preference_option_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/unscoped_plans`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/unscoped_plans/{unscoped_plan_id}`
 
 ## Song
 

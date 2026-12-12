@@ -23,6 +23,7 @@ public class ServiceTypePath {
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
     public LiveControllersPath liveControllers() { return new LiveControllersPath(RetrofitUtil.appendPath(retrofit, "live_controllers/")); }
     public LiveControllerPath liveController(String id) { return new LiveControllerPath(RetrofitUtil.appendPath(retrofit, "live_controllers/" + id + "/")); }
+    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
