@@ -436,19 +436,19 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/songs/{song_id}/attachments/{attachment_id}`
 - [x] `PATCH /services/v2/songs/{song_id}/attachments/{attachment_id}`
 - [x] `GET /services/v2/songs/{song_id}/last_scheduled_item`
-- [ ] `DELETE /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
-- [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
-- [ ] `PATCH /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
+- [x] `DELETE /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
+- [x] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
+- [x] `PATCH /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}`
 - [x] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category`
-- [ ] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category/{item_note_category_id}`
+- [x] `GET /services/v2/songs/{song_id}/last_scheduled_item/{last_scheduled_item_id}/item_notes/{item_note_id}/item_note_category/{item_note_category_id}`
 - [x] `GET /services/v2/songs/{song_id}/song_schedules`
 - [x] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`
 - [x] `GET /services/v2/songs/{song_id}/tags`
 - [x] `GET /services/v2/songs/{song_id}/tags/{tag_id}`
 - [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements`
-- [ ] `DELETE /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
+- [x] `DELETE /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
 - [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
-- [ ] `PATCH /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
+- [x] `PATCH /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
 
 ## TagGroup
 
