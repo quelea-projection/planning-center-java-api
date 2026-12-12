@@ -46,7 +46,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan attendance and contributor collection and individual reads, including series-scoped routes.
 - Completed: Services Live controller collection and individual reads.
 - Completed: Services Live reads, writes, actions and associations; the vertex reference and OpenAPI list different parent scopes for some operations; nested Live routes follow OpenAPI.
-- Completed: Services plan needed-position CRUD.
+- Completed: Services plan needed-position CRUD and series-scoped team/time associations listed by OpenAPI.
 - Completed: Services plan item-assignment reads, creation and deletion, including person and team-position linkages.
 - Completed: Services item-note CRUD and category reads, including last-scheduled-item category association.
 - Completed: Services item-time collection and individual reads.

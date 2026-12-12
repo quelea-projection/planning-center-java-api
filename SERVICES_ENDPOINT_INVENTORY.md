@@ -171,9 +171,9 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/series`
 - [x] `GET /services/v2/series/{series_id}`
 - [x] `GET /services/v2/series/{series_id}/plans`
-- [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}`
+- [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
 - [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/controller/{controller_id}`
@@ -196,12 +196,12 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
 - [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
 - [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/live/{live_id}/watchable_plans/{watchable_plan_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team/{team_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time`
-- [ ] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
-- [ ] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
-- [ ] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/team/{team_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time`
+- [x] `DELETE /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
+- [x] `GET /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
+- [x] `PATCH /services/v2/series/{series_id}/plans/{plan_id}/needed_positions/{needed_position_id}/time/{time_id}`
 
 ## ServiceType
 
