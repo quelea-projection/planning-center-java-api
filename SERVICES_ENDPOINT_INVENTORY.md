@@ -370,21 +370,21 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view/{public_view_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments`
-- [ ] `POST /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments`
+- [x] `POST /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position/{team_position_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags/{tag_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team/{team_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/teams`
 - [x] `POST /services/v2/service_types/{service_type_id}/teams`

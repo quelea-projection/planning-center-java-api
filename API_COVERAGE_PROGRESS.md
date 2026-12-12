@@ -23,7 +23,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services arrangement archive, unscoped arrangement reads, and unarchive through its unscoped route.
 - Completed: Services arrangement section collection and individual reads.
 - Completed: Services organization/service-type team collections, individual reads, service-type team creation and team archive/unarchive actions (raw action responses); plan signup teams, team people and service-type reads; team attributes, creation document and query parameters audited. OpenAPI lists root team creation while the vertex reference lists creation under a service type.
-- Completed: Services team position collection and individual reads, position tags and team associations, and scoped assignment queries and writes.
+- Completed: Services team position collection and individual reads, position tags and team associations, and scoped assignment queries and writes; verified entries reconciled with existing tests.
 - Completed: Services team-leader reads and person/team associations, including individual nested routes.
 - Completed: Services person team-position assignment reads, writes and person/position associations; team-scoped people, service-type and position-assignment routes.
 - Completed: Services person text setting collection and individual reads, and updates.
