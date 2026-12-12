@@ -73,8 +73,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 
 ## Organization
 
-- [ ] `GET /services/v2/plans`
-- [ ] `GET /services/v2/plans/{plan_id}`
+- [ ] `GET /services/v2/plans` ? raw wrapper added; documented Organization response type needs verification
+- [ ] `GET /services/v2/plans/{plan_id}` ? raw wrapper added; documented Organization response type needs verification
 
 ## Person
 
@@ -428,7 +428,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/sections`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags/{tag_id}`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive`
+- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive` ? reference lists scoped URL but requires unscoped endpoint; client route is inferred
 - [x] `POST /services/v2/songs/{song_id}/assign_tags`
 - [x] `GET /services/v2/songs/{song_id}/attachments`
 - [x] `POST /services/v2/songs/{song_id}/attachments`

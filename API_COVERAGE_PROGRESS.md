@@ -20,7 +20,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan, plan-item, song, arrangement and key create, update and delete endpoints; item and music resource query options and response fields audited.
 - Completed: Services service-type and media create, update and delete endpoints; media and service-type query parameters audited. Folder Campus linkage and documented singular ancestor mapping are supported.
 - Completed: Services media archive (immediate or scheduled) and unarchive actions.
-- Completed: Services arrangement archive, unscoped arrangement reads, and unarchive through its unscoped route.
+- Completed: Services arrangement archive and unscoped arrangement reads. Restore uses an inferred unscoped route: the reference lists a scoped URL but says the unscoped endpoint is required; live verification remains.
 - Completed: Services arrangement section collection and individual reads.
 - Completed: Services organization/service-type team collections, individual reads, service-type team creation and team archive/unarchive actions (raw action responses); plan signup teams, team people and service-type reads; service-type scoped team reads; team attributes, creation document and query parameters audited. OpenAPI lists root team creation while the vertex reference lists creation under a service type.
 - Completed: Services team position collection and individual reads, position tags and team associations, and scoped assignment queries and writes; verified entries reconciled with existing tests.
@@ -65,5 +65,6 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata; action tests cover options, errors and item reordering.
 - Services endpoint-by-endpoint audit inventory: [SERVICES_ENDPOINT_INVENTORY.md](SERVICES_ENDPOINT_INVENTORY.md) (439 operations in specification revision 16.5.0; unchecked entries still need individual contract verification).
 - Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
+- Added: raw Services root plans reads; OpenAPI describes Organization responses despite the plan-like path, so the actual response type remains unverified.
 - Documentation gaps: FolderPath, ServiceTypePath, SongbookStatus, SkippedAttachment and BlockoutScheduleConflict vertex references list root routes that collide with the organization endpoint; no distinct routes were found in the published OpenAPI. SkippedAttachment has a registered model but no invented endpoint.
 - Tests use local fixtures; real-account integration remains to be verified.
