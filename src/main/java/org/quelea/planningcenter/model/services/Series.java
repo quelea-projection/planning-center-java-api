@@ -11,6 +11,9 @@ import java.time.Instant;
 @EqualsAndHashCode(callSuper = true)
 @Type("Series")
 public class Series extends BaseModel {
+    @JsonProperty("artwork_original") private String artworkOriginal;
+    @JsonProperty("has_artwork") private Boolean hasArtwork;
+
 
     @JsonProperty("created_at")
     private Instant createdAt;

@@ -13,6 +13,10 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @Type("PlanPerson")
 public class PlanPerson extends BaseModel {
+    @JsonProperty("responds_to_person_name") private String respondsToPersonName;
+    @JsonProperty("scheduled_by_is_eligible_for_responds_to") private Boolean scheduledByIsEligibleForRespondsTo;
+    @JsonProperty("scheduled_by_name") private String scheduledByName;
+
 
     private String status;
     @JsonProperty("created_at")

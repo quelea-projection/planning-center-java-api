@@ -13,6 +13,9 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @Type("Item")
 public class Item extends BaseModel implements Attachable {
+    @JsonProperty("assigned_leader_ids") private List<com.fasterxml.jackson.databind.JsonNode> assignedLeaderIds;
+    @JsonProperty("assigned_unfilled_position_ids") private List<com.fasterxml.jackson.databind.JsonNode> assignedUnfilledPositionIds;
+
 
     private String title;
     private int sequence;

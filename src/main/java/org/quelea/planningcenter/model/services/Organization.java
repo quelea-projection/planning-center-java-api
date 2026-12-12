@@ -11,6 +11,14 @@ import java.time.Instant;
 @EqualsAndHashCode(callSuper = true)
 @Type("Organization")
 public class Organization extends BaseModel {
+    @JsonProperty("allow_mp3_download") private Boolean allowMp3Download;
+    @JsonProperty("calendar_starts_on_sunday") private Boolean calendarStartsOnSunday;
+    @JsonProperty("ccli_auto_reporting_enabled") private Boolean ccliAutoReportingEnabled;
+    @JsonProperty("extra_file_storage_allowed") private Boolean extraFileStorageAllowed;
+    @JsonProperty("file_storage_extra_charges") private Integer fileStorageExtraCharges;
+    @JsonProperty("rehearsal_pack_connected") private Boolean rehearsalPackConnected;
+    @JsonProperty("required_to_set_download_permission") private String requiredToSetDownloadPermission;
+
 
     private String ccli;
     @JsonProperty("created_at")
