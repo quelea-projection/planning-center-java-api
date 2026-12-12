@@ -331,43 +331,43 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules/{my_schedule_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/my_schedules/{my_schedule_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/needed_positions/{needed_position_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/next_plan/{next_plan_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes/{note_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes/{note_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/notes/{note_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/plan_times/{plan_time_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/previous_plan/{previous_plan_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series/{series_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/series/{series_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/signup_teams/{signup_team_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/team_members/{team_member_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view`
 - [x] `GET /services/v2/service_types/{service_type_id}/public_view/{public_view_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions`

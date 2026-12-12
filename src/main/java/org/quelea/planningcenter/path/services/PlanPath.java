@@ -20,6 +20,11 @@ public class PlanPath {
     public ContributorsPath contributors() { return new ContributorsPath(RetrofitUtil.appendPath(retrofit, "contributors/")); }
     public ContributorPath contributor(String id) { return new ContributorPath(RetrofitUtil.appendPath(retrofit, "contributors/" + id + "/")); }
     public SchedulesPath mySchedules() { return new SchedulesPath(RetrofitUtil.appendPath(retrofit, "my_schedules/")); }
+    public PlanTimePath planTime(String id) { return new PlanTimePath(RetrofitUtil.appendPath(retrofit, "plan_times/" + id + "/")); }
+    public PlanPath nextPlan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "next_plan/" + id + "/")); }
+    public PlanPath previousPlan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "previous_plan/" + id + "/")); }
+    public SchedulePath mySchedule(String id) { return new SchedulePath(RetrofitUtil.appendPath(retrofit, "my_schedules/" + id + "/")); }
+    public SeriesPath series(String id) { return new SeriesPath(RetrofitUtil.appendPath(retrofit, "series/" + id + "/")); }
     public PlanNotesPath notes() {
         return new PlanNotesPath(RetrofitUtil.appendPath(retrofit, "notes/"));
     }
