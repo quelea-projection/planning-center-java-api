@@ -12,6 +12,11 @@ public class PlanPersonPath {
     public TeamPath team() { return new TeamPath(RetrofitUtil.appendPath(retrofit, "team/")); }
     public PlanTimesPath planTimes() { return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/")); }
     public PlanTimesPath declinedPlanTimes() { return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "declined_plan_times/")); }
+    public PlanTimePath planTime(String id) { return new PlanTimePath(RetrofitUtil.appendPath(retrofit, "plan_times/" + id + "/")); }
+    public PlanTimePath declinedPlanTime(String id) { return new PlanTimePath(RetrofitUtil.appendPath(retrofit, "declined_plan_times/" + id + "/")); }
+    public PersonPath person(String id) { return new PersonPath(RetrofitUtil.appendPath(retrofit, "person/" + id + "/")); }
+    public PlanPath plan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "plan/" + id + "/")); }
+    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "team/" + id + "/")); }
     public PlanPersonTimesPath times() { return new PlanPersonTimesPath(RetrofitUtil.appendPath(retrofit, "plan_person_times/")); }
     public PlanPersonTimePath time(String id) { return new PlanPersonTimePath(RetrofitUtil.appendPath(retrofit, "plan_person_times/" + id + "/")); }
 }

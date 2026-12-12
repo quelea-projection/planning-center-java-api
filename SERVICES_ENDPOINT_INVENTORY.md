@@ -114,38 +114,38 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}`
 - [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times`
-- [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/declined_plan_times/{declined_plan_time_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
+- [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/person/{person_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan`
-- [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
+- [x] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
+- [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan/{plan_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_person_times/{plan_person_time_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times`
-- [ ] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
+- [x] `DELETE /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
+- [x] `PATCH /services/v2/people/{person_id}/plan_people/{plan_person_id}/plan_times/{plan_time_id}`
 - [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team`
-- [ ] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team/{team_id}`
+- [x] `GET /services/v2/people/{person_id}/plan_people/{plan_person_id}/team/{team_id}`
 - [x] `GET /services/v2/people/{person_id}/schedules`
 - [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}`
 - [x] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/accept`
 - [x] `POST /services/v2/people/{person_id}/schedules/{schedule_id}/decline`
 - [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times`
-- [ ] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
+- [x] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/declined_plan_times/{declined_plan_time_id}`
 - [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times`
-- [ ] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
+- [x] `DELETE /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
+- [x] `PATCH /services/v2/people/{person_id}/schedules/{schedule_id}/plan_times/{plan_time_id}`
 - [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team`
-- [ ] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team/{team_id}`
+- [x] `GET /services/v2/people/{person_id}/schedules/{schedule_id}/team/{team_id}`
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences`
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
 - [x] `GET /services/v2/people/{person_id}/tags`

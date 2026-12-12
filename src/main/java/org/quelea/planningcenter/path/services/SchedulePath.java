@@ -6,6 +6,7 @@ import retrofit2.Retrofit;
 @AllArgsConstructor
 public class SchedulePath {
     private final Retrofit retrofit;
+    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "team/" + id + "/")); }
     public ScheduleService api() { return retrofit.create(ScheduleService.class); }
     public PlanTimesPath planTimes() { return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/")); }
     public PlanTimePath planTime(String id) { return new PlanTimePath(RetrofitUtil.appendPath(retrofit, "plan_times/" + id + "/")); }
