@@ -19,6 +19,7 @@ public interface AttachmentService {
     /** Supports sparse fields, includes and blank_pages for page-order responses. */
     @GET(".") Call<JSONAPIDocument<Attachment>> get(@QueryMap Map<String, String> parameters);
     @PATCH(".") Call<JSONAPIDocument<Attachment>> update(@Body RequestBody document);
+    @PATCH(".") Call<JSONAPIDocument<Attachment>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @DELETE(".") Call<Void> delete();
 
     @POST("open")
