@@ -41,6 +41,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services split-team rehearsal assignment CRUD and team association.
 - Completed: Services series collection and individual reads, series plan reads and plan series association.
 - Completed: Services next- and previous-plan associations and unscoped plan reads.
+- Added: Services service-type create-plans raw action; the published reference does not specify its request envelope.
 - Added: Services plan autoschedule raw action and builder matching the vertex example; the singular relationship key differs from JSON:API and requires live verification.
 - Completed: Services plan attendance and contributor collection and individual reads, including series-scoped routes.
 - Completed: Services Live reads, writes, actions and associations; the vertex reference and OpenAPI list different parent scopes for some operations; nested Live routes follow OpenAPI.
