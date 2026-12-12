@@ -465,7 +465,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 ## Team
 
 - [x] `GET /services/v2/teams`
-- [ ] `POST /services/v2/teams`
+- [x] `POST /services/v2/teams` ? OpenAPI lists root creation; the Team vertex lists service-type creation
 - [x] `GET /services/v2/teams/{team_id}`
 - [x] `POST /services/v2/teams/{team_id}/archive`
 - [x] `GET /services/v2/teams/{team_id}/people`
@@ -481,6 +481,6 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `PATCH /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [x] `GET /services/v2/teams/{team_id}/team_leaders`
 - [x] `GET /services/v2/teams/{team_id}/team_leaders/{team_leader_id}`
-- [ ] `GET /services/v2/teams/{team_id}/team_positions`
+- [x] `GET /services/v2/teams/{team_id}/team_positions`
 - [x] `GET /services/v2/teams/{team_id}/team_positions/{team_position_id}`
 - [x] `POST /services/v2/teams/{team_id}/unarchive`
