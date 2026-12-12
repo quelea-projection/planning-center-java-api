@@ -286,9 +286,9 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments/{attachment_id}`
@@ -311,25 +311,25 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/item_times/{item_time_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/key/{key_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/media/{media_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_attachment/{selected_attachment_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/selected_background/{selected_background_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song`
-- [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
+- [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/song/{song_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/live/{live_id}`

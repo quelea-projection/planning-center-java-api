@@ -49,7 +49,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services item-note CRUD and category reads, including last-scheduled-item category association.
 - Completed: Services item-time collection and individual reads.
 - Completed: Services custom-slide CRUD under plan items and reads under last-scheduled items.
-- Completed: Services plan item song, arrangement, key, media, selected attachment and selected background associations.
+- Completed: Services plan item song, arrangement, key, media, selected attachment and selected background associations, including nested individual operations listed by OpenAPI.
 - Completed: Services person scheduling-preference reads, including household member relationships.
 - Completed: Services schedules and plan my-schedules reads, schedule associations and accept/decline actions; nested person schedule and plan-person related resource operations listed by OpenAPI.
 - Completed: Services current-person, person read/update, documented attributes and query parameters; tag assignment and tag/group reads audited.

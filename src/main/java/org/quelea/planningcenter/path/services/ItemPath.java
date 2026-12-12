@@ -16,6 +16,11 @@ public class ItemPath {
     public ItemNotePath itemNote(String id) { return new ItemNotePath(RetrofitUtil.appendPath(retrofit, "item_notes/" + id + "/")); }
     public ItemTimesPath itemTimes() { return new ItemTimesPath(RetrofitUtil.appendPath(retrofit, "item_times/")); }
     public ItemTimePath itemTime(String id) { return new ItemTimePath(RetrofitUtil.appendPath(retrofit, "item_times/" + id + "/")); }
+    public SongPath song(String id) { return new SongPath(RetrofitUtil.appendPath(retrofit, "song/" + id + "/")); }
+    public ArrangementPath arrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangement/" + id + "/")); }
+    public KeyPath key(String id) { return new KeyPath(RetrofitUtil.appendPath(retrofit, "key/" + id + "/")); }
+    public AttachmentPath selectedAttachment(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "selected_attachment/" + id + "/")); }
+    public AttachmentPath selectedBackground(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "selected_background/" + id + "/")); }
     public SongPath song() { return new SongPath(RetrofitUtil.appendPath(retrofit, "song/")); }
     public ArrangementPath arrangement() { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangement/")); }
     public KeyPath key() { return new KeyPath(RetrofitUtil.appendPath(retrofit, "key/")); }
