@@ -428,7 +428,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/sections`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags/{tag_id}`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive` ? reference lists scoped URL but requires unscoped endpoint; client route is inferred
+- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive` ? both scoped and inferred unscoped URLs are exposed; reference requires unscoped endpoint, live behavior unverified
 - [x] `POST /services/v2/songs/{song_id}/assign_tags`
 - [x] `GET /services/v2/songs/{song_id}/attachments`
 - [x] `POST /services/v2/songs/{song_id}/attachments`

@@ -17,6 +17,11 @@ public interface ArrangementService {
     /** Replaces all tags assigned to this resource. */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
     @POST("archive") Call<ResponseBody> archive();
+    /**
+     * Calls the URL listed by the reference. The same reference says restoration
+     * must use unscoped arrangements, so server behavior requires verification.
+     */
+    @POST("unarchive") Call<ResponseBody> unarchive();
     @GET(".")
     Call<JSONAPIDocument<Arrangement>> get();
     @GET(".") Call<JSONAPIDocument<Arrangement>> get(@QueryMap Map<String, String> parameters);
