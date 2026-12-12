@@ -6,6 +6,7 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 @AllArgsConstructor
 public class PersonPath {
     private final Retrofit retrofit;
+    public TagPath tag(String id) { return new TagPath(RetrofitUtil.appendPath(retrofit, "tags/" + id + "/")); }
     public TagsPath tags() { return new TagsPath(RetrofitUtil.appendPath(retrofit, "tags/")); }
     public PersonTeamPositionAssignmentsPath positionAssignments() { return new PersonTeamPositionAssignmentsPath(RetrofitUtil.appendPath(retrofit, "person_team_position_assignments/")); }
     public AvailableSignupsPath availableSignups() { return new AvailableSignupsPath(RetrofitUtil.appendPath(retrofit, "available_signups/")); }

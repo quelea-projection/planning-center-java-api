@@ -149,7 +149,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences`
 - [x] `GET /services/v2/people/{person_id}/scheduling_preferences/{scheduling_preference_id}`
 - [x] `GET /services/v2/people/{person_id}/tags`
-- [ ] `GET /services/v2/people/{person_id}/tags/{tag_id}`
+- [x] `GET /services/v2/people/{person_id}/tags/{tag_id}`
 - [x] `GET /services/v2/people/{person_id}/team_leaders`
 - [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}`
 - [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people`
@@ -427,7 +427,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/sections`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags/{tag_id}`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags/{tag_id}`
 - [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive`
 - [x] `POST /services/v2/songs/{song_id}/assign_tags`
 - [ ] `GET /services/v2/songs/{song_id}/attachments`
@@ -444,7 +444,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/songs/{song_id}/song_schedules`
 - [x] `GET /services/v2/songs/{song_id}/song_schedules/{song_schedule_id}`
 - [x] `GET /services/v2/songs/{song_id}/tags`
-- [ ] `GET /services/v2/songs/{song_id}/tags/{tag_id}`
+- [x] `GET /services/v2/songs/{song_id}/tags/{tag_id}`
 - [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements`
 - [ ] `DELETE /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
 - [x] `GET /services/v2/songs/{song_id}/unscoped_arrangements/{unscoped_arrangement_id}`
@@ -460,7 +460,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
 - [ ] `PATCH /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
 - [x] `GET /services/v2/tag_groups/{tag_group_id}/tags`
-- [ ] `GET /services/v2/tag_groups/{tag_group_id}/tags/{tag_id}`
+- [x] `GET /services/v2/tag_groups/{tag_group_id}/tags/{tag_id}`
 
 ## Team
 
