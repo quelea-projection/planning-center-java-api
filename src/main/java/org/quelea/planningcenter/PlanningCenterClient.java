@@ -33,6 +33,7 @@ import org.quelea.planningcenter.model.services.Organization;
 import org.quelea.planningcenter.model.services.Person;
 import org.quelea.planningcenter.model.services.PersonTeamPositionAssignment;
 import org.quelea.planningcenter.model.services.Plan;
+import org.quelea.planningcenter.model.services.LinkedPublishingEpisode;
 import org.quelea.planningcenter.model.services.PlanImportMetadata;
 import org.quelea.planningcenter.model.services.PlanNote;
 import org.quelea.planningcenter.model.services.PlanNoteCategory;
@@ -111,7 +112,7 @@ public class PlanningCenterClient {
                         new ObjectMapper()
                                 .registerModule(new JavaTimeModule())
                                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
-                        Organization.class, Song.class, SongSchedule.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class, PlanImportMetadata.class,
+                        Organization.class, Song.class, SongSchedule.class, Folder.class, ServiceType.class, TimePreferenceOption.class, Plan.class, LinkedPublishingEpisode.class, PlanNote.class, PlanNoteCategory.class, PlanTemplate.class, PlanImportMetadata.class,
                         Schedule.class, PlanPerson.class, PlanPersonTime.class, Person.class, AttachmentType.class, AttachmentTypeGroup.class, Series.class, Contributor.class, PlanTime.class, ItemTime.class, Team.class, Email.class, LiveController.class, Live.class, Zoom.class, PublicView.class, Attendance.class, SplitTeamRehearsalAssignment.class, SchedulingPreference.class, ItemAssignment.class, NeededPosition.class, TeamLeader.class, AvailableSignup.class, SignupSheet.class, SignupSheetMetadata.class, ScheduledPerson.class, Chat.class, Blockout.class, BlockoutDate.class, BlockoutException.class, EmailTemplate.class, ReportTemplate.class, TextSetting.class, TeamPosition.class, PersonTeamPositionAssignment.class, Item.class, ItemNote.class, ItemNoteCategory.class,
                         SkippedAttachment.class, Arrangement.class, ArrangementSections.class, MediaSchedule.class, Tag.class, TagGroup.class, Key.class, Layout.class, Attachment.class, Media.class, CustomSlide.class, AttachmentActivity.class))
                 .build();

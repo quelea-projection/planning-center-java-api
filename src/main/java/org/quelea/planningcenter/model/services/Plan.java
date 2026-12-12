@@ -89,6 +89,9 @@ public class Plan extends BaseModel implements Attachable {
     private Plan previousPlan;
     @Relationship("attachment_types")
     private List<AttachmentType> attachmentTypes;
+    @Relationship("linked_publishing_episode")
+    private LinkedPublishingEpisode linkedPublishingEpisode;
+
     @Relationship("series")
     private Series series;
     @Relationship("created_by")

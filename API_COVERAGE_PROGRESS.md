@@ -39,7 +39,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-person time reads by service type or person assignment.
 - Completed: Services person plan-person reads, updates, deletion and associations; plan team-member creation.
 - Completed: Services split-team rehearsal assignment CRUD and team association.
-- Completed: Services series collection and individual reads, series plan reads and plan series association.
+- Completed: Services series collection and individual reads, series plan reads, plan series association and linked Publishing episode identifiers.
 - Completed: Services next- and previous-plan associations, nested plan resource routes and unscoped plan reads.
 - Added: Services service-type create-plans raw action; the published reference does not specify its request envelope.
 - Added: Services plan autoschedule raw action and builder matching the vertex example; the singular relationship key differs from JSON:API and requires live verification.
