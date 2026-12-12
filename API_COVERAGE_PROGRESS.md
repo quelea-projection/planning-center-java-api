@@ -57,7 +57,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services tag groups, group folder and tags; tag collections and individual tag reads on people, songs, arrangements, media and groups.
 - Completed: Services song- and media-schedule collection and individual reads, and song last scheduled item lookup.
 - Completed: Services attachment-type reads and group relationship; correct mapping for aliases.
-- Completed: Services media attachment zoom CRUD.
+- Completed: Services media attachment zoom CRUD; attachment collection scopes, media open/preview and arrangement archive/attachment paths audited.
 - Completed: Services attachment preview action, media attachment read/update/delete, arrangement attachment creation, service type and plan all-attachment collections, attachment sparse-field queries, and the polymorphic attachable relationship for the seven documented resource types.
 - Completed: Services folder reads and writes, including nested folder and service-type operations listed by OpenAPI; the vertex reference lists nested collections only.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata; action tests cover options, errors and item reordering.

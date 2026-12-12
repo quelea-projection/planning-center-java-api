@@ -55,11 +55,11 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `POST /services/v2/media/{media_id}/assign_tags`
 - [x] `GET /services/v2/media/{media_id}/attachments`
 - [ ] `POST /services/v2/media/{media_id}/attachments`
-- [ ] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}`
+- [x] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}`
 - [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}`
-- [ ] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}`
-- [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/open`
-- [ ] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/preview`
+- [x] `PATCH /services/v2/media/{media_id}/attachments/{attachment_id}`
+- [x] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/open`
+- [x] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/preview`
 - [x] `GET /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
 - [x] `POST /services/v2/media/{media_id}/attachments/{attachment_id}/zooms`
 - [x] `DELETE /services/v2/media/{media_id}/attachments/{attachment_id}/zooms/{zoom_id}`
@@ -268,7 +268,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/all_attachments/{all_attachment_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/attachments`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/attachments`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/attachments/{attachment_id}`
@@ -289,7 +289,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/arrangement/{arrangement_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments`
+- [x] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments`
 - [ ] `POST /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments`
 - [ ] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/plans/{plan_id}/items/{item_id}/attachments/{attachment_id}`
@@ -408,10 +408,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
 - [x] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/archive`
+- [x] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/archive`
 - [x] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/assign_tags`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments`
-- [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments`
+- [x] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments`
 - [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/attachments/{attachment_id}`
@@ -420,17 +420,17 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
 - [x] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments`
 - [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments`
 - [ ] `DELETE /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments/{attachment_id}`
 - [ ] `PATCH /services/v2/songs/{song_id}/arrangements/{arrangement_id}/keys/{key_id}/attachments/{attachment_id}`
-- [ ] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/sections`
+- [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/sections`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags`
 - [x] `GET /services/v2/songs/{song_id}/arrangements/{arrangement_id}/tags/{tag_id}`
 - [ ] `POST /services/v2/songs/{song_id}/arrangements/{arrangement_id}/unarchive`
 - [x] `POST /services/v2/songs/{song_id}/assign_tags`
-- [ ] `GET /services/v2/songs/{song_id}/attachments`
+- [x] `GET /services/v2/songs/{song_id}/attachments`
 - [ ] `POST /services/v2/songs/{song_id}/attachments`
 - [ ] `DELETE /services/v2/songs/{song_id}/attachments/{attachment_id}`
 - [ ] `GET /services/v2/songs/{song_id}/attachments/{attachment_id}`
