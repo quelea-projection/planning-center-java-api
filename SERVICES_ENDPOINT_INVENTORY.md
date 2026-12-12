@@ -33,16 +33,16 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/folders/{folder_id}`
 - [x] `GET /services/v2/folders/{folder_id}`
 - [x] `PATCH /services/v2/folders/{folder_id}`
-- [ ] `GET /services/v2/folders/{folder_id}/folders`
-- [ ] `POST /services/v2/folders/{folder_id}/folders`
-- [ ] `DELETE /services/v2/folders/{folder_id}/folders/{folder_id}`
-- [ ] `GET /services/v2/folders/{folder_id}/folders/{folder_id}`
-- [ ] `PATCH /services/v2/folders/{folder_id}/folders/{folder_id}`
-- [ ] `GET /services/v2/folders/{folder_id}/service_types`
-- [ ] `POST /services/v2/folders/{folder_id}/service_types`
-- [ ] `DELETE /services/v2/folders/{folder_id}/service_types/{service_type_id}`
-- [ ] `GET /services/v2/folders/{folder_id}/service_types/{service_type_id}`
-- [ ] `PATCH /services/v2/folders/{folder_id}/service_types/{service_type_id}`
+- [x] `GET /services/v2/folders/{folder_id}/folders`
+- [x] `POST /services/v2/folders/{folder_id}/folders`
+- [x] `DELETE /services/v2/folders/{folder_id}/folders/{folder_id}`
+- [x] `GET /services/v2/folders/{folder_id}/folders/{folder_id}`
+- [x] `PATCH /services/v2/folders/{folder_id}/folders/{folder_id}`
+- [x] `GET /services/v2/folders/{folder_id}/service_types`
+- [x] `POST /services/v2/folders/{folder_id}/service_types`
+- [x] `DELETE /services/v2/folders/{folder_id}/service_types/{service_type_id}`
+- [x] `GET /services/v2/folders/{folder_id}/service_types/{service_type_id}`
+- [x] `PATCH /services/v2/folders/{folder_id}/service_types/{service_type_id}`
 
 ## Media
 
