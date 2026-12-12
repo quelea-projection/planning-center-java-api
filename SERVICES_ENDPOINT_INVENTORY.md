@@ -153,10 +153,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/people/{person_id}/team_leaders`
 - [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}`
 - [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
-- [ ] `PATCH /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
+- [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
+- [x] `PATCH /services/v2/people/{person_id}/team_leaders/{team_leader_id}/people/{person_id}`
 - [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team`
-- [ ] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team/{team_id}`
+- [x] `GET /services/v2/people/{person_id}/team_leaders/{team_leader_id}/team/{team_id}`
 - [x] `GET /services/v2/people/{person_id}/text_settings`
 - [x] `GET /services/v2/people/{person_id}/text_settings/{text_setting_id}`
 - [x] `PATCH /services/v2/people/{person_id}/text_settings/{text_setting_id}`
@@ -378,10 +378,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
 - [ ] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
-- [ ] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
+- [x] `PATCH /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/person/{person_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position`
-- [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position/{team_position_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/person_team_position_assignments/{person_team_position_assignment_id}/team_position/{team_position_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags`
 - [x] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/tags/{tag_id}`
 - [ ] `GET /services/v2/service_types/{service_type_id}/team_positions/{team_position_id}/team`
@@ -480,7 +480,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [x] `PATCH /services/v2/teams/{team_id}/service_types/{service_type_id}`
 - [x] `GET /services/v2/teams/{team_id}/team_leaders`
-- [ ] `GET /services/v2/teams/{team_id}/team_leaders/{team_leader_id}`
+- [x] `GET /services/v2/teams/{team_id}/team_leaders/{team_leader_id}`
 - [ ] `GET /services/v2/teams/{team_id}/team_positions`
 - [x] `GET /services/v2/teams/{team_id}/team_positions/{team_position_id}`
 - [x] `POST /services/v2/teams/{team_id}/unarchive`
