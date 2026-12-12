@@ -4,10 +4,12 @@ import org.quelea.planningcenter.service.services.SongsService;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for songs resources in the current Services scope.
+ * Access to a song collection in the selected Services scope.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>For the organization-wide collection, begin at
+ * {@link OrganizationPath#songs()} and use {@link #api()} for its operations.
+ * To navigate to a song's arrangements or attachments, select the song with
+ * {@link OrganizationPath#song(String)}.</p>
  */
 public class SongsPath {
 

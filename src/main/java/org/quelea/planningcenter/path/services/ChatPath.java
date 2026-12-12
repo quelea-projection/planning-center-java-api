@@ -4,10 +4,13 @@ import org.quelea.planningcenter.service.services.ChatService;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for chat resources in the current Services scope.
+ * Access to one Services chat at the selected path.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Planning Center's published references disagree on whether the parent
+ * path is singular or plural. The library exposes both
+ * {@link OrganizationPath#chat(String)} and {@link OrganizationPath#chats(String)};
+ * their live-server behavior has not been verified. Chat fields must be
+ * explicitly requested through sparse fieldsets.</p>
  */
 public class ChatPath {
     private final Retrofit retrofit;

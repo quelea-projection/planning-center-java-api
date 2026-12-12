@@ -65,10 +65,16 @@ public interface ServiceTypeService {
      */
     @DELETE(".") Call<Void> delete();
     /**
-     * Creates multiple plans. The documentation does not specify the action's JSON envelope; the caller supplies it.
+     * Requests creation of multiple plans for this service type.
+     *
+     * <p>{@link ServiceTypeCreatePlans#document(com.fasterxml.jackson.databind.node.ObjectNode, String, Iterable)}
+     * constructs a body based on an example provided by Planning Center staff,
+     * including optional source plan and template relationships. The caller
+     * may instead supply another body. This operation returns raw JSON; close a
+     * non-null response body after reading it.</p>
      *
      * <p>HTTP POST <code>create_plans</code>, relative to the URL of this service.</p>
-     * @param document request body in the format required by this operation
+     * @param document caller-provided action request body
      * @return an unexecuted call returning the raw response body
      */
     @POST("create_plans") Call<ResponseBody> createPlans(@Body RequestBody document);

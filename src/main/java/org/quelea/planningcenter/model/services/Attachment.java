@@ -12,6 +12,11 @@ import java.util.List;
 /**
  * A file or link attached to a Services resource, together with its metadata and relationships.
  *
+ * <p>For supported attachment scopes, the open and preview actions on
+ * {@link org.quelea.planningcenter.service.services.AttachmentService} return
+ * an {@link AttachmentActivity} containing a generated file URL. Preview can
+ * return HTTP 404 when no preview is available.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/attachment">Services Attachment reference</a>
  */
 @Data
@@ -34,9 +39,13 @@ public class Attachment extends BaseModel {
      */
     @JsonProperty("updated_at")
     private Instant updatedAt;
-    /** Music Stand page order; page numbering begins at one and zero represents a blank page.
-     * @return the current value
-     * @param pageOrder the value to set
+    /**
+     * Shared Music Stand page order. Page numbers start at one; zero inserts a
+     * blank page. Blank pages are omitted from responses unless the request
+     * includes {@code blank_pages=true}. An individual user can override the
+     * shared order with a personal PageOrder.
+     * @return shared page order, or null when omitted
+     * @param pageOrder shared page order to store in this model
      */
     @JsonProperty("page_order")
     private String pageOrder;
@@ -171,9 +180,12 @@ public class Attachment extends BaseModel {
      */
     @JsonProperty("has_preview")
     private boolean hasPreview;
-    /** Identifier of a previously uploaded file when creating an attachment.
-     * @return the current value
-     * @param fileUploadIdentifier the value to set
+    /**
+     * Planning Center file UUID obtained from a prior file upload. The API
+     * requires it when creating a file attachment and returns it only when
+     * requested as a sparse field.
+     * @return file upload UUID, or null when omitted
+     * @param fileUploadIdentifier file UUID to store in this model
      */
     @JsonProperty("file_upload_identifier")
     private String fileUploadIdentifier;

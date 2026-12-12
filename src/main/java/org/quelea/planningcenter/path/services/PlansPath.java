@@ -4,10 +4,13 @@ import org.quelea.planningcenter.service.services.PlansService;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for plans resources in the current Services scope.
+ * Access to a collection of plans under a particular parent path.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>For a service type, obtain this path from {@link ServiceTypePath#plans()}.
+ * {@link #api()} exposes collection operations; reads return one page at a
+ * time. To address an individual plan, use the parent path's plan-by-ID method.
+ * The service type also provides {@link ServiceTypePath#unscopedPlans()} for
+ * access to unscoped plans.</p>
  */
 public class PlansPath {
 

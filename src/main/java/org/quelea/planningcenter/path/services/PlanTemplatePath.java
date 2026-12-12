@@ -5,10 +5,12 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for plan template resources in the current Services scope.
+ * Navigation and service access for a plan template under a service type.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Obtain this path from {@link ServiceTypePath#planTemplate(String)}.
+ * {@link #items()} accesses template items; {@link #api()} provides operations
+ * on the template itself. The selected path determines which resource an
+ * eventual request targets.</p>
  */
 public class PlanTemplatePath {
     private final Retrofit retrofit;

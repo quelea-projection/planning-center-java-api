@@ -63,19 +63,24 @@ public interface PlanTemplateService {
      */
     @DELETE(".") Call<Void> delete();
     /**
-     * Performs the import plan operation.
+     * Applies a source plan or plan template to this existing template.
+     *
+     * <p>The caller selects which items, people and notes to copy in the action
+     * document. Permissions depend on the source, target and selected options;
+     * see the <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan_template">PlanTemplate reference</a>.
+     * The response contains metadata describing the import outcome.</p>
      *
      * <p>HTTP POST <code>import</code>, relative to the URL of this service.</p>
-     * @param document request body in the format required by this operation
-     * @return an unexecuted call returning a JSON:API resource document
+     * @param document caller-provided JSON:API action document with source and copy options
+     * @return an unexecuted call returning import metadata
      */
     @POST("import") Call<JSONAPIDocument<PlanImportMetadata>> importPlan(@Body RequestBody document);
     /**
-     * Performs the reorder items operation.
+     * Reorders items on this template in one request.
      *
      * <p>HTTP POST <code>item_reorder</code>, relative to the URL of this service.</p>
-     * @param document request body in the format required by this operation
-     * @return an unexecuted call with no response body
+     * @param document ordered item IDs; use {@link PlanItemReorder#sequence(java.util.List)} to build the body
+     * @return an unexecuted call; the documented success response has no body
      */
     @POST("item_reorder") Call<Void> reorderItems(@Body RequestBody document);
 }

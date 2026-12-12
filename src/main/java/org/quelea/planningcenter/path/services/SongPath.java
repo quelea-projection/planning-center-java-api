@@ -5,10 +5,13 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import org.quelea.planningcenter.service.services.SongService;
 
 /**
- * Navigation and service access for song resources in the current Services scope.
+ * Navigation and service access for one Services song.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Obtain this path from {@link OrganizationPath#song(String)}. Use
+ * {@link #arrangements()} or {@link #arrangement(String)} for arrangements,
+ * and {@link #attachments()} for files associated with the song. The
+ * unscoped arrangement paths are useful when working with archived
+ * arrangements. Navigation itself does not contact the server.</p>
  */
 public class SongPath {
     private final Retrofit retrofit;
@@ -41,6 +44,8 @@ public class SongPath {
      * Navigates to the arrangements path at {@code unscoped_arrangements/} relative to this path.
      *
      * <p>Includes archived arrangements so they can be found for restoration.
+     * The published references disagree about the restore route; see
+     * {@link org.quelea.planningcenter.service.services.ArrangementService#unarchive()}.</p>
      *
      * @return the arrangements path scoped to the resulting URL
      */

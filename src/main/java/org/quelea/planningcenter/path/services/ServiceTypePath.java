@@ -5,10 +5,13 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for service type resources in the current Services scope.
+ * Navigation and service access for one Services service type.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Start at {@link OrganizationPath#serviceType(String)}. Use
+ * {@link #plans()} for a page of plans, {@link #plan(String)} for one plan,
+ * or {@link #planTemplates()} for templates. {@link #api()} provides
+ * operations on the service type itself. These navigation methods construct
+ * paths and do not send requests.</p>
  */
 public class ServiceTypePath {
 
@@ -191,7 +194,8 @@ public class ServiceTypePath {
     /**
      * Navigates to the plans path at {@code unscoped_plans/} relative to this path.
      *
-     * <p>Includes deleted plans when used with the documented deleted filter.
+     * <p>This path can include deleted plans when used with the documented
+     * deleted filter. See {@link #plans()} for the ordinary plan collection.</p>
      *
      * @return the plans path scoped to the resulting URL
      */

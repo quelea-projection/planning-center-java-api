@@ -5,10 +5,15 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for organization resources in the current Services scope.
+ * Entry point for an organization's Services resources.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Obtain this path from {@link org.quelea.planningcenter.PlanningCenterClient#services()}.
+ * For example, use {@link #serviceTypes()} to list service types or
+ * {@link #serviceType(String)} to select one before navigating to its plans.
+ * {@link #songs()}, {@link #people()} and {@link #folders()} start other
+ * organization-level collections. Call {@link #api()} for the organization
+ * itself. Navigation only constructs paths; execute or enqueue a service call
+ * to send a request.</p>
  */
 public class OrganizationPath {
 
@@ -41,7 +46,9 @@ public class OrganizationPath {
     /**
      * Navigates to the chats path at {@code chat/} relative to this path.
      *
-     * <p>OpenAPI uses the singular chat path.
+     * <p>The Services OpenAPI document lists this singular path, while the
+     * resource reference lists {@link #chats() the plural path}. The correct
+     * live-server behavior has not been verified.</p>
      *
      * @return the chats path scoped to the resulting URL
      */
@@ -57,7 +64,9 @@ public class OrganizationPath {
     /**
      * Navigates to the chats path at {@code chats/} relative to this path.
      *
-     * <p>The vertex reference separately documents the plural chats path.
+     * <p>The Services resource reference lists this plural path, while
+     * OpenAPI lists {@link #chat() the singular path}. The correct live-server
+     * behavior has not been verified.</p>
      *
      * @return the chats path scoped to the resulting URL
      */
@@ -204,9 +213,9 @@ public class OrganizationPath {
     }
 
     /**
-     * Navigates to the medias path at {@code media/} relative to this path.
+     * Navigates to the media collection at {@code media/} relative to this path.
      *
-     * @return the medias path scoped to the resulting URL
+     * @return the media collection path
      */
     public MediasPath media() {
         return new MediasPath(RetrofitUtil.appendPath(retrofit, "media/"));

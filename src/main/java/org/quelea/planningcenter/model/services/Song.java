@@ -10,6 +10,11 @@ import java.time.Instant;
 /**
  * A song in the Services song library, including its title and copyright information.
  *
+ * <p>Arrangements and keys are accessed through their own resource paths.
+ * To construct a create or update request from selected attributes, use
+ * {@link org.quelea.planningcenter.service.services.SongWrite}; setters on this
+ * response model do not themselves send an update.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/song">Services Song reference</a>
  */
 @Data
@@ -20,9 +25,11 @@ public class Song extends BaseModel implements Attachable {
     /** Creates an empty Song instance. */
     public Song() { }
 
-    /** Song title; the Services create endpoint also accepts a CCLI number here.
-     * @return the current value
-     * @param title the value to set
+    /**
+     * Song title. On creation, Services also accepts a CCLI number as this value
+     * and can fetch song metadata from it.
+     * @return song title, or null if omitted
+     * @param title title or CCLI number to store in this model
      */
     private String title;
     /** When the resource was created.

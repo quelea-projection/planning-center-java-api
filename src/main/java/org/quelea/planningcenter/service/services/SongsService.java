@@ -32,10 +32,25 @@ public interface SongsService {
     Call<JSONAPIDocument<List<Song>>> get();
 
     /**
-     * Retrieves a page of song resources.
+     * Retrieves a page of songs using the supplied query parameters.
+     *
+     * <p>The documented query keys include {@code where[title]},
+     * {@code where[author]}, {@code where[ccli_number]}, {@code where[hidden]}
+     * and {@code where[themes]}. Use {@code order} for sorting, for example
+     * {@code -title} for reverse title order; {@code per_page} and {@code offset}
+     * select a page. Pass the keys as written rather than pre-encoding them:</p>
+     * <pre>{@code
+     * Map<String, String> query = new HashMap<>();
+     * query.put("where[author]", "Example Author");
+     * query.put("order", "title");
+     * Call<JSONAPIDocument<List<Song>>> call = client.services().songs().api().get(query);
+     * }</pre>
+     * <p>The call does not run until executed or enqueued. See the
+     * <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/song">Song reference</a>
+     * for current query and ordering options.</p>
      *
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
-     * @param paramsMap query parameter names and values to include in the request
+     * @param paramsMap query parameter names and values
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")

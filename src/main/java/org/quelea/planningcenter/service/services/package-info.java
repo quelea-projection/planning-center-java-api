@@ -18,7 +18,20 @@
  * included resources. A collection response represents one page, not an
  * automatically fetched complete collection. Query-map overloads accept the
  * documented filter, include, sorting, field and pagination parameters supported
- * by the particular endpoint. Raw {@link okhttp3.ResponseBody} values are for
+ * by the particular endpoint. For example, to request the first page of up to
+ * 50 items while retaining this library's default includes:</p>
+ * <pre>{@code
+ * Map<String, String> query = new HashMap<>();
+ * query.put("per_page", "50");
+ * Call<JSONAPIDocument<List<Item>>> call = client.services()
+ *         .serviceType(serviceTypeId).plan(planId).items().api().get(query);
+ * }</pre>
+ * <p>Pass an {@code include} entry to replace the default include list, or use
+ * the collection's {@code getWithParams} method, where available, to avoid
+ * adding default includes. The supported query keys vary by endpoint.
+ * {@link org.quelea.planningcenter.util.Pagination#getAll(java.util.Map, java.util.function.Function)}
+ * can fetch all pages synchronously; it keeps the results in memory. Raw
+ * {@link okhttp3.ResponseBody} values are for
  * contracts where the response is intentionally not modelled; close them after use.
  * Write methods accepting a {@link okhttp3.RequestBody} require the caller to
  * supply the shape and media type expected by that operation. The write helper

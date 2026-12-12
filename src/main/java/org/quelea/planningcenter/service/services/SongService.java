@@ -27,15 +27,24 @@ import retrofit2.http.Query;
  */
 public interface SongService {
     /**
-     * Replaces all tags assigned to this resource.
+     * Replaces all tags assigned to this song.
+     *
+     * <p>Send the complete desired set; tags omitted from the body are removed.
+     * {@link TagAssignment#document(Iterable)} builds the request body, including
+     * an empty assignment that clears all tags.</p>
      *
      * <p>HTTP POST <code>assign_tags</code>, relative to the URL of this service.</p>
-     * @param document request body in the format required by this operation
+     * @param document JSON:API tag assignment containing all desired tags
      * @return an unexecuted call with no response body
      */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
     /**
-     * Restores an archived arrangement through its unscoped endpoint.
+     * Requests restoration of an archived arrangement through an inferred unscoped route.
+     *
+     * <p>The published reference says to use unscoped arrangements when restoring,
+     * but its listed action URL uses the scoped path. Neither route's behavior
+     * has been verified against a live account. Close a non-null raw response
+     * body after reading it. See also {@link ArrangementService#unarchive()}.</p>
      *
      * <p>HTTP POST <code>unscoped_arrangements/{arrangementId}/unarchive</code>, relative to the URL of this service.</p>
      * @param arrangementId value substituted for the <code>arrangementId</code> path parameter
@@ -47,7 +56,7 @@ public interface SongService {
      * Returns the most recently scheduled item for the specified service type.
      *
      * <p>HTTP GET <code>last_scheduled_item</code>, relative to the URL of this service.</p>
-     * @param serviceTypeId value of the <code>service_type</code> query parameter
+     * @param serviceTypeId required service type ID for the {@code service_type} query parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
     @GET("last_scheduled_item") Call<JSONAPIDocument<Item>> lastScheduledItem(@Query("service_type") String serviceTypeId);

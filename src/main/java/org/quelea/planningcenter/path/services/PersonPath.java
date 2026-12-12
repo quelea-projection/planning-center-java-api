@@ -3,10 +3,14 @@ import org.quelea.planningcenter.service.services.PersonService;
 import retrofit2.Retrofit;
 import org.quelea.planningcenter.util.RetrofitUtil;
 /**
- * Navigation and service access for person resources in the current Services scope.
+ * Navigation and service access for a person in Services.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Use {@link OrganizationPath#me()} for the person associated with the
+ * current credentials, or {@link OrganizationPath#person(String)} for a
+ * Services person ID. This is the Services person resource, distinct from
+ * a person in the separate People API. Its related paths include blockouts,
+ * available signups and position assignments. Navigation does not itself
+ * send a request.</p>
  */
 public class PersonPath {
     private final Retrofit retrofit;

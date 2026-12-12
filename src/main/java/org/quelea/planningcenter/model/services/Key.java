@@ -39,20 +39,26 @@ public class Key extends BaseModel implements Attachable {
      * @param name the value to set
      */
     private String name;
-    /** Alternate keys, with structured entries preserved as JSON strings.
-     * @return the current value
-     * @param alternateKeys the value to set
+    /**
+     * Alternate keys, represented as strings for compatibility with the
+     * existing Java API. The documented response describes objects containing
+     * a name and key, but its example shows a scalar string. This client
+     * accepts a scalar string as a single entry, or an array of strings and
+     * objects; object entries are preserved as JSON text. Parse those entries
+     * as JSON to inspect their fields. Other array entry types are rejected.
+     * @return alternate-key entries, or null when the attribute is omitted
+     * @param alternateKeys alternate-key entries to store in this model
      */
     @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = AlternateKeysDeserializer.class)
     @JsonProperty("alternate_keys")
     private List<String> alternateKeys;
-    /** The ending key.
+    /** The ending key, with a trailing {@code m} for a minor key, for example {@code Cm}.
      * @return the current value
      * @param endingKey the value to set
      */
     @JsonProperty("ending_key")
     private String endingKey;
-    /** The starting key.
+    /** The starting key, with a trailing {@code m} for a minor key, for example {@code Cm}.
      * @return the current value
      * @param startingKey the value to set
      */

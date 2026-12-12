@@ -5,10 +5,12 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import org.quelea.planningcenter.service.services.ArrangementsService;
 
 /**
- * Navigation and service access for arrangements resources in the current Services scope.
+ * Access to an arrangement collection under a song.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>{@link SongPath#arrangements()} selects the ordinary collection;
+ * {@link SongPath#unscopedArrangements()} selects the unscoped collection,
+ * which includes archived arrangements. The service returned by {@link #api()}
+ * uses whichever parent path was selected.</p>
  */
 public class ArrangementsPath {
     private final Retrofit retrofit;

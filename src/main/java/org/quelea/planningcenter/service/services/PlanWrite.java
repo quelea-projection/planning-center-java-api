@@ -5,7 +5,29 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 
-/** Builds a JSON:API plan document using the supplied assignable attributes. */
+/**
+ * Builds JSON:API request bodies for creating or updating a Services plan.
+ *
+ * <p>Pass {@code null} for the ID when creating a plan; for updates pass the
+ * ID of the plan being modified. The helper serializes only the attributes
+ * supplied by the caller and does not validate whether the endpoint permits
+ * them. For example, to prepare a title change:</p>
+ * <pre>{@code
+ * ObjectNode attributes = new ObjectMapper().createObjectNode();
+ * attributes.put("title", "Evening service");
+ * RequestBody body = PlanWrite.document(planId, attributes);
+ * Call<JSONAPIDocument<Plan>> call = client.services()
+ *         .serviceType(serviceTypeId).plan(planId).api().update(body);
+ * }</pre>
+ *
+ * <p>This example uses Jackson's {@code ObjectMapper} and {@code ObjectNode},
+ * OkHttp's {@code RequestBody}, Retrofit's {@code Call}, and this library's
+ * {@code Plan} model. It constructs a call but does not execute it. See the
+ * <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan">Plan reference</a>
+ * for fields assignable to each operation.</p>
+ * @see PlanService#update(RequestBody)
+ * @see PlansService#create(RequestBody)
+ */
 public final class PlanWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PlanWrite() { }

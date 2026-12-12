@@ -12,6 +12,11 @@ import java.util.List;
 /**
  * A musical arrangement of a Services song, including its chart and related keys.
  *
+ * <p>The sequence properties describe sections in performance order; the
+ * chord chart can contain lyrics and chords. Archived arrangements are exposed
+ * through unscoped arrangement paths. See the arrangement service for the
+ * documented ambiguity around its restoration action.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/arrangement">Services Arrangement reference</a>
  */
 @Data
@@ -85,13 +90,16 @@ public class Arrangement extends BaseModel implements Attachable {
      */
     @JsonProperty("print_margin")
     private String printMargin;
-    /** The configured print orientation.
+    /** The configured print orientation: {@code Portrait} or {@code Landscape}.
      * @return the current value
      * @param printOrientation the value to set
      */
     @JsonProperty("print_orientation")
     private String printOrientation;
-    /** The configured print page size.
+    /**
+     * The configured print page size. The documented values are
+     * {@code Widescreen (16x9)}, {@code Fullscreen (4x3)}, {@code A4},
+     * {@code Letter}, {@code Legal}, and {@code 11x17}.
      * @return the current value
      * @param printPageSize the value to set
      */
@@ -127,7 +135,9 @@ public class Arrangement extends BaseModel implements Attachable {
      */
     @JsonProperty("chord_chart_columns")
     private int chordChartColumns;
-    /** The chord chart font size.
+    /**
+     * The chord chart font size. The documented values are 10 through 16,
+     * then 18, 20, 22, 24, 26, 28, 32, 36, 42 and 48.
      * @return the current value
      * @param chordChartFontSize the value to set
      */

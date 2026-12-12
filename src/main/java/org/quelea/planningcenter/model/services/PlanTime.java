@@ -12,6 +12,11 @@ import java.util.List;
 /**
  * A service, rehearsal or other time belonging to a plan.
  *
+ * <p>Start and end times are planned times; the corresponding LIVE values
+ * reflect times recorded in Services LIVE. These values are Java instants and
+ * may be null when omitted. {@link org.quelea.planningcenter.service.services.PlanTimeWrite}
+ * builds a JSON:API request from explicitly chosen writable attributes.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan_time">Services PlanTime reference</a>
  */
 @Data
@@ -52,9 +57,17 @@ public class PlanTime extends BaseModel {
     private boolean recorded;
     /**
      * Team reminders decoded from either an array or a team-ID-to-value map.
-     * Map keys and values must fit in Java integers.
-     * @return the current value
-     * @param teamReminders the value to set
+     * In the documented map form, each key is a team ID and each value is the
+     * number of days before the plan time to send the reminder; the documented
+     * range is zero through seven. For example, an entry mapping team ID
+     * {@code 42} to {@code 2} becomes a {@link Reminder} for team 42 with value 2.
+     * An absent team has no reminder.
+     * Map keys and values must fit in Java integers; this deserializer does not
+     * itself enforce the server's documented zero-to-seven range. The API
+     * reference describes a map while its example shows an array, so the live
+     * response shape remains unverified.
+     * @return decoded reminders, or null if the attribute is omitted
+     * @param teamReminders reminders to store in this model
      */
     @JsonProperty("team_reminders")
     @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = TeamRemindersDeserializer.class)

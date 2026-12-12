@@ -49,6 +49,10 @@ public interface PlansService {
     /**
      * Retrieves a page of plan resources.
      *
+     * <p>Unlike {@link #get(Map)}, this method sends only the supplied query
+     * parameters and does not add a default {@code include}. Use it when you
+     * want to omit the library's default includes entirely.</p>
+     *
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @param paramsMap query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document

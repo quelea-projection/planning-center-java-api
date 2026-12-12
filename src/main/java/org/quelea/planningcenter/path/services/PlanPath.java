@@ -5,10 +5,13 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for plan resources in the current Services scope.
+ * Navigation and service access for a Services plan.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>A common starting point is {@link ServiceTypePath#plan(String)}. Use
+ * {@link #items()} for the plan's order of service, {@link #notes()} for its
+ * notes, and {@link #planTimes()} for its times. {@link #api()} exposes
+ * operations on the plan itself. Navigating does not send a request; execute
+ * or enqueue the call returned by the selected service.</p>
  */
 public class PlanPath {
 
@@ -47,15 +50,15 @@ public class PlanPath {
      */
     public PlanNotePath note(String id) { return new PlanNotePath(RetrofitUtil.appendPath(retrofit, "notes/" + id + "/")); }
     /**
-     * Navigates to the plan path at {@code next_plan/} relative to this path.
+     * Navigates to the next-plan association at {@code next_plan/} relative to this plan.
      *
-     * @return the plan path scoped to the resulting URL
+     * @return a path whose service reads the associated next plan
      */
     public PlanPath nextPlan() { return new PlanPath(RetrofitUtil.appendPath(retrofit, "next_plan/")); }
     /**
-     * Navigates to the plan path at {@code previous_plan/} relative to this path.
+     * Navigates to the previous-plan association at {@code previous_plan/} relative to this plan.
      *
-     * @return the plan path scoped to the resulting URL
+     * @return a path whose service reads the associated previous plan
      */
     public PlanPath previousPlan() { return new PlanPath(RetrofitUtil.appendPath(retrofit, "previous_plan/")); }
     /**
@@ -87,9 +90,9 @@ public class PlanPath {
      */
     public ContributorPath contributor(String id) { return new ContributorPath(RetrofitUtil.appendPath(retrofit, "contributors/" + id + "/")); }
     /**
-     * Navigates to the schedules path at {@code my_schedules/} relative to this path.
+     * Navigates to the authenticated person's schedules for this plan at {@code my_schedules/}.
      *
-     * @return the schedules path scoped to the resulting URL
+     * @return the current person's schedule collection for this plan
      */
     public SchedulesPath mySchedules() { return new SchedulesPath(RetrofitUtil.appendPath(retrofit, "my_schedules/")); }
     /**

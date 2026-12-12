@@ -24,10 +24,14 @@ import okhttp3.ResponseBody;
  */
 public interface MediaService {
     /**
-     * Replaces all tags assigned to this resource.
+     * Replaces all tags assigned to this media resource.
+     *
+     * <p>Send the complete desired set; tags omitted from the body are removed.
+     * {@link TagAssignment#document(Iterable)} builds the request body, including
+     * an empty assignment that clears all tags.</p>
      *
      * <p>HTTP POST <code>assign_tags</code>, relative to the URL of this service.</p>
-     * @param document request body in the format required by this operation
+     * @param document JSON:API tag assignment containing all desired tags
      * @return an unexecuted call with no response body
      */
     @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);

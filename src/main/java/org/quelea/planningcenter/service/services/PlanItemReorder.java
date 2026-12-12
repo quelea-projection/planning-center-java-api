@@ -8,7 +8,21 @@ import okhttp3.RequestBody;
 import java.util.List;
 import java.util.Objects;
 
-/** JSON:API body for the plan and plan-template item_reorder action. */
+/**
+ * Builds the body for the plan and plan-template item reorder actions.
+ *
+ * <p>Supply item IDs in the order the server should apply. For example:</p>
+ * <pre>{@code
+ * RequestBody body = PlanItemReorder.sequence(Arrays.asList("5", "1", "3"));
+ * Call<Void> call = client.services().serviceType(serviceTypeId)
+ *         .plan(planId).api().reorderItems(body);
+ * }</pre>
+ * <p>The example constructs a Retrofit call; execute or enqueue it to send the
+ * request, then check its HTTP status. The documented success response is 204
+ * with no body. IDs are sent in the order supplied, without sorting.</p>
+ * @see PlanService#reorderItems(RequestBody)
+ * @see PlanTemplateService#reorderItems(RequestBody)
+ */
 public final class PlanItemReorder {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PlanItemReorder() { }

@@ -12,6 +12,12 @@ import java.util.List;
 /**
  * An item in a plan order, such as a song or other service element.
  *
+ * <p>Items can refer to a song, arrangement, key, media or attachments through
+ * JSON:API relationships. Relationship properties depend on the response and
+ * requested includes; a null property is not proof that no relationship exists.
+ * {@link org.quelea.planningcenter.service.services.ItemWrite} builds a request
+ * document from caller-selected attributes.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/item">Services Item reference</a>
  */
 @Data
@@ -60,9 +66,13 @@ public class Item extends BaseModel implements Attachable {
      * @param length the value to set
      */
     private int length;
-    /** Item kind: {@code song}, {@code header}, {@code media}, or {@code item}.
-     * @return the current value
-     * @param itemType the value to set
+    /**
+     * Item kind: {@code song}, {@code header}, {@code media}, or {@code item}.
+     * The API accepts this attribute only on creation, and the only explicit
+     * value it accepts there is {@code header}. Omitting it creates an ordinary
+     * item; a song or media relationship creates the corresponding kind.
+     * @return item kind, or null if omitted from the response
+     * @param itemType item kind to store in this model
      */
     @JsonProperty("item_type")
     private String itemType;

@@ -4,10 +4,12 @@ import org.quelea.planningcenter.service.services.ItemsService;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for items resources in the current Services scope.
+ * Access to an item collection belonging to a plan or plan template.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>For a plan, navigate through {@link PlanPath#items()}; for a template,
+ * use {@link PlanTemplatePath#items()}. The same service interface is scoped
+ * to the selected parent URL. Its collection reads return one page. The
+ * operations available at each parent path depend on the server's contract.</p>
  */
 public class ItemsPath {
 

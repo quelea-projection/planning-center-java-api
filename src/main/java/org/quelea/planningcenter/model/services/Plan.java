@@ -15,6 +15,16 @@ import java.util.List;
 /**
  * A scheduled Services plan, its summary attributes and related resources.
  *
+ * <p>The date strings are display values, while {@link #getSortDate()} and
+ * the other timestamp properties are instants. Use the Services collection
+ * and individual-plan paths to retrieve plans and their related resources.
+ * For example, a {@code plan_times} include can populate {@link #getPlanTimes()};
+ * a null list does not establish that a plan has no times.</p>
+ *
+ * <p>This response model also exposes setters, but an attribute being present
+ * here does not make it writable. Use the appropriate operation and its
+ * documented assignable attributes when building a request body.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan">Services Plan reference</a>
  */
 @Data
@@ -132,7 +142,10 @@ public class Plan extends BaseModel implements Attachable {
      */
     @JsonProperty("files_expire_at")
     private Instant filesExpireAt;
-    /** Chronological sort time, based on service, rehearsal, or other times.
+    /**
+     * Time used to order plans chronologically. Services chooses the first
+     * service time; if there is none, it falls back to rehearsal times, other
+     * times, then the current time.
      * @return the current value
      * @param sortDate the value to set
      */
@@ -159,7 +172,10 @@ public class Plan extends BaseModel implements Attachable {
      * @param prefersOrderView the value to set
      */
     @JsonProperty("prefers_order_view") private Boolean prefersOrderView;
-    /** Whether scheduled publishing currently makes the plan public.
+    /**
+     * Whether scheduled publishing currently makes the plan public: the service
+     * type has scheduled publishing enabled and the service date has arrived
+     * in the organization's time zone.
      * @return the current value
      * @param publicBySchedule the value to set
      */

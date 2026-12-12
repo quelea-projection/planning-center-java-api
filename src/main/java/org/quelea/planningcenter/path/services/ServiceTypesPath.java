@@ -4,10 +4,12 @@ import org.quelea.planningcenter.service.services.ServiceTypesService;
 import retrofit2.Retrofit;
 
 /**
- * Navigation and service access for service types resources in the current Services scope.
+ * Access to a collection of Services service types.
  *
- * <p>Obtain an instance from the client or another path; call {@link #api()} to create
- * requests for this URL. Navigation itself does not contact the server.
+ * <p>Use {@link OrganizationPath#serviceTypes()} for the organization-level
+ * collection, then call {@link #api()} for its operations. The selected
+ * parent path determines the scope. To navigate to a known service type, use
+ * the relevant parent's service-type-by-ID method.</p>
  */
 public class ServiceTypesPath {
 

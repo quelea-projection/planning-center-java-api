@@ -12,6 +12,11 @@ import java.util.List;
 /**
  * A person scheduled on a plan, including their response and scheduling details.
  *
+ * <p>Some identifying attributes are sparse fields and must be requested
+ * explicitly. Relationships such as the person, plan and team depend on the
+ * response and requested includes. A missing relationship is not evidence that
+ * the person or plan does not exist.</p>
+ *
  * @see <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan_person">Services PlanPerson reference</a>
  */
 @Data
@@ -21,26 +26,29 @@ public class PlanPerson extends BaseModel {
 
     /** Creates an empty PlanPerson instance. */
     public PlanPerson() { }
-    /** The name of the person who receives responses.
+    /** The name of the person who receives responses; request as a sparse field.
      * @return the current value
      * @param respondsToPersonName the value to set
      */
     @JsonProperty("responds_to_person_name") private String respondsToPersonName;
-    /** Whether the scheduling person is eligible to receive responses.
+    /** Whether the scheduling person is eligible to receive responses; request as a sparse field.
      * @return the current value
      * @param scheduledByIsEligibleForRespondsTo the value to set
      */
     @JsonProperty("scheduled_by_is_eligible_for_responds_to") private Boolean scheduledByIsEligibleForRespondsTo;
-    /** The name of the person who scheduled the assignment.
+    /** The name of the person who scheduled the assignment; request as a sparse field.
      * @return the current value
      * @param scheduledByName the value to set
      */
     @JsonProperty("scheduled_by_name") private String scheduledByName;
 
 
-    /** Scheduled person's response status for the plan.
-     * @return the current value
-     * @param status the value to set
+    /**
+     * Scheduled person's response status for the plan. The documented values
+     * accepted by the API are {@code C}, {@code U}, {@code D},
+     * {@code Confirmed}, {@code Unconfirmed}, and {@code Declined}.
+     * @return status reported by the API, or null when omitted
+     * @param status status to store in this model
      */
     private String status;
     /** When the resource was created.
@@ -131,7 +139,7 @@ public class PlanPerson extends BaseModel {
      */
     @JsonProperty("prepare_notification")
     private boolean prepareNotification;
-    /** Whether the person may accept only part of the assignment.
+    /** Whether a split-team assignment can be accepted for one time and declined for another.
      * @return the current value
      * @param canAcceptPartial the value to set
      */
