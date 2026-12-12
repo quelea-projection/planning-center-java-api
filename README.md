@@ -14,7 +14,7 @@ This is a Java implementation of the planning center API (v2). It's written to b
 ### Gradle
     implementation 'org.quelea:planning-center:0.3.1'
 
-At present only a subset of the "services" API is implemented, as that's all Quelea needs. We're more than happy to accept PR's for expanding this, however.
+The library provides typed access to a broad range of Services resources and operations, alongside raw requests for endpoints without a typed wrapper. See [the Services endpoint inventory](SERVICES_ENDPOINT_INVENTORY.md) and [API coverage progress](API_COVERAGE_PROGRESS.md) for tested coverage and documented uncertainties.
 
 Basic "getting started" example:
 
