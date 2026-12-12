@@ -1,0 +1,45 @@
+package org.quelea.planningcenter.service.services;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.Objects;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+
+/** Builds the create_plans action document described by Planning Center staff. */
+public final class ServiceTypeCreatePlans {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    private ServiceTypeCreatePlans() { }
+
+    /**
+     * Builds an action document with caller-supplied attributes. Template IDs are
+     * applied in iteration order. Pass null to omit either relationship; an empty
+     * template iterable explicitly sends an empty array.
+     *
+     * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2575791423">Planning Center staff example</a>
+     * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2578577514">Template ordering clarification</a>
+     */
+    public static RequestBody document(ObjectNode attributes, String planId, Iterable<String> templateIds) {
+        ObjectNode root = MAPPER.createObjectNode();
+        ObjectNode data = root.putObject("data");
+        data.put("type", "plan");
+        data.set("attributes", Objects.requireNonNull(attributes, "attributes"));
+        ObjectNode relationships = data.putObject("relationships");
+        if (templateIds != null) {
+            ArrayNode templates = relationships.putObject("template").putArray("data");
+            for (String templateId : templateIds) {
+                ObjectNode template = templates.addObject();
+                template.put("type", "PlanTemplate");
+                template.put("id", Objects.requireNonNull(templateId, "templateId"));
+            }
+        }
+        if (planId != null) {
+            ObjectNode plan = relationships.putObject("plan").putObject("data");
+            plan.put("type", "Plan");
+            plan.put("id", planId);
+        }
+        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+    }
+}

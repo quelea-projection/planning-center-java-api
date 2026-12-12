@@ -215,7 +215,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `DELETE /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/attachments/{attachment_id}`
-- [ ] `POST /services/v2/service_types/{service_type_id}/create_plans` ? raw action added; request envelope remains unspecified and needs verification
+- [x] `POST /services/v2/service_types/{service_type_id}/create_plans` ? raw action and builder follow a 2024 Planning Center staff example; an older example uses a different type
 - [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories`
 - [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories/{item_note_category_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/live_controllers`

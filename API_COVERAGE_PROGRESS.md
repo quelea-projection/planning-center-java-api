@@ -41,7 +41,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services split-team rehearsal assignment CRUD and team association.
 - Completed: Services series collection and individual reads, series plan reads, plan series association and linked Publishing episode identifiers.
 - Completed: Services next- and previous-plan associations, nested plan resource routes and unscoped plan reads.
-- Added: Services service-type create-plans raw action; the published reference does not specify its request envelope.
+- Completed: Services service-type create-plans raw action and request builder using a [Planning Center staff example](https://github.com/planningcenter/developers/issues/1256#issuecomment-2575791423); ordered templates and optional source plan are supported. An older staff example uses a different type; callers can still provide a raw body.
 - Added: Services plan autoschedule raw action and builder matching the vertex example; the singular relationship key differs from JSON:API and requires live verification.
 - Completed: Services plan attendance and contributor collection and individual reads, including series-scoped routes.
 - Completed: Services Live controller collection and individual reads.
@@ -71,8 +71,8 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 
 ## Services audit status
 
-- The 2018-11-01 OpenAPI specification revision 16.5.0 contains 439 operations, all represented in `SERVICES_ENDPOINT_INVENTORY.md`. Seven entries remain unchecked because the published references conflict or omit a contract needed for verification.
+- The 2018-11-01 OpenAPI specification revision 16.5.0 contains 439 operations, all represented in `SERVICES_ENDPOINT_INVENTORY.md`. Six entries remain unchecked because the published references conflict or omit a contract needed for verification.
 - Both chat URL variants have local fixture tests; an authenticated read is needed to resolve the documented path conflict. The root plans wrappers return raw responses because the documented Organization response is surprising and unverified.
-- The arrangement restore URL is inferred from the instruction to use unscoped arrangements; a controlled real-account check is needed. Autoschedule and create-plans accept caller-provided bodies, but the published action request shapes remain uncertain.
+- The arrangement restore URL is inferred from the instruction to use unscoped arrangements; a controlled real-account check is needed. Autoschedule accepts a caller-provided body, but the published action request shape remains uncertain.
 - Services attribute and relationship names have been compared with the published resource schemas. Temporary team capabilities are documented as unsuitable for third-party use; cross-product related resources are represented by identifiers where their full schema is not in Services.
 - Validation: `mvn -Dgpg.skip=true clean verify` passed with 160 tests on 2026-12-12. Signing and real-account integration were not verified.
