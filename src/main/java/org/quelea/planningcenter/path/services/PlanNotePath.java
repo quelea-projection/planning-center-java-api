@@ -8,6 +8,7 @@ import org.quelea.planningcenter.util.RetrofitUtil;
 @AllArgsConstructor
 public class PlanNotePath {
     private final Retrofit retrofit;
+    public PlanNoteCategoryPath category(String id) { return new PlanNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "plan_note_category/" + id + "/")); }
     public PlanNoteCategoryPath category() {
         return new PlanNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "plan_note_category/"));
     }

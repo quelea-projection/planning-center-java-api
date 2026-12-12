@@ -242,7 +242,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes/{note_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes/{note_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes/{plan_note_id}/plan_note_category`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes/{plan_note_id}/plan_note_category/{plan_note_category_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/notes/{plan_note_id}/plan_note_category/{plan_note_category_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members`
 - [x] `POST /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plan_templates/{plan_template_id}/team_members/{team_member_id}`
@@ -258,7 +258,7 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}`
 - [x] `PATCH /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}/team`
-- [ ] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}/team/{team_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/plan_times/{plan_time_id}/split_team_rehearsal_assignments/{split_team_rehearsal_assignment_id}/team/{team_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plans`
 - [x] `POST /services/v2/service_types/{service_type_id}/plans`
 - [x] `DELETE /services/v2/service_types/{service_type_id}/plans/{plan_id}`
@@ -455,10 +455,10 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [x] `GET /services/v2/tag_groups`
 - [x] `GET /services/v2/tag_groups/{tag_group_id}`
 - [x] `GET /services/v2/tag_groups/{tag_group_id}/folder`
-- [ ] `POST /services/v2/tag_groups/{tag_group_id}/folder`
-- [ ] `DELETE /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
-- [ ] `GET /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
-- [ ] `PATCH /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
+- [x] `POST /services/v2/tag_groups/{tag_group_id}/folder`
+- [x] `DELETE /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
+- [x] `GET /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
+- [x] `PATCH /services/v2/tag_groups/{tag_group_id}/folder/{folder_id}`
 - [x] `GET /services/v2/tag_groups/{tag_group_id}/tags`
 - [x] `GET /services/v2/tag_groups/{tag_group_id}/tags/{tag_id}`
 

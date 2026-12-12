@@ -8,6 +8,7 @@ import retrofit2.Retrofit;
 @AllArgsConstructor
 public class SplitTeamRehearsalAssignmentPath {
     private final Retrofit retrofit;
+    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "team/" + id + "/")); }
     public TeamPath team() { return new TeamPath(RetrofitUtil.appendPath(retrofit, "team/")); }
     public SplitTeamRehearsalAssignmentService api() { return retrofit.create(SplitTeamRehearsalAssignmentService.class); }
 }

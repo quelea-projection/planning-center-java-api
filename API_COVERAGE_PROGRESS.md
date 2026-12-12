@@ -56,7 +56,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services schedules and plan my-schedules reads, schedule associations and accept/decline actions; nested person schedule and plan-person related resource operations listed by OpenAPI.
 - Completed: Services current-person, person read/update, documented attributes and query parameters; tag assignment and tag/group reads audited.
 - Completed: Services person, song, arrangement and media tag assignment actions; requests replace the complete tag set.
-- Completed: Services tag groups, group folder and tags; tag collections and individual tag reads on people, songs, arrangements, media and groups.
+- Completed: Services tag groups, group folder and tags, including OpenAPI-listed nested folder operations; tag collections and individual tag reads on people, songs, arrangements, media and groups.
 - Completed: Services song- and media-schedule collection and individual reads, song last scheduled item lookup and nested song resource routes from OpenAPI.
 - Completed: Services attachment-type reads and group relationship; correct mapping for aliases.
 - Completed: Services media attachment zoom CRUD; attachment collection scopes, media open/preview and arrangement archive/attachment paths audited.
