@@ -14,6 +14,14 @@ import java.util.List;
 @Type("Team")
 public class Team extends BaseModel {
 
+    /** Temporary sparse fields; Planning Center discourages third-party use. */
+    @JsonProperty("can_autoschedule") private Boolean canAutoschedule;
+    /** Temporary sparse field; Planning Center discourages third-party use. */
+    @JsonProperty("can_create_positions") private Boolean canCreatePositions;
+    /** Temporary sparse field; Planning Center discourages third-party use. */
+    @JsonProperty("can_edit_members") private Boolean canEditMembers;
+    /** Temporary sparse field; Planning Center discourages third-party use. */
+    @JsonProperty("can_view_settings") private Boolean canViewSettings;
     private String name;
     private int sequence;
     @JsonProperty("schedule_to")

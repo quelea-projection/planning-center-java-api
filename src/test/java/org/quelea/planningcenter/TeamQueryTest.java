@@ -24,7 +24,7 @@ class TeamQueryTest {
                 byte[] data = ("{\"data\":" + (path.endsWith("/service_types/") ? "["+item+"]" : item) + "}").getBytes(StandardCharsets.UTF_8);
                 e.sendResponseHeaders(200,data.length);e.getResponseBody().write(data);e.close();return;
             }
-            String team = "{\"type\":\"Team\",\"id\":\"3\",\"attributes\":{\"name\":\"Music\",\"deleted_at\":\"2026-01-01T10:00:00Z\",\"direct_messages_enabled\":true,\"rehearsal_team\":true,\"secure_team\":false,\"stage_color\":\"blue\",\"stage_variant\":\"dark\",\"viewers_see\":2},\"relationships\":{\"service_types\":{\"data\":[{\"type\":\"ServiceType\",\"id\":\"7\"}]},\"default_responds_to\":{\"data\":{\"type\":\"Person\",\"id\":\"0\"}}}}";
+            String team = "{\"type\":\"Team\",\"id\":\"3\",\"attributes\":{\"name\":\"Music\",\"can_autoschedule\":true,\"can_create_positions\":false,\"can_edit_members\":true,\"can_view_settings\":false,\"deleted_at\":\"2026-01-01T10:00:00Z\",\"direct_messages_enabled\":true,\"rehearsal_team\":true,\"secure_team\":false,\"stage_color\":\"blue\",\"stage_variant\":\"dark\",\"viewers_see\":2},\"relationships\":{\"service_types\":{\"data\":[{\"type\":\"ServiceType\",\"id\":\"7\"}]},\"default_responds_to\":{\"data\":{\"type\":\"Person\",\"id\":\"0\"}}}}";
             boolean list = e.getRequestURI().getPath().endsWith("/teams/");
             byte[] data = ("{\"data\":" + (list ? "[" + team + "]" : team) + ",\"included\":[{\"type\":\"ServiceType\",\"id\":\"7\",\"attributes\":{\"name\":\"Sunday\"}}]}").getBytes(StandardCharsets.UTF_8);
             e.sendResponseHeaders(200, data.length); e.getResponseBody().write(data); e.close();
@@ -33,6 +33,10 @@ class TeamQueryTest {
             PlanningCenterClient c = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
             Map<String, String> query = new LinkedHashMap<>(); query.put("include", "service_types"); query.put("fields[Team]", "name,stage_color");
             Team t = c.services().team("3").api().get(query).execute().body().get();
+            assertEquals(Boolean.TRUE, t.getCanAutoschedule());
+            assertEquals(Boolean.FALSE, t.getCanCreatePositions());
+            assertEquals(Boolean.TRUE, t.getCanEditMembers());
+            assertEquals(Boolean.FALSE, t.getCanViewSettings());
             assertEquals("2026-01-01T10:00:00Z", t.getDeletedAt().toString());
             assertEquals(Boolean.TRUE, t.getDirectMessagesEnabled());
             assertEquals(Boolean.TRUE, t.getRehearsalTeam());
