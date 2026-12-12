@@ -218,8 +218,8 @@ Scope includes paths, verbs, parameters, request and response types, relationshi
 - [ ] `POST /services/v2/service_types/{service_type_id}/create_plans` ? raw action added; request envelope remains unspecified and needs verification
 - [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories`
 - [x] `GET /services/v2/service_types/{service_type_id}/item_note_categories/{item_note_category_id}`
-- [ ] `GET /services/v2/service_types/{service_type_id}/live_controllers`
-- [ ] `GET /services/v2/service_types/{service_type_id}/live_controllers/{live_controller_id}`
+- [x] `GET /services/v2/service_types/{service_type_id}/live_controllers`
+- [x] `GET /services/v2/service_types/{service_type_id}/live_controllers/{live_controller_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_note_categories`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_note_categories/{plan_note_category_id}`
 - [x] `GET /services/v2/service_types/{service_type_id}/plan_person_times`

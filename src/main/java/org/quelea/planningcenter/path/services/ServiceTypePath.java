@@ -21,6 +21,8 @@ public class ServiceTypePath {
     public ItemNoteCategoriesPath itemNoteCategories() { return new ItemNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/")); }
     public ItemNoteCategoryPath itemNoteCategory(String id) { return new ItemNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/" + id + "/")); }
     public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
+    public LiveControllersPath liveControllers() { return new LiveControllersPath(RetrofitUtil.appendPath(retrofit, "live_controllers/")); }
+    public LiveControllerPath liveController(String id) { return new LiveControllerPath(RetrofitUtil.appendPath(retrofit, "live_controllers/" + id + "/")); }
     public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
     public PlanTimesPath planTimes() {
         return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
