@@ -12,8 +12,9 @@ import java.util.List;
 import java.util.Map;
 
 public interface TeamMembersService {
-    /** Creates a member on a plan; the template collection does not support creation. */
+    /** Creates a plan or template team member. */
     @POST(".") Call<JSONAPIDocument<PlanPerson>> create(@Body RequestBody document);
+    @POST(".") Call<JSONAPIDocument<PlanPerson>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
     @GET(".")
     Call<JSONAPIDocument<List<PlanPerson>>> get();
 

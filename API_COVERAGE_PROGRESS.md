@@ -13,7 +13,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services plan-note and plan-note-category collection reads (including filtering/pagination parameters).
 - Completed: plan and template note reads, creation, updates and deletion.
 - Completed: individual plan-note-category reads and template-note category association.
-- Completed: Services plan-template collection and individual reads, with item, note and team-member collection and individual paths.
+- Completed: Services plan-template collection and individual reads, with item, note and team-member collection and individual paths; template item and member writes follow OpenAPI (the vertex reference does not list template member creation).
 - Completed: Services plan-template create, update and delete operations; plan and template query options and response fields audited.
 - Completed: Services plan and plan-template item reorder actions.
 - Completed: service-type plan-time collection/individual reads and individual writes; plan-scoped plan-time creation. Reminder array and documented map shapes are tested locally; map team IDs must fit the existing integer API and real response shape remains unverified.
