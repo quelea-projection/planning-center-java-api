@@ -72,7 +72,7 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 ## Services audit status
 
 - The 2018-11-01 OpenAPI specification revision 16.5.0 contains 439 operations, all represented in `SERVICES_ENDPOINT_INVENTORY.md`. Six entries remain unchecked because the published references conflict or omit a contract needed for verification.
-- Both chat URL variants have local fixture tests; an authenticated read is needed to resolve the documented path conflict. The root plans wrappers return raw responses because the documented Organization response is surprising and unverified.
+- Both chat URL variants have local fixture tests; an authenticated read is needed to resolve the documented path conflict. The root plans wrappers return raw responses because the documented Organization response is surprising and unverified. An opt-in read-only probe is available for a test account and is tested against a local server.
 - The arrangement restore URL is inferred from the instruction to use unscoped arrangements; a controlled real-account check is needed. Autoschedule accepts a caller-provided body, but the published action request shape remains uncertain.
 - Services attribute and relationship names have been compared with the published resource schemas. Temporary team capabilities are documented as unsuitable for third-party use; cross-product related resources are represented by identifiers where their full schema is not in Services.
 - Validation: `mvn -Dgpg.skip=true clean verify` passed with 160 tests on 2026-12-12. Signing and real-account integration were not verified.

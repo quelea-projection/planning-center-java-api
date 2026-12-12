@@ -71,3 +71,9 @@ To fetch a complete collection synchronously, use `Pagination.getAll(parameters,
 For an opt-in retry of rate-limited GET requests, call `RateLimitRetry.execute(call, maxRetries)`. It waits for the server's numeric `Retry-After` value and retries at most the specified number of times. Without a valid header, or once retries are exhausted, the 429 response is returned to the caller.
 
 `Key.getAlternateKeys()` retains its list-of-strings API. A scalar alternate key is represented as one list entry; if the API returns an object entry, that entry is preserved as a JSON string.
+
+## Verifying uncertain Services reads
+
+An optional read-only probe reports HTTP status and response shape for the documented Chat variants and root plans routes. It first checks the current Services person, uses GET requests only, and reports no IDs, response attributes or credentials. It skips individual-resource checks when a collection has no usable ID. The regular test suite does not run it.
+
+To run it in an authorized test environment, configure `PCO_TEST_CLIENT_ID` and `PCO_TEST_CLIENT_SECRET` through your secure environment, set `PCO_SERVICES_READ_PROBE` to `true`, and run `mvn -Dtest=ServicesLiveReadProbe test`. Do not put credentials in source control or command arguments. A successful read does not verify the request bodies of write actions or either arrangement restore route.
