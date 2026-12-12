@@ -13,12 +13,20 @@ public final class ScheduleResponse {
     private static final MediaType JSON = MediaType.get("application/vnd.api+json");
     private ScheduleResponse() { }
 
-    /** Accepts all times. */
+    /** Builds an accept-all request body.
+     * @return a JSON:API media-type request body
+     */
     public static RequestBody acceptAll() { return RequestBody.create("{}", JSON); }
 
     /**
      * Accepts the schedule while declining the listed plan times. Replacement fields are optional;
      * replacementId is the proposed person's account_center_id, not necessarily their Services ID.
+     * @param reason optional explanation
+     * @param declinedTimeIds non-null IDs of plan times to decline, with no null elements
+     * @param replacementId optional proposed person's account_center_id
+     * @param replacementConfirmed optional confirmation flag
+     * @return a JSON:API request body
+     * @throws NullPointerException if declinedTimeIds or one of its IDs is null
      */
     public static RequestBody acceptPartial(String reason, Iterable<String> declinedTimeIds,
                                             String replacementId, Boolean replacementConfirmed) {
@@ -38,6 +46,11 @@ public final class ScheduleResponse {
     /**
      * Declines every time. Optional replacementId is the proposed person's account_center_id;
      * the API does not validate that the replacement is eligible.
+     * @param reason non-null reason for declining
+     * @param replacementId optional proposed person's account_center_id
+     * @param replacementConfirmed optional confirmation flag
+     * @return a JSON:API request body
+     * @throws NullPointerException if reason is null
      */
     public static RequestBody decline(String reason, String replacementId, Boolean replacementConfirmed) {
         ObjectNode root = MAPPER.createObjectNode();

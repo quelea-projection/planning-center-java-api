@@ -1,6 +1,5 @@
 package org.quelea.planningcenter.auth;
 
-import lombok.AllArgsConstructor;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -19,21 +18,58 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-@AllArgsConstructor
+/**
+ * Temporary loopback HTTP listener for OAuth authorization-code callbacks.
+ * The constructor accepts the local port number.
+ * Prefer {@link OAuthRedirectFlow} for a flow that validates state and uses PKCE.
+ */
 public class LocalCodeServer {
 
     private static final String OUTPUT = "<html><head><script>window.close();</script></head><body>You may close this window now.</body></html>";
 
     private final int portNumber;
 
+    /**
+     * Creates a loopback listener for the specified port.
+     * @param portNumber local TCP port on which to listen
+     */
+    public LocalCodeServer(int portNumber) {
+        this.portNumber = portNumber;
+    }
+
+    /**
+     * Waits for a code without checking state or callback path.
+     * @param timeout maximum wait duration
+     * @param afterServerStarted callback invoked once the listener is bound, or null
+     * @return authorization code, or empty on timeout
+     * @throws UncheckedIOException if the listener fails
+     */
     public Optional<String> getCode(Duration timeout, Runnable afterServerStarted) {
         return getCode(timeout, afterServerStarted, null);
     }
 
+    /**
+     * Waits for a code, optionally checking the state parameter.
+     * @param timeout maximum wait duration
+     * @param afterServerStarted callback invoked once the listener is bound, or null
+     * @param expectedState required state, or null to skip validation
+     * @return authorization code, or empty on timeout
+     * @throws UncheckedIOException if the listener fails
+     */
     public Optional<String> getCode(Duration timeout, Runnable afterServerStarted, String expectedState) {
         return getCode(timeout, afterServerStarted, expectedState, null);
     }
 
+    /**
+     * Waits for a code, optionally checking both state and callback path.
+     * Invalid callbacks receive HTTP 400 and the listener continues waiting.
+     * @param timeout maximum wait duration
+     * @param afterServerStarted callback invoked once the listener is bound, or null
+     * @param expectedState required state, or null to skip validation
+     * @param expectedPath required URL path, or null to accept any path
+     * @return authorization code, or empty on timeout
+     * @throws UncheckedIOException if the listener fails
+     */
     public Optional<String> getCode(Duration timeout, Runnable afterServerStarted, String expectedState, String expectedPath) {
         long deadline = System.nanoTime() + timeout.toNanos();
         try (ServerSocket server = new ServerSocket()) {

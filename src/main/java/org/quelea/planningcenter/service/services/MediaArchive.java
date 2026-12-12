@@ -11,7 +11,12 @@ public final class MediaArchive {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private MediaArchive() { }
 
-    /** The time is an ISO 8601 date-time accepted by the Services API. */
+    /**
+     * Builds a scheduled archive request.
+     * @param time non-null ISO 8601 date-time accepted by the Services API
+     * @return a JSON:API request body
+     * @throws NullPointerException if time is null
+     */
     public static RequestBody at(String time) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "MediaArchive");

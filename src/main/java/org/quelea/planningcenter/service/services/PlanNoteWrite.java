@@ -5,11 +5,18 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 
+/** Builds JSON:API plan-note documents. */
 public final class PlanNoteWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PlanNoteWrite() { }
 
-    /** Builds a JSON:API document. Category is required by the API for creation. */
+    /**
+     * Builds a note document. The API requires a category for creation.
+     * @param id note ID, or null to omit it for creation
+     * @param content note content
+     * @param categoryId category ID, or null to omit the relationship
+     * @return a JSON:API request body
+     */
     public static RequestBody content(String id, String content, String categoryId) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "PlanNote");

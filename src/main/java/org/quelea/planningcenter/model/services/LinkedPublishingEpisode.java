@@ -7,4 +7,7 @@ import org.quelea.planningcenter.model.BaseModel;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("LinkedPublishingEpisode")
-public class LinkedPublishingEpisode extends BaseModel { }
+public class LinkedPublishingEpisode extends BaseModel {
+
+    /** Creates an empty LinkedPublishingEpisode instance. */
+    public LinkedPublishingEpisode() { } }

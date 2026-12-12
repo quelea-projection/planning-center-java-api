@@ -11,6 +11,21 @@ import javax.crypto.spec.SecretKeySpec;
 public final class WebhookAuthenticity {
     private WebhookAuthenticity() { }
 
+    /**
+     * Checks the authenticity header using HMAC-SHA256 and the original request
+     * body bytes. The secret is encoded as UTF-8 before computing the digest.
+     * Use the received bytes before parsing or re-encoding the JSON, since even
+     * a whitespace change alters the signature.
+     *
+     * @param secret webhook signing secret
+     * @param body exact request body bytes
+     * @param signature value of the {@code X-PCO-Webhooks-Authenticity} header,
+     *        expected as a 64-character hexadecimal digest
+     * @return {@code true} if the digest matches; {@code false} for a mismatch,
+     *         empty secret, missing signature, or malformed digest
+     * @throws NullPointerException if {@code secret} or {@code body} is null
+     * @throws IllegalStateException if HMAC-SHA256 cannot be initialized
+     */
     public static boolean verify(String secret, byte[] body, String signature) {
         Objects.requireNonNull(secret, "secret");
         Objects.requireNonNull(body, "body");

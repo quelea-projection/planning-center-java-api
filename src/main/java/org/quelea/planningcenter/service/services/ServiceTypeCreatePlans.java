@@ -18,6 +18,11 @@ public final class ServiceTypeCreatePlans {
      * applied in iteration order. Pass null to omit either relationship; an empty
      * template iterable explicitly sends an empty array.
      *
+     * @param attributes non-null plan attributes to send
+     * @param planId plan to copy, or null to omit the plan relationship
+     * @param templateIds template IDs in application order, or null to omit the relationship
+     * @return an action request body with the JSON:API media type
+     * @throws NullPointerException if attributes or a template ID is null
      * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2575791423">Planning Center staff example</a>
      * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2578577514">Template ordering clarification</a>
      */

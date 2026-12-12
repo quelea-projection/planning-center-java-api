@@ -14,6 +14,9 @@ import java.util.Map;
 
 /** Accepts reminder arrays and the documented team-ID-to-days mapping. */
 public class TeamRemindersDeserializer extends JsonDeserializer<List<Reminder>> {
+
+    /** Creates a deserializer. */
+    public TeamRemindersDeserializer() { }
     @Override public List<Reminder> deserialize(JsonParser parser, DeserializationContext context) throws IOException {
         ObjectCodec codec = parser.getCodec();
         JsonNode node = codec.readTree(parser);

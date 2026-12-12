@@ -13,6 +13,12 @@ public final class PlanItemReorder {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PlanItemReorder() { }
 
+    /**
+     * Builds a reorder request containing item IDs in their desired order.
+     * @param itemIds ordered item IDs, with no null elements
+     * @return a JSON:API request body
+     * @throws NullPointerException if the list or an ID is null
+     */
     public static RequestBody sequence(List<String> itemIds) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");

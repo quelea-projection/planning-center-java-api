@@ -16,6 +16,12 @@ This is a Java implementation of the planning center API (v2). It's written to b
 
 The library provides typed access to a broad range of Services resources and operations, alongside raw requests for endpoints without a typed wrapper. See [the Services endpoint inventory](SERVICES_ENDPOINT_INVENTORY.md) and [API coverage progress](API_COVERAGE_PROGRESS.md) for tested coverage and documented uncertainties.
 
+The Javadoc explains authentication, resource navigation, request execution,
+pagination, write helpers and model fields. Generate it locally with
+`mvn javadoc:javadoc` and open `target/site/apidocs/index.html`. The build
+also attaches a Javadoc JAR; both outputs include Lombok-generated accessors
+and builders.
+
 Basic "getting started" example:
 
     ClientDetails cd = ClientDetails.builder()

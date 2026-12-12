@@ -9,4 +9,7 @@ import org.quelea.planningcenter.model.BaseModel;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Type("Campus")
-public class Campus extends BaseModel { }
+public class Campus extends BaseModel {
+
+    /** Creates an empty Campus instance. */
+    public Campus() { } }

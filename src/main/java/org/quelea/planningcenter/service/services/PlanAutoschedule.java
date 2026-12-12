@@ -10,7 +10,13 @@ public final class PlanAutoschedule {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PlanAutoschedule() { }
 
-    /** Uses the vertex example, whose singular relationship key differs from JSON:API; verify with the server. */
+    /**
+     * Builds an autoschedule request using the published Plan example. Its
+     * singular {@code relationship} key differs from JSON:API; server behavior
+     * has not been verified, and callers can supply a different raw body.
+     * @param teamId numeric Services team ID
+     * @return a JSON:API media-type request body
+     */
     public static RequestBody document(long teamId) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");

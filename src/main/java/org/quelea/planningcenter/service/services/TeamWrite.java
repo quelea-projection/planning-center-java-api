@@ -11,11 +11,24 @@ public final class TeamWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private TeamWrite() { }
 
+    /**
+     * Builds a creation document without relationships.
+     * @param attributes non-null team attributes
+     * @return a JSON:API request body
+     * @throws NullPointerException if {@code attributes} is null
+     */
     public static RequestBody document(ObjectNode attributes) {
         return document(attributes, null);
     }
 
-    /** Relationships may include a service_types data array. */
+    /**
+     * Builds a team creation document. Relationships may include a
+     * {@code service_types} data array.
+     * @param attributes non-null team attributes
+     * @param relationships relationship object, or null to omit it
+     * @return a JSON:API request body
+     * @throws NullPointerException if {@code attributes} is null
+     */
     public static RequestBody document(ObjectNode attributes, ObjectNode relationships) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");

@@ -11,13 +11,41 @@ import retrofit2.http.QueryMap;
 import java.util.Map;
 import java.util.List;
 
+/**
+ * Retrofit operations for custom slides.
+ *
+ * <p>Obtain an instance from the corresponding path object. Calls are not executed
+ * until {@code execute()} or {@code enqueue()} is invoked. See the package
+ * documentation for response and pagination behavior.</p>
+ *
+ * @see CustomSlideWrite
+ */
 public interface CustomSlidesService {
-    /** Creation is documented for plan items. */
+    /**
+     * Creation is documented for plan items.
+     *
+     * <p>HTTP POST <code>.</code>, relative to the URL of this service.</p>
+     * @param document request body in the format required by this operation
+     * @return an unexecuted call returning a JSON:API resource document
+     */
     @POST(".") Call<JSONAPIDocument<CustomSlide>> create(@Body RequestBody document);
 
+    /**
+     * Retrieves a page of custom slide resources.
+     *
+     * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
+     * @return an unexecuted call returning a JSON:API collection document
+     */
     @GET(".")
     Call<JSONAPIDocument<List<CustomSlide>>> get();
 
+    /**
+     * Retrieves a page of custom slide resources.
+     *
+     * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
+     * @param paramsMap query parameter names and values to include in the request
+     * @return an unexecuted call returning a JSON:API collection document
+     */
     @GET(".")
     Call<JSONAPIDocument<List<CustomSlide>>> get(@QueryMap Map<String, String> paramsMap);
 }

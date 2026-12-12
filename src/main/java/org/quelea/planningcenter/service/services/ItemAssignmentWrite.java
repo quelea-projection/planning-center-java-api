@@ -11,6 +11,15 @@ public final class ItemAssignmentWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private ItemAssignmentWrite() { }
 
+    /**
+     * Builds a document assigning a person or team position to an item.
+     *
+     * @param assignableType either {@code Person} or {@code TeamPosition}
+     * @param assignableId the ID of the person or team position
+     * @return a JSON:API request body
+     * @throws IllegalArgumentException if the type is not supported
+     * @throws NullPointerException if {@code assignableId} is null
+     */
     public static RequestBody document(String assignableType, String assignableId) {
         if (!"Person".equals(assignableType) && !"TeamPosition".equals(assignableType)) {
             throw new IllegalArgumentException("assignableType must be Person or TeamPosition");

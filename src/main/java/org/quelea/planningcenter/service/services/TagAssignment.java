@@ -12,7 +12,13 @@ public final class TagAssignment {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private TagAssignment() { }
 
-    /** Pass the complete desired set of tag IDs; an empty iterable clears all tags. */
+    /**
+     * Builds a replacement tag assignment. Pass the complete desired set;
+     * an empty iterable clears all tags.
+     * @param tagIds desired tag IDs, with no null elements
+     * @return a JSON:API request body
+     * @throws NullPointerException if the iterable or a tag ID is null
+     */
     public static RequestBody document(Iterable<String> tagIds) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");

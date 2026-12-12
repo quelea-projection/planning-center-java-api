@@ -15,6 +15,7 @@ public class TokenManagementClient {
     private final HttpUrl base;
     private final OkHttpClient client;
 
+    /** Creates a client for Planning Center's OAuth management endpoints. */
     public TokenManagementClient() {
         this(HttpUrl.get("https://api.planningcenteronline.com/oauth/"), new OkHttpClient());
     }
@@ -24,13 +25,23 @@ public class TokenManagementClient {
         this.client = client;
     }
 
+    /** Token kind supplied as a hint to the revocation endpoint. */
     public enum TokenType {
-        ACCESS_TOKEN("access_token"), REFRESH_TOKEN("refresh_token");
+        /** An OAuth access token. */
+        ACCESS_TOKEN("access_token"),
+        /** An OAuth refresh token. */
+        REFRESH_TOKEN("refresh_token");
         private final String hint;
         TokenType(String hint) { this.hint = hint; }
     }
 
-    /** Revokes the supplied token; a successful response also covers an already-revoked token. */
+    /**
+     * Revokes the supplied token; success also covers an already-revoked token.
+     * @param credentials OAuth application credentials
+     * @param token token to revoke
+     * @param type token type hint
+     * @throws IOException if the request fails or returns an unsuccessful status
+     */
     public void revoke(ClientDetails credentials, String token, TokenType type) throws IOException {
         FormBody form = new FormBody.Builder().add("token", token)
                 .add("token_type_hint", java.util.Objects.requireNonNull(type, "type").hint)
@@ -41,6 +52,13 @@ public class TokenManagementClient {
         }
     }
 
+    /**
+     * Retrieves metadata about a token.
+     * @param credentials OAuth application credentials
+     * @param token token to inspect
+     * @return introspection response, including whether the token is active
+     * @throws IOException if the request fails or its response cannot be read
+     */
     public TokenIntrospection introspect(ClientDetails credentials, String token) throws IOException {
         FormBody form = new FormBody.Builder().add("token", token)
                 .add("client_id", credentials.getClientId()).add("client_secret", credentials.getClientSecret()).build();

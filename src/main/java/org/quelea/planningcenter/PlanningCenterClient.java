@@ -74,10 +74,28 @@ import java.io.IOException;
 
 import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES;
 
+/**
+ * Entry point for authenticated Planning Center requests.
+ *
+ * <p>Use an {@link AuthToken} for OAuth or {@link #withPersonalAccessToken(String, String)}
+ * for a personal access token. Navigate Services resources using {@link #services()},
+ * then call {@code api()} on a path to obtain a Retrofit service. Service methods
+ * return calls that do not perform network I/O until executed or enqueued.
+ * Inspect the Retrofit response's status before using its body.</p>
+ *
+ * <p>The typed Services, Current and Webhooks APIs have separate resource registries.
+ * {@link #request(String, String, okhttp3.RequestBody)} provides raw access to
+ * other endpoints. A client sends credentials with its requests; keep tokens and
+ * secrets out of logs and source control.</p>
+ */
 public class PlanningCenterClient {
 
     private final Retrofit retrofit;
 
+    /**
+     * Creates a client using an OAuth token that can refresh as needed.
+     * @param authToken OAuth credentials and refresh-token state
+     */
     public PlanningCenterClient(AuthToken authToken) {
         this(authToken, "https://api.planningcenteronline.com/");
     }
@@ -86,7 +104,13 @@ public class PlanningCenterClient {
         this(() -> "Bearer " + authToken.getCurrentAccessToken().orElse("0"), baseUrl);
     }
 
-    /** Creates a client authenticated as the owner of a personal access token. */
+    /**
+     * Creates a client authenticated as the owner of a personal access token.
+     * @param clientId personal access token application ID
+     * @param secret personal access token secret
+     * @return an authenticated client
+     * @throws NullPointerException if either credential is null
+     */
     public static PlanningCenterClient withPersonalAccessToken(String clientId, String secret) {
         return withPersonalAccessToken(clientId, secret, "https://api.planningcenteronline.com/");
     }
@@ -118,7 +142,15 @@ public class PlanningCenterClient {
                 .build();
     }
 
-    /** Creates an authenticated request to a relative Planning Center API path. */
+    /**
+     * Creates an authenticated raw request to the configured API origin.
+     * The caller owns the response and must close it after execution.
+     * @param method HTTP method accepted by OkHttp
+     * @param path relative API path, for example {@code people/v2/people}
+     * @param body request body, or null when allowed by the HTTP method
+     * @return a call that has not yet been executed
+     * @throws IllegalArgumentException if the resolved URL is outside the API origin
+     */
     public okhttp3.Call request(String method, String path, okhttp3.RequestBody body) {
         okhttp3.HttpUrl base = retrofit.baseUrl();
         okhttp3.HttpUrl target = base.resolve(java.util.Objects.requireNonNull(path, "path"));
@@ -131,7 +163,14 @@ public class PlanningCenterClient {
         return retrofit.callFactory().newCall(request);
     }
 
-    /** Uploads a file and returns the raw JSON:API response containing its file UUID. */
+    /**
+     * Creates a multipart upload request to Planning Center's file-upload service.
+     * The raw JSON:API response contains the uploaded file UUID; close the response
+     * after reading it.
+     * @param filename filename sent with the file part
+     * @param file file contents and media type
+     * @return a call that has not yet been executed
+     */
     public okhttp3.Call uploadFile(String filename, okhttp3.RequestBody file) {
         return uploadFile(filename, file, okhttp3.HttpUrl.get("https://upload.planningcenteronline.com/v2/files"));
     }
@@ -146,6 +185,10 @@ public class PlanningCenterClient {
         return retrofit.callFactory().newCall(request);
     }
 
+    /**
+     * Synchronously checks whether the Services organization request succeeds.
+     * @return false for an unsuccessful response or an I/O failure
+     */
     public boolean isConnected() {
         try {
             return services().api().get().execute().isSuccessful();
@@ -154,7 +197,10 @@ public class PlanningCenterClient {
         }
     }
 
-    /** Current API resources use their own JSON:API type registry. */
+    /**
+     * Returns the Current API service, using its own JSON:API type registry.
+     * @return Current API operations
+     */
     public org.quelea.planningcenter.service.current.CurrentService current() {
         Retrofit current = new Retrofit.Builder()
                 .baseUrl(retrofit.baseUrl().resolve("current/v2/"))
@@ -167,7 +213,10 @@ public class PlanningCenterClient {
         return current.create(org.quelea.planningcenter.service.current.CurrentService.class);
     }
 
-    /** Webhooks API resources have their own JSON:API type registry. */
+    /**
+     * Returns the Webhooks API service, using its own JSON:API type registry.
+     * @return Webhooks API operations
+     */
     public org.quelea.planningcenter.service.webhooks.WebhooksService webhooks() {
         Retrofit webhooks = new Retrofit.Builder()
                 .baseUrl(retrofit.baseUrl().resolve("webhooks/v2/"))
@@ -183,6 +232,10 @@ public class PlanningCenterClient {
         return webhooks.create(org.quelea.planningcenter.service.webhooks.WebhooksService.class);
     }
 
+    /**
+     * Starts navigation at the Services organization.
+     * @return Services organization path
+     */
     public OrganizationPath services() {
         return new OrganizationPath(RetrofitUtil.appendPath(retrofit, "services/v2/"));
     }

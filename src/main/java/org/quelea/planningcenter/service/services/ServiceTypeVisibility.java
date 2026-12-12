@@ -12,10 +12,22 @@ public final class ServiceTypeVisibility {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private ServiceTypeVisibility() { }
 
+    /**
+     * Builds the collapse service-types action body.
+     * @param serviceTypeIds IDs to include in the action, with no null elements
+     * @return a JSON:API request body
+     * @throws NullPointerException if the iterable or an ID is null
+     */
     public static RequestBody collapse(Iterable<String> serviceTypeIds) {
         return document("CollapseServiceTypes", serviceTypeIds);
     }
 
+    /**
+     * Builds the expand service-types action body.
+     * @param serviceTypeIds IDs to include in the action, with no null elements
+     * @return a JSON:API request body
+     * @throws NullPointerException if the iterable or an ID is null
+     */
     public static RequestBody expand(Iterable<String> serviceTypeIds) {
         return document("ExpandServiceTypes", serviceTypeIds);
     }

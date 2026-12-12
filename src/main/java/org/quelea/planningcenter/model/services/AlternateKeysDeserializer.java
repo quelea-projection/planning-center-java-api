@@ -11,6 +11,9 @@ import java.util.List;
 
 /** Preserves structured alternate keys as JSON strings while retaining the existing list API. */
 public class AlternateKeysDeserializer extends JsonDeserializer<List<String>> {
+
+    /** Creates a deserializer. */
+    public AlternateKeysDeserializer() { }
     @Override
     public List<String> deserialize(JsonParser parser, DeserializationContext context) throws IOException {
         JsonNode value = parser.getCodec().readTree(parser);

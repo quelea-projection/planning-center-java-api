@@ -8,7 +8,27 @@ import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.QueryMap;
 
+/**
+ * Retrofit operations for scheduling preferences.
+ *
+ * <p>Obtain an instance from the corresponding path object. Calls are not executed
+ * until {@code execute()} or {@code enqueue()} is invoked. See the package
+ * documentation for response and pagination behavior.</p>
+ */
 public interface SchedulingPreferencesService {
+    /**
+     * Retrieves a page of scheduling preference resources.
+     *
+     * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
+     * @return an unexecuted call returning a JSON:API collection document
+     */
     @GET(".") Call<JSONAPIDocument<List<SchedulingPreference>>> get();
+    /**
+     * Retrieves a page of scheduling preference resources.
+     *
+     * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
+     * @param parameters query parameter names and values to include in the request
+     * @return an unexecuted call returning a JSON:API collection document
+     */
     @GET(".") Call<JSONAPIDocument<List<SchedulingPreference>>> get(@QueryMap Map<String, String> parameters);
 }

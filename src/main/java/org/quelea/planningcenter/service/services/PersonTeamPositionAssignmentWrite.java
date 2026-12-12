@@ -8,10 +8,25 @@ import okhttp3.RequestBody;
 public final class PersonTeamPositionAssignmentWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private PersonTeamPositionAssignmentWrite() { }
+    /**
+     * Builds a JSON:API document using the supplied attributes.
+     *
+     * @param id resource ID for an update, or {@code null} to omit the ID
+     * @param attributes non-null object containing the attributes to send
+     * @return a request body with the JSON:API media type
+     * @throws NullPointerException if {@code attributes} is null
+     */
     public static RequestBody document(String id, ObjectNode attributes) {
         return document(id, attributes, null);
     }
-    /** Relationships can include person or team_position linkage. */
+    /**
+     * Builds an assignment document with optional relationship linkage.
+     * @param id assignment ID, or null to omit it
+     * @param attributes non-null assignable attributes
+     * @param relationships relationship object, or null to omit it; may contain person or team_position linkage
+     * @return a JSON:API request body
+     * @throws NullPointerException if {@code attributes} is null
+     */
     public static RequestBody document(String id, ObjectNode attributes, ObjectNode relationships) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "PersonTeamPositionAssignment");

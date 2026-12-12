@@ -11,7 +11,16 @@ public final class ItemNoteWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private ItemNoteWrite() { }
 
-    /** On creation categoryId is required; an existing note cannot change category. */
+    /**
+     * Builds a note document. Category is required for creation and cannot be
+     * changed on an existing item note.
+     * @param id existing note ID, or null for creation
+     * @param content non-null note content
+     * @param categoryId category ID for creation; null for an update
+     * @return a JSON:API request body
+     * @throws NullPointerException if content is null, or categoryId is null for creation
+     * @throws IllegalArgumentException if categoryId is supplied for an update
+     */
     public static RequestBody content(String id, String content, String categoryId) {
         if (id == null) Objects.requireNonNull(categoryId, "categoryId");
         else if (categoryId != null) throw new IllegalArgumentException("Category cannot be changed on an existing item note");

@@ -32,6 +32,18 @@ class RegressionTest {
         assertTrue(url.contains("redirect_uri=http%3A%2F%2Flocalhost%3A1234%2Fcallback%3Fx%3D1%26y%3D2"));
         assertTrue(url.contains("&state="));
     }
+    @Test void authorizationFlowBuilderUsesConfiguredBaseAndScope() {
+        OAuthRedirectFlow flow = OAuthRedirectFlow.builder()
+            .clientDetails(new ClientDetails("client", "secret"))
+            .redirect("http://localhost:1234/callback")
+            .base("https://example.org/planning-center/")
+            .scope("people services")
+            .build();
+        okhttp3.HttpUrl url = okhttp3.HttpUrl.get(flow.getBrowserRedirectUrl());
+        assertEquals("example.org", url.host());
+        assertEquals("/planning-center/oauth/authorize", url.encodedPath());
+        assertEquals("people services", url.queryParameter("scope"));
+    }
     @Test void rejectsFailedTokenResponse() throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/token", exchange -> {
