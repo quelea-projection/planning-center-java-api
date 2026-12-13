@@ -1,4 +1,5 @@
 language: java
+dist: noble
 jdk:
-  - openjdk17
+  - openjdk21
 script: mvn verify

@@ -1,0 +1,88 @@
+# Release notes
+
+## 0.4.0
+
+This release expands the Planning Center Services client with many additional
+resources, actions and write operations. It also adds Current and Webhooks API
+support, authentication and pagination helpers, and more complete Javadoc.
+
+### Requirements and upgrading
+
+**Java 21 or later is required to build and run this version.** Version 0.4.0
+contains source and binary incompatible API changes from 0.3.1. Update and
+recompile applications and dependent libraries; replacing the JAR without
+recompiling can cause `NoSuchMethodError`.
+
+The Maven coordinates are:
+
+```xml
+<dependency>
+    <groupId>org.quelea</groupId>
+    <artifactId>planning-center</artifactId>
+    <version>0.4.0</version>
+</dependency>
+```
+
+The most significant model changes are:
+
+| API | 0.3.1 | 0.4.0 |
+| --- | --- | --- |
+| Service model timestamps, such as `Arrangement.getCreatedAt()` | `LocalDateTime` | `Instant` |
+| Services `Person.getBirthdate()` and `getAnniversary()` | `LocalDateTime` | `LocalDate` |
+| `TimePreferenceOption.getDayOfWeek()` | `String` | `Integer` |
+| `Attachment.getPageOrder()` | `List<String>` | `String` |
+| `ItemNote.getCategoryName()` | `int` | `String` |
+
+The corresponding setters have changed types as well. Timestamp changes apply
+across multiple Services models, including plans, plan times, songs, people,
+items and attachments. An `Instant` represents a point on the timeline; convert
+it to a local date and time using the time zone appropriate for your application.
+For example:
+
+```java
+Instant createdAt = arrangement.getCreatedAt();
+LocalDateTime localTime = createdAt == null ? null
+        : LocalDateTime.ofInstant(createdAt, ZoneId.of("Europe/London"));
+```
+
+Use `java.time.Instant`, `java.time.LocalDateTime` and `java.time.ZoneId` imports
+for that example, and choose the zone for the organisation or user rather than
+assuming the example zone applies to everyone. Birthdates and anniversaries are
+date-only values; do not treat them as timestamps.
+
+OAuth token exchanges now check HTTP responses and required token fields. Code
+that performs a token exchange or triggers a refresh should handle
+`UncheckedIOException` on network failures or invalid token responses. Persist
+rotated refresh tokens securely through `RefreshTokenUpdater`.
+
+### Highlights
+
+- Expanded Services coverage, including plan notes and templates, plan and item
+  writes and imports, scheduling, teams and positions, songs and arrangements,
+  media, attachments, tags and many related resources. Typed write helpers are
+  available for common JSON:API request bodies.
+- Personal access token authentication, OAuth scope configuration, a local
+  authorization-code flow with state and PKCE, and OAuth token introspection
+  and revocation.
+- Typed Current and Webhooks API operations, webhook authenticity verification,
+  multipart file upload, and authenticated raw requests for endpoints without
+  a typed wrapper.
+- Opt-in synchronous pagination and rate-limit retry helpers. Collection calls
+  otherwise return one page, and retry is not automatic.
+- Expanded Javadoc, including the Lombok-generated model accessors and builders.
+
+### Coverage and verification limits
+
+The Services inventory records 439 operations from the published 2018-11-01
+OpenAPI specification, revision 16.5.0. All are represented, but six remain
+unchecked because the published references conflict or omit contract details:
+two chat routes, two root plan reads, autoschedule's request shape, and the
+arrangement restore route. Raw requests or alternative routes are exposed where
+appropriate; consult the [Services inventory](SERVICES_ENDPOINT_INVENTORY.md)
+and [coverage progress](API_COVERAGE_PROGRESS.md) for details.
+
+Tests use local fixtures; this release has not been verified end to end against
+a live Planning Center account. In particular, the uncertain operations and
+account-specific permissions still need live verification. Typed support for
+Planning Center products beyond Services, Current and Webhooks remains limited;
+raw requests are available when a typed operation is not provided.
