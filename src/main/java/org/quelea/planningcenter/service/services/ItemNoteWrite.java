@@ -3,8 +3,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds JSON:API item-note documents. */
 public final class ItemNoteWrite {
@@ -21,7 +21,7 @@ public final class ItemNoteWrite {
      * @throws NullPointerException if content is null, or categoryId is null for creation
      * @throws IllegalArgumentException if categoryId is supplied for an update
      */
-    public static RequestBody content(String id, String content, String categoryId) {
+    public static ApiRequestBody content(String id, String content, String categoryId) {
         if (id == null) Objects.requireNonNull(categoryId, "categoryId");
         else if (categoryId != null) throw new IllegalArgumentException("Category cannot be changed on an existing item note");
         ObjectNode data = MAPPER.createObjectNode();
@@ -35,6 +35,6 @@ public final class ItemNoteWrite {
         }
         ObjectNode root = MAPPER.createObjectNode();
         root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

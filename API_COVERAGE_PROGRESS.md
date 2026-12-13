@@ -64,10 +64,25 @@ Objective: comprehensive Planning Center API coverage, preserving existing APIs.
 - Completed: Services folder reads and writes, including nested folder and service-type operations listed by OpenAPI; the vertex reference lists nested collections only.
 - Completed: plan and template import action endpoints, accepting caller-provided JSON:API request bodies and returning import metadata; action tests cover options, errors and item reordering.
 - Services endpoint-by-endpoint audit inventory: [SERVICES_ENDPOINT_INVENTORY.md](SERVICES_ENDPOINT_INVENTORY.md) (439 operations in specification revision 16.5.0; unchecked entries still need individual contract verification).
-- Remaining: other Services resources, actions and write operations; then Calendar, Check-Ins, Giving, Groups, People, Publishing, Registrations, API and Webhooks. Each requires an endpoint-by-endpoint inventory against the current versioned documentation and tests. Existing Services support is partial, not full coverage.
+- Remaining: verify the unresolved Services contracts and live integration, then inventory and implement additional Calendar, Check-Ins, Giving, Groups, People, Publishing, Registrations, API and Webhooks operations against their versioned documentation. Typed support for Current and Webhooks is partial.
 - Added: raw Services root plans reads; OpenAPI describes Organization responses despite the plan-like path, so the actual response type remains unverified.
 - Documentation gaps: FolderPath, ServiceTypePath, SongbookStatus, SkippedAttachment and BlockoutScheduleConflict vertex references list root routes that collide with the organization endpoint; no distinct routes were found in the published OpenAPI. SkippedAttachment has a registered model but no invented endpoint.
 - Tests use local fixtures; real-account integration remains to be verified.
+
+## 0.5.0 dependency migration
+
+- Replaced Retrofit, OkHttp and the third-party JSON:API converter with a JDK
+  HTTP transport and a Jackson-backed JSON:API layer. The existing Services,
+  Current and Webhooks operation paths remain represented; their public call,
+  response and document types have changed. See [the migration guide](MIGRATION_0.5.md).
+- Service methods are checked for request construction and local fixture tests
+  cover authentication, relationships, pagination, uploads, errors, retries
+  and asynchronous behavior. File-backed uploads can stream; response bodies
+  are currently buffered in memory.
+- Validation: the full Maven suite passed 190 tests on Java 21; a standalone
+  consumer and a Gradle consumer ran with only Jackson on the runtime classpath.
+- The existing six Services contract uncertainties and lack of end-to-end
+  live-account verification remain; this migration does not resolve them.
 
 ## Services audit status
 

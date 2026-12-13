@@ -1,14 +1,14 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import java.util.Map;
 import org.quelea.planningcenter.model.services.TeamLeader;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 
 /**
- * Retrofit operations for team leader.
+ * HTTP operations for team leader.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -21,7 +21,7 @@ public interface TeamLeaderService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<TeamLeader>> get();
+    @GET(".") ApiCall<JSONAPIDocument<TeamLeader>> get();
     /**
      * Retrieves the team leader.
      *
@@ -29,5 +29,5 @@ public interface TeamLeaderService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<TeamLeader>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<TeamLeader>> get(@QueryMap Map<String, String> parameters);
 }

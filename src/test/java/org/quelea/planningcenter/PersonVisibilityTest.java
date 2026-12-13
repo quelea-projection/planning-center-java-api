@@ -12,7 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.service.services.ServiceTypeVisibility;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PersonVisibilityTest {

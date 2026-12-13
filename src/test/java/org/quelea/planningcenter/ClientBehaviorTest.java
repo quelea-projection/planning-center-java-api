@@ -10,6 +10,15 @@ import java.util.concurrent.atomic.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ClientBehaviorTest {
+    @Test void pathIdentifiersAreEncodedAsSingleSegments() {
+        PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret");
+        String path = client.services().song("a/b?x=# %")
+                .arrangement("one two").api().get().request().url().encodedPath();
+        assertEquals("/services/v2/songs/a%2Fb%3Fx%3D%23%20%25/arrangements/one%20two/", path);
+        assertThrows(IllegalArgumentException.class, () -> client.services().song(".."));
+        assertThrows(IllegalArgumentException.class, () -> client.services().song(""));
+        assertThrows(NullPointerException.class, () -> client.services().song(null));
+    }
     @Test void sendsBearerAndPreservesErrorsAndConnectivity() throws Exception {
         AtomicInteger status = new AtomicInteger(200); AtomicReference<String> authorization = new AtomicReference<>();
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -23,7 +32,7 @@ class ClientBehaviorTest {
         try {
             assertTrue(client.isConnected()); assertEquals("Bearer access", authorization.get());
             status.set(401); assertFalse(client.isConnected()); assertEquals(401, client.services().api().get().execute().code());
-            status.set(429); retrofit2.Response<?> response = client.services().api().get().execute();
+            status.set(429); org.quelea.planningcenter.http.ApiResponse<?> response = client.services().api().get().execute();
             assertEquals(429, response.code()); assertEquals("17", response.headers().get("Retry-After")); assertNotNull(response.errorBody());
         } finally { server.stop(0); }
         assertFalse(client.isConnected());
@@ -38,7 +47,7 @@ class ClientBehaviorTest {
         }); server.start();
         try {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("identifier", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
-            assertTrue(client.isConnected()); assertEquals(okhttp3.Credentials.basic("identifier", "secret"), authorization.get());
+            assertTrue(client.isConnected()); assertEquals("Basic aWRlbnRpZmllcjpzZWNyZXQ=", authorization.get());
         } finally { server.stop(0); }
     }
     @Test void rawRequestsUseAuthenticationAndRejectAnotherOrigin() throws Exception {
@@ -51,10 +60,10 @@ class ClientBehaviorTest {
         }); server.start();
         try {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
-            try (okhttp3.Response response = client.request("GET", "/people/v2/people?per_page=2", null).execute()) {
+            try (org.quelea.planningcenter.http.ApiResponse<org.quelea.planningcenter.http.ApiResponseBody> response = client.request("GET", "/people/v2/people?per_page=2", null).execute()) {
                 assertEquals(200, response.code()); assertEquals("{\"data\":[]}", response.body().string());
             }
-            assertEquals(okhttp3.Credentials.basic("id", "secret"), auth.get());
+            assertEquals("Basic aWQ6c2VjcmV0", auth.get());
             assertEquals("/people/v2/people?per_page=2", path.get());
             assertThrows(IllegalArgumentException.class, () -> client.request("GET", "https://example.com/steal", null));
             assertThrows(IllegalArgumentException.class, () -> client.request("GET", "//evil.example/path", null));

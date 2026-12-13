@@ -1,8 +1,8 @@
 package org.quelea.planningcenter.path.services;
 
 import org.quelea.planningcenter.service.services.AttachmentService;
-import retrofit2.Retrofit;
-import org.quelea.planningcenter.util.RetrofitUtil;
+import org.quelea.planningcenter.http.ApiClient;
+import org.quelea.planningcenter.util.ApiClientUtil;
 
 /**
  * Navigation and service access for attachment resources in the current Services scope.
@@ -12,16 +12,16 @@ import org.quelea.planningcenter.util.RetrofitUtil;
  */
 public class AttachmentPath {
 
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public AttachmentPath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public AttachmentPath(ApiClient client) {
+        this.client = client;
     }
 
     /**
@@ -31,24 +31,23 @@ public class AttachmentPath {
      *
      * @return the zooms path scoped to the resulting URL
      */
-    public ZoomsPath zooms() { return new ZoomsPath(RetrofitUtil.appendPath(retrofit, "zooms/")); }
+    public ZoomsPath zooms() { return new ZoomsPath(ApiClientUtil.appendPath(client, "zooms/")); }
     /**
      * Navigates to the zoom path at {@code zooms/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the zoom path scoped to the resulting URL
      */
-    public ZoomPath zoom(String id) { return new ZoomPath(RetrofitUtil.appendPath(retrofit, "zooms/" + id + "/")); }
+    public ZoomPath zoom(String id) { return new ZoomPath(ApiClientUtil.appendPath(client, "zooms/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link AttachmentService} interface for this path
      */
     public AttachmentService api() {
-        return retrofit.create(AttachmentService.class);
+        return client.create(AttachmentService.class);
     }
 }

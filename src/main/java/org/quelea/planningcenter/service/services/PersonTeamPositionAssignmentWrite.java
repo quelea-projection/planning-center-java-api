@@ -2,8 +2,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 /** Builds a JSON:API assignment document using documented assignable attributes. */
 public final class PersonTeamPositionAssignmentWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -16,7 +16,7 @@ public final class PersonTeamPositionAssignmentWrite {
      * @return a request body with the JSON:API media type
      * @throws NullPointerException if {@code attributes} is null
      */
-    public static RequestBody document(String id, ObjectNode attributes) {
+    public static ApiRequestBody document(String id, ObjectNode attributes) {
         return document(id, attributes, null);
     }
     /**
@@ -27,13 +27,13 @@ public final class PersonTeamPositionAssignmentWrite {
      * @return a JSON:API request body
      * @throws NullPointerException if {@code attributes} is null
      */
-    public static RequestBody document(String id, ObjectNode attributes, ObjectNode relationships) {
+    public static ApiRequestBody document(String id, ObjectNode attributes, ObjectNode relationships) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "PersonTeamPositionAssignment");
         if (id != null) data.put("id", id);
         data.set("attributes", Objects.requireNonNull(attributes, "attributes"));
         if (relationships != null) data.set("relationships", relationships);
         ObjectNode root = MAPPER.createObjectNode(); root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

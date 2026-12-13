@@ -1,16 +1,16 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Organization;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.Path;
-import retrofit2.http.QueryMap;
-import okhttp3.ResponseBody;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.Path;
+import org.quelea.planningcenter.http.annotation.QueryMap;
+import org.quelea.planningcenter.http.ApiResponseBody;
 import java.util.Map;
 
 /**
- * Retrofit operations for organization.
+ * HTTP operations for organization.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -25,7 +25,7 @@ public interface OrganizationService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning the raw response body
      */
-    @GET("plans") Call<ResponseBody> plans(@QueryMap Map<String, String> parameters);
+    @GET("plans") ApiCall<ApiResponseBody> plans(@QueryMap Map<String, String> parameters);
     /**
      * Raw root plan response, pending confirmation of the documented response type.
      *
@@ -34,7 +34,7 @@ public interface OrganizationService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning the raw response body
      */
-    @GET("plans/{id}") Call<ResponseBody> plan(@Path("id") String id, @QueryMap Map<String, String> parameters);
+    @GET("plans/{id}") ApiCall<ApiResponseBody> plan(@Path("id") String id, @QueryMap Map<String, String> parameters);
     /**
      * Retrieves the organization.
      *
@@ -42,5 +42,5 @@ public interface OrganizationService {
      * @return an unexecuted call returning a JSON:API resource document
      */
     @GET(".")
-    Call<JSONAPIDocument<Organization>> get();
+    ApiCall<JSONAPIDocument<Organization>> get();
 }

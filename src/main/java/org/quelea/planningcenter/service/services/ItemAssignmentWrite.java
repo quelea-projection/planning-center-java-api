@@ -3,8 +3,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds a document for assigning a person or team position to an item. */
 public final class ItemAssignmentWrite {
@@ -20,7 +20,7 @@ public final class ItemAssignmentWrite {
      * @throws IllegalArgumentException if the type is not supported
      * @throws NullPointerException if {@code assignableId} is null
      */
-    public static RequestBody document(String assignableType, String assignableId) {
+    public static ApiRequestBody document(String assignableType, String assignableId) {
         if (!"Person".equals(assignableType) && !"TeamPosition".equals(assignableType)) {
             throw new IllegalArgumentException("assignableType must be Person or TeamPosition");
         }
@@ -31,6 +31,6 @@ public final class ItemAssignmentWrite {
         attributes.put("assignable_id", Objects.requireNonNull(assignableId, "assignableId"));
         ObjectNode root = MAPPER.createObjectNode();
         root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

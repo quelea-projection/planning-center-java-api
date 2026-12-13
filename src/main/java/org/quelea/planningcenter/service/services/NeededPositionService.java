@@ -1,21 +1,21 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.quelea.planningcenter.model.services.NeededPosition;
 import org.quelea.planningcenter.model.services.PlanTime;
 import org.quelea.planningcenter.model.services.Team;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.PATCH;
-import retrofit2.http.Path;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.PATCH;
+import org.quelea.planningcenter.http.annotation.Path;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
 
 /**
- * Retrofit operations for needed position.
+ * HTTP operations for needed position.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -30,7 +30,7 @@ public interface NeededPositionService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<NeededPosition>> get();
+    @GET(".") ApiCall<JSONAPIDocument<NeededPosition>> get();
     /**
      * Updates the needed position.
      *
@@ -38,21 +38,21 @@ public interface NeededPositionService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<NeededPosition>> update(@Body RequestBody document);
+    @PATCH(".") ApiCall<JSONAPIDocument<NeededPosition>> update(@Body ApiRequestBody document);
     /**
      * Deletes the resource.
      *
      * <p>HTTP DELETE <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call with no response body
      */
-    @DELETE(".") Call<Void> delete();
+    @DELETE(".") ApiCall<Void> delete();
     /**
      * Team and time associations are documented under the series plan path.
      *
      * <p>HTTP GET <code>team</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("team") Call<JSONAPIDocument<Team>> team();
+    @GET("team") ApiCall<JSONAPIDocument<Team>> team();
     /**
      * Retrieves team by id.
      *
@@ -60,14 +60,14 @@ public interface NeededPositionService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("team/{id}") Call<JSONAPIDocument<Team>> teamById(@Path("id") String id);
+    @GET("team/{id}") ApiCall<JSONAPIDocument<Team>> teamById(@Path("id") String id);
     /**
      * Retrieves time.
      *
      * <p>HTTP GET <code>time</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("time") Call<JSONAPIDocument<PlanTime>> time();
+    @GET("time") ApiCall<JSONAPIDocument<PlanTime>> time();
     /**
      * Retrieves time by id.
      *
@@ -75,7 +75,7 @@ public interface NeededPositionService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("time/{id}") Call<JSONAPIDocument<PlanTime>> timeById(@Path("id") String id);
+    @GET("time/{id}") ApiCall<JSONAPIDocument<PlanTime>> timeById(@Path("id") String id);
     /**
      * Retrieves time by id.
      *
@@ -84,7 +84,7 @@ public interface NeededPositionService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("time/{id}") Call<JSONAPIDocument<PlanTime>> timeById(@Path("id") String id, @QueryMap Map<String, String> parameters);
+    @GET("time/{id}") ApiCall<JSONAPIDocument<PlanTime>> timeById(@Path("id") String id, @QueryMap Map<String, String> parameters);
     /**
      * Performs the update time by id operation.
      *
@@ -93,7 +93,7 @@ public interface NeededPositionService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH("time/{id}") Call<JSONAPIDocument<PlanTime>> updateTimeById(@Path("id") String id, @Body RequestBody document);
+    @PATCH("time/{id}") ApiCall<JSONAPIDocument<PlanTime>> updateTimeById(@Path("id") String id, @Body ApiRequestBody document);
     /**
      * Performs the delete time by id operation.
      *
@@ -101,5 +101,5 @@ public interface NeededPositionService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call with no response body
      */
-    @DELETE("time/{id}") Call<Void> deleteTimeById(@Path("id") String id);
+    @DELETE("time/{id}") ApiCall<Void> deleteTimeById(@Path("id") String id);
 }

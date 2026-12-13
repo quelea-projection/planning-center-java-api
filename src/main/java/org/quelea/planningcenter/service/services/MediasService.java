@@ -1,18 +1,18 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Media;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.Body;
-import okhttp3.RequestBody;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
 import java.util.List;
 
 /**
- * Retrofit operations for media collections.
+ * HTTP operations for media collections.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -29,7 +29,7 @@ public interface MediasService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET("?include=attachments")
-    Call<JSONAPIDocument<List<Media>>> get();
+    ApiCall<JSONAPIDocument<List<Media>>> get();
 
     /**
      * Lists media resources using a copy of the supplied query parameters.
@@ -39,7 +39,7 @@ public interface MediasService {
      * @return an unexecuted call returning one page
      * @throws NullPointerException if {@code paramsMap} is null
      */
-    default Call<JSONAPIDocument<List<Media>>> get(Map<String, String> paramsMap) {
+    default ApiCall<JSONAPIDocument<List<Media>>> get(Map<String, String> paramsMap) {
         Map<String, String> params = new java.util.LinkedHashMap<>(paramsMap);
         params.putIfAbsent("include", "attachments");
         return getWithParams(params);
@@ -57,7 +57,7 @@ public interface MediasService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Media>>> getWithParams(@QueryMap Map<String, String> paramsMap);
+    ApiCall<JSONAPIDocument<List<Media>>> getWithParams(@QueryMap Map<String, String> paramsMap);
     /**
      * Creates a media resource.
      *
@@ -65,7 +65,7 @@ public interface MediasService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Media>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<Media>> create(@Body ApiRequestBody document);
     /**
      * Creates a media resource.
      *
@@ -74,5 +74,5 @@ public interface MediasService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Media>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @POST(".") ApiCall<JSONAPIDocument<Media>> create(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
 }

@@ -1,7 +1,7 @@
 package org.quelea.planningcenter.path.services;
 import org.quelea.planningcenter.service.services.SeriesService;
-import org.quelea.planningcenter.util.RetrofitUtil;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.util.ApiClientUtil;
+import org.quelea.planningcenter.http.ApiClient;
 /**
  * Navigation and service access for series resources in the current Services scope.
  *
@@ -9,38 +9,37 @@ import retrofit2.Retrofit;
  * requests for this URL. Navigation itself does not contact the server.
  */
 public class SeriesPath {
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public SeriesPath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public SeriesPath(ApiClient client) {
+        this.client = client;
     }
     /**
      * Navigates to the plans path at {@code plans/} relative to this path.
      *
      * @return the plans path scoped to the resulting URL
      */
-    public PlansPath plans() { return new PlansPath(RetrofitUtil.appendPath(retrofit, "plans/")); }
+    public PlansPath plans() { return new PlansPath(ApiClientUtil.appendPath(client, "plans/")); }
     /**
      * Navigates to the plan path at {@code plans/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan path scoped to the resulting URL
      */
-    public PlanPath plan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "plans/" + id + "/")); }
+    public PlanPath plan(String id) { return new PlanPath(ApiClientUtil.appendPath(client, "plans/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link SeriesService} interface for this path
      */
-    public SeriesService api() { return retrofit.create(SeriesService.class); }
+    public SeriesService api() { return client.create(SeriesService.class); }
 }

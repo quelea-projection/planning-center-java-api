@@ -10,8 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicReference;
-import okhttp3.RequestBody;
-import okio.Buffer;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.service.services.ServiceTypeCreatePlans;
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,10 +18,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class ServiceTypeCreatePlansDocumentTest {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    private static JsonNode json(RequestBody body) throws Exception {
-        Buffer buffer = new Buffer();
-        body.writeTo(buffer);
-        return MAPPER.readTree(buffer.readUtf8());
+    private static JsonNode json(ApiRequestBody body) throws Exception {
+        return MAPPER.readTree(body.bytes());
     }
 
     @Test void sendsStaffExampleWithOrderedTemplatesAndEscapedValues() throws Exception {
@@ -46,7 +43,7 @@ class ServiceTypeCreatePlansDocumentTest {
             ObjectNode attributes = MAPPER.createObjectNode().put("base_date", "2025-01-05")
                     .put("copy_items", true).put("copy_notes", true).put("copy_people", true)
                     .put("count", 2).put("custom", "quoted \"value\" \\ path");
-            RequestBody body = ServiceTypeCreatePlans.document(attributes, "plan\"1", Arrays.asList("template\\1", "template2"));
+            ApiRequestBody body = ServiceTypeCreatePlans.document(attributes, "plan\"1", Arrays.asList("template\\1", "template2"));
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
             assertEquals(201, client.services().serviceType("1").api().createPlans(body).execute().code());
             assertEquals("POST /services/v2/service_types/1/create_plans", methodAndPath.get());

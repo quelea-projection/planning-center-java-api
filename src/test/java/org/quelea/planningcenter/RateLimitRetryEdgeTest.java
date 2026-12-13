@@ -28,7 +28,7 @@ class RateLimitRetryEdgeTest {
     @Test void returnsResponseWhenHeaderIsMissingOrInvalid() throws Exception {
         for (String value : new String[]{"missing", "-1", "oops", "999999999999999999999999"}) {
             retryAfter.set(value.equals("missing") ? null : value);
-            retrofit2.Response<?> response = RateLimitRetry.execute(client.services().api().get(), 2);
+            org.quelea.planningcenter.http.ApiResponse<?> response = RateLimitRetry.execute(client.services().api().get(), 2);
             assertEquals(429, response.code()); response.errorBody().close();
         }
         assertEquals(4, requests.get());

@@ -1,13 +1,13 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.ItemAssignment;
-import retrofit2.Call;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.annotation.GET;
 
 /**
- * Retrofit operations for item assignment.
+ * HTTP operations for item assignment.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -20,12 +20,12 @@ public interface ItemAssignmentService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<ItemAssignment>> get();
+    @GET(".") ApiCall<JSONAPIDocument<ItemAssignment>> get();
     /**
      * Deletes the resource.
      *
      * <p>HTTP DELETE <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call with no response body
      */
-    @DELETE(".") Call<Void> delete();
+    @DELETE(".") ApiCall<Void> delete();
 }

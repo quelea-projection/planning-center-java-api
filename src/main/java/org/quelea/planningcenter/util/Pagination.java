@@ -1,10 +1,10 @@
 package org.quelea.planningcenter.util;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
-import com.github.jasminb.jsonapi.Link;
-import okhttp3.HttpUrl;
-import retrofit2.Call;
-import retrofit2.Response;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.Link;
+import org.quelea.planningcenter.http.ApiUrl;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.ApiResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,12 +46,12 @@ public final class Pagination {
      * @throws NullPointerException if {@code parameters} or {@code request} is null
      */
     public static <T> List<T> getAll(Map<String, String> parameters,
-            Function<Map<String, String>, Call<JSONAPIDocument<List<T>>>> request) throws IOException {
+            Function<Map<String, String>, ApiCall<JSONAPIDocument<List<T>>>> request) throws IOException {
         Map<String, String> params = new HashMap<>(parameters);
         Set<String> visited = new HashSet<>();
         List<T> result = new ArrayList<>();
         while (true) {
-            Response<JSONAPIDocument<List<T>>> response = request.apply(new HashMap<>(params)).execute();
+            ApiResponse<JSONAPIDocument<List<T>>> response = request.apply(new HashMap<>(params)).execute();
             if (!response.isSuccessful()) {
                 if (response.errorBody() != null) response.errorBody().close();
                 throw new IOException("Page request failed with HTTP " + response.code());
@@ -61,8 +61,8 @@ public final class Pagination {
             result.addAll(document.get());
             Link next = document.getLinks() == null ? null : document.getLinks().getNext();
             if (next == null || next.getHref() == null) return result;
-            HttpUrl current = response.raw().request().url();
-            HttpUrl target = current.resolve(next.getHref());
+            ApiUrl current = response.raw().request().url();
+            ApiUrl target = current.resolve(next.getHref());
             if (target == null || !target.scheme().equals(current.scheme()) || !target.host().equals(current.host())
                     || target.port() != current.port() || !samePath(target.encodedPath(), current.encodedPath())) {
                 throw new IOException("Invalid next page link");

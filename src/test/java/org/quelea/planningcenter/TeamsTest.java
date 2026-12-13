@@ -21,7 +21,7 @@ class TeamsTest {
             PlanningCenterClient c = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
             assertEquals("Music", c.services().teams().api().get(Collections.singletonMap("per_page", "10")).execute().body().get().get(0).getName());
             assertEquals("3", c.services().team("3").api().get().execute().body().get().getId());
-            okhttp3.RequestBody body = okhttp3.RequestBody.create("{\"data\":{\"type\":\"Team\",\"attributes\":{\"name\":\"Music\"}}}", okhttp3.MediaType.get("application/vnd.api+json"));
+            org.quelea.planningcenter.http.ApiRequestBody body = org.quelea.planningcenter.http.ApiRequestBody.create("{\"data\":{\"type\":\"Team\",\"attributes\":{\"name\":\"Music\"}}}", org.quelea.planningcenter.http.ApiMediaType.get("application/vnd.api+json"));
             assertTrue(c.services().serviceType("1").teams().api().create(body).execute().isSuccessful());
             assertTrue(c.services().team("3").api().archive().execute().isSuccessful());
             assertTrue(c.services().team("3").api().unarchive().execute().isSuccessful());

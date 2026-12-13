@@ -3,8 +3,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds a JSON:API team creation document from assignable attributes and relationships. */
 public final class TeamWrite {
@@ -17,7 +17,7 @@ public final class TeamWrite {
      * @return a JSON:API request body
      * @throws NullPointerException if {@code attributes} is null
      */
-    public static RequestBody document(ObjectNode attributes) {
+    public static ApiRequestBody document(ObjectNode attributes) {
         return document(attributes, null);
     }
 
@@ -29,12 +29,12 @@ public final class TeamWrite {
      * @return a JSON:API request body
      * @throws NullPointerException if {@code attributes} is null
      */
-    public static RequestBody document(ObjectNode attributes, ObjectNode relationships) {
+    public static ApiRequestBody document(ObjectNode attributes, ObjectNode relationships) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");
         data.put("type", "Team");
         data.set("attributes", Objects.requireNonNull(attributes, "attributes"));
         if (relationships != null) data.set("relationships", relationships);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

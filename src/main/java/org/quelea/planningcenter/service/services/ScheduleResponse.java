@@ -4,19 +4,19 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** JSON:API bodies for responding to a schedule request. */
 public final class ScheduleResponse {
     private static final ObjectMapper MAPPER = new ObjectMapper();
-    private static final MediaType JSON = MediaType.get("application/vnd.api+json");
+    private static final ApiMediaType JSON = ApiMediaType.get("application/vnd.api+json");
     private ScheduleResponse() { }
 
     /** Builds an accept-all request body.
      * @return a JSON:API media-type request body
      */
-    public static RequestBody acceptAll() { return RequestBody.create("{}", JSON); }
+    public static ApiRequestBody acceptAll() { return ApiRequestBody.create("{}", JSON); }
 
     /**
      * Accepts the schedule while declining the listed plan times. Replacement fields are optional;
@@ -28,7 +28,7 @@ public final class ScheduleResponse {
      * @return a JSON:API request body
      * @throws NullPointerException if declinedTimeIds or one of its IDs is null
      */
-    public static RequestBody acceptPartial(String reason, Iterable<String> declinedTimeIds,
+    public static ApiRequestBody acceptPartial(String reason, Iterable<String> declinedTimeIds,
                                             String replacementId, Boolean replacementConfirmed) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data"); data.put("type", "ScheduleAccept");
@@ -40,7 +40,7 @@ public final class ScheduleResponse {
             ObjectNode time = times.addObject(); time.put("type", "PlanTime");
             time.put("id", Objects.requireNonNull(id, "declined plan time id"));
         }
-        return RequestBody.create(root.toString(), JSON);
+        return ApiRequestBody.create(root.toString(), JSON);
     }
 
     /**
@@ -52,14 +52,14 @@ public final class ScheduleResponse {
      * @return a JSON:API request body
      * @throws NullPointerException if reason is null
      */
-    public static RequestBody decline(String reason, String replacementId, Boolean replacementConfirmed) {
+    public static ApiRequestBody decline(String reason, String replacementId, Boolean replacementConfirmed) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data"); data.put("type", "ScheduleDecline");
         ObjectNode attributes = data.putObject("attributes");
         attributes.put("reason", Objects.requireNonNull(reason, "reason"));
         addReplacement(attributes, replacementId, replacementConfirmed);
         data.putNull("relationships");
-        return RequestBody.create(root.toString(), JSON);
+        return ApiRequestBody.create(root.toString(), JSON);
     }
 
     private static void addReplacement(ObjectNode attributes, String id, Boolean confirmed) {

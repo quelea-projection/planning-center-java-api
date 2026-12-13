@@ -1,26 +1,26 @@
 package org.quelea.planningcenter.service.webhooks;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.webhooks.AvailableEvent;
 import org.quelea.planningcenter.model.webhooks.WebhookOrganization;
 import org.quelea.planningcenter.model.webhooks.WebhookSubscription;
 import org.quelea.planningcenter.model.webhooks.WebhookEvent;
 import org.quelea.planningcenter.model.webhooks.WebhookDelivery;
-import okhttp3.RequestBody;
-import okhttp3.ResponseBody;
-import retrofit2.http.Body;
-import retrofit2.http.POST;
-import retrofit2.http.PATCH;
-import retrofit2.http.DELETE;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.Path;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.ApiResponseBody;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.PATCH;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.Path;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Retrofit operations for webhooks.
+ * HTTP operations for webhooks.
  *
  * <p>Obtain an instance with {@link org.quelea.planningcenter.PlanningCenterClient#webhooks()}. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -33,7 +33,7 @@ public interface WebhooksService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<WebhookOrganization>> organization();
+    @GET(".") ApiCall<JSONAPIDocument<WebhookOrganization>> organization();
     /**
      * Retrieves organization.
      *
@@ -41,14 +41,14 @@ public interface WebhooksService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("{id}") Call<JSONAPIDocument<WebhookOrganization>> organization(@Path("id") String id);
+    @GET("{id}") ApiCall<JSONAPIDocument<WebhookOrganization>> organization(@Path("id") String id);
     /**
      * Retrieves available events.
      *
      * <p>HTTP GET <code>available_events</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("available_events") Call<JSONAPIDocument<List<AvailableEvent>>> availableEvents();
+    @GET("available_events") ApiCall<JSONAPIDocument<List<AvailableEvent>>> availableEvents();
     /**
      * Retrieves available events.
      *
@@ -56,14 +56,14 @@ public interface WebhooksService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("available_events") Call<JSONAPIDocument<List<AvailableEvent>>> availableEvents(@QueryMap Map<String, String> parameters);
+    @GET("available_events") ApiCall<JSONAPIDocument<List<AvailableEvent>>> availableEvents(@QueryMap Map<String, String> parameters);
     /**
      * Retrieves subscriptions.
      *
      * <p>HTTP GET <code>webhook_subscriptions</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("webhook_subscriptions") Call<JSONAPIDocument<List<WebhookSubscription>>> subscriptions();
+    @GET("webhook_subscriptions") ApiCall<JSONAPIDocument<List<WebhookSubscription>>> subscriptions();
     /**
      * Retrieves subscriptions.
      *
@@ -71,7 +71,7 @@ public interface WebhooksService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("webhook_subscriptions") Call<JSONAPIDocument<List<WebhookSubscription>>> subscriptions(@QueryMap Map<String, String> parameters);
+    @GET("webhook_subscriptions") ApiCall<JSONAPIDocument<List<WebhookSubscription>>> subscriptions(@QueryMap Map<String, String> parameters);
     /**
      * Retrieves subscription.
      *
@@ -79,7 +79,7 @@ public interface WebhooksService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("webhook_subscriptions/{id}") Call<JSONAPIDocument<WebhookSubscription>> subscription(@Path("id") String id);
+    @GET("webhook_subscriptions/{id}") ApiCall<JSONAPIDocument<WebhookSubscription>> subscription(@Path("id") String id);
     /**
      * Performs the create subscription operation.
      *
@@ -87,7 +87,7 @@ public interface WebhooksService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST("webhook_subscriptions") Call<JSONAPIDocument<WebhookSubscription>> createSubscription(@Body RequestBody document);
+    @POST("webhook_subscriptions") ApiCall<JSONAPIDocument<WebhookSubscription>> createSubscription(@Body ApiRequestBody document);
     /**
      * Performs the update subscription operation.
      *
@@ -96,7 +96,7 @@ public interface WebhooksService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH("webhook_subscriptions/{id}") Call<JSONAPIDocument<WebhookSubscription>> updateSubscription(@Path("id") String id, @Body RequestBody document);
+    @PATCH("webhook_subscriptions/{id}") ApiCall<JSONAPIDocument<WebhookSubscription>> updateSubscription(@Path("id") String id, @Body ApiRequestBody document);
     /**
      * Performs the delete subscription operation.
      *
@@ -104,7 +104,7 @@ public interface WebhooksService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call with no response body
      */
-    @DELETE("webhook_subscriptions/{id}") Call<Void> deleteSubscription(@Path("id") String id);
+    @DELETE("webhook_subscriptions/{id}") ApiCall<Void> deleteSubscription(@Path("id") String id);
     /**
      * Performs the rotate secret operation.
      *
@@ -112,7 +112,7 @@ public interface WebhooksService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning the raw response body
      */
-    @POST("webhook_subscriptions/{id}/rotate_secret") Call<ResponseBody> rotateSecret(@Path("id") String id);
+    @POST("webhook_subscriptions/{id}/rotate_secret") ApiCall<ApiResponseBody> rotateSecret(@Path("id") String id);
     /**
      * Retrieves events.
      *
@@ -121,7 +121,7 @@ public interface WebhooksService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("webhook_subscriptions/{subscription}/events") Call<JSONAPIDocument<List<WebhookEvent>>> events(@Path("subscription") String subscription, @QueryMap Map<String, String> parameters);
+    @GET("webhook_subscriptions/{subscription}/events") ApiCall<JSONAPIDocument<List<WebhookEvent>>> events(@Path("subscription") String subscription, @QueryMap Map<String, String> parameters);
     /**
      * Retrieves event.
      *
@@ -130,7 +130,7 @@ public interface WebhooksService {
      * @param event value substituted for the <code>event</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("webhook_subscriptions/{subscription}/events/{event}") Call<JSONAPIDocument<WebhookEvent>> event(@Path("subscription") String subscription, @Path("event") String event);
+    @GET("webhook_subscriptions/{subscription}/events/{event}") ApiCall<JSONAPIDocument<WebhookEvent>> event(@Path("subscription") String subscription, @Path("event") String event);
     /**
      * Performs the ignore event operation.
      *
@@ -139,7 +139,7 @@ public interface WebhooksService {
      * @param event value substituted for the <code>event</code> path parameter
      * @return an unexecuted call returning the raw response body
      */
-    @POST("webhook_subscriptions/{subscription}/events/{event}/ignore") Call<ResponseBody> ignoreEvent(@Path("subscription") String subscription, @Path("event") String event);
+    @POST("webhook_subscriptions/{subscription}/events/{event}/ignore") ApiCall<ApiResponseBody> ignoreEvent(@Path("subscription") String subscription, @Path("event") String event);
     /**
      * Performs the redeliver event operation.
      *
@@ -148,7 +148,7 @@ public interface WebhooksService {
      * @param event value substituted for the <code>event</code> path parameter
      * @return an unexecuted call returning the raw response body
      */
-    @POST("webhook_subscriptions/{subscription}/events/{event}/redeliver") Call<ResponseBody> redeliverEvent(@Path("subscription") String subscription, @Path("event") String event);
+    @POST("webhook_subscriptions/{subscription}/events/{event}/redeliver") ApiCall<ApiResponseBody> redeliverEvent(@Path("subscription") String subscription, @Path("event") String event);
     /**
      * Retrieves deliveries.
      *
@@ -158,7 +158,7 @@ public interface WebhooksService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries") Call<JSONAPIDocument<List<WebhookDelivery>>> deliveries(@Path("subscription") String subscription, @Path("event") String event, @QueryMap Map<String, String> parameters);
+    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries") ApiCall<JSONAPIDocument<List<WebhookDelivery>>> deliveries(@Path("subscription") String subscription, @Path("event") String event, @QueryMap Map<String, String> parameters);
     /**
      * Retrieves delivery.
      *
@@ -168,5 +168,5 @@ public interface WebhooksService {
      * @param delivery value substituted for the <code>delivery</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries/{delivery}") Call<JSONAPIDocument<WebhookDelivery>> delivery(@Path("subscription") String subscription, @Path("event") String event, @Path("delivery") String delivery);
+    @GET("webhook_subscriptions/{subscription}/events/{event}/deliveries/{delivery}") ApiCall<JSONAPIDocument<WebhookDelivery>> delivery(@Path("subscription") String subscription, @Path("event") String event, @Path("delivery") String delivery);
 }

@@ -3,8 +3,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds a JSON:API email template document. */
 public final class EmailTemplateWrite {
@@ -20,14 +20,14 @@ public final class EmailTemplateWrite {
      * @return a JSON:API request body
      * @throws NullPointerException if attributes is null
      */
-    public static RequestBody document(String id, ObjectNode attributes) {
+    public static ApiRequestBody document(String id, ObjectNode attributes) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "EmailTemplate");
         if (id != null) data.put("id", id);
         data.set("attributes", Objects.requireNonNull(attributes, "attributes"));
         ObjectNode root = MAPPER.createObjectNode();
         root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 
     /**
@@ -38,7 +38,7 @@ public final class EmailTemplateWrite {
      * @throws NullPointerException if personId is null
      * @throws IllegalArgumentException if format is not supported
      */
-    public static RequestBody render(String personId, String format) {
+    public static ApiRequestBody render(String personId, String format) {
         Objects.requireNonNull(personId, "personId");
         if (!"html".equals(format) && !"text".equals(format)) {
             throw new IllegalArgumentException("format must be html or text");
@@ -49,6 +49,6 @@ public final class EmailTemplateWrite {
         ObjectNode person = data.putObject("relationships").putObject("person").putObject("data");
         person.put("type", "Person");
         person.put("id", personId);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

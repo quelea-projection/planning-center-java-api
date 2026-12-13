@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.5.0
+
+This breaking release replaces Retrofit and OkHttp with the JDK HTTP client and
+uses a library-owned JSON:API layer backed by Jackson. Calls, responses and
+request bodies now use types in `org.quelea.planningcenter.http`, and JSON:API
+documents use `org.quelea.planningcenter.jsonapi`. See
+[the migration guide](MIGRATION_0.5.md) for examples.
+
 ## 0.4.1
 
 Updates runtime dependencies, including Jackson, OkHttp and the JSON:API

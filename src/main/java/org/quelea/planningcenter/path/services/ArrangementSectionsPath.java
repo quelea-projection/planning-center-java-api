@@ -1,7 +1,7 @@
 package org.quelea.planningcenter.path.services;
 
 import org.quelea.planningcenter.service.services.ArrangementSectionsService;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 
 /**
  * Navigation and service access for arrangement sections resources in the current Services scope.
@@ -10,24 +10,24 @@ import retrofit2.Retrofit;
  * requests for this URL. Navigation itself does not contact the server.
  */
 public class ArrangementSectionsPath {
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public ArrangementSectionsPath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public ArrangementSectionsPath(ApiClient client) {
+        this.client = client;
     }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link ArrangementSectionsService} interface for this path
      */
-    public ArrangementSectionsService api() { return retrofit.create(ArrangementSectionsService.class); }
+    public ArrangementSectionsService api() { return client.create(ArrangementSectionsService.class); }
 }

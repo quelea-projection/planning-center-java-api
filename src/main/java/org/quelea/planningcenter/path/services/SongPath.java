@@ -1,7 +1,7 @@
 package org.quelea.planningcenter.path.services;
 
-import retrofit2.Retrofit;
-import org.quelea.planningcenter.util.RetrofitUtil;
+import org.quelea.planningcenter.http.ApiClient;
+import org.quelea.planningcenter.util.ApiClientUtil;
 import org.quelea.planningcenter.service.services.SongService;
 
 /**
@@ -14,16 +14,16 @@ import org.quelea.planningcenter.service.services.SongService;
  * arrangements. Navigation itself does not contact the server.</p>
  */
 public class SongPath {
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public SongPath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public SongPath(ApiClient client) {
+        this.client = client;
     }
 
     /**
@@ -31,15 +31,14 @@ public class SongPath {
      *
      * @return the song schedules path scoped to the resulting URL
      */
-    public SongSchedulesPath schedules() { return new SongSchedulesPath(RetrofitUtil.appendPath(retrofit, "song_schedules/")); }
+    public SongSchedulesPath schedules() { return new SongSchedulesPath(ApiClientUtil.appendPath(client, "song_schedules/")); }
     /**
      * Navigates to the song schedule path at {@code song_schedules/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the song schedule path scoped to the resulting URL
      */
-    public SongSchedulePath schedule(String id) { return new SongSchedulePath(RetrofitUtil.appendPath(retrofit, "song_schedules/" + id + "/")); }
+    public SongSchedulePath schedule(String id) { return new SongSchedulePath(ApiClientUtil.appendPath(client, "song_schedules/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the arrangements path at {@code unscoped_arrangements/} relative to this path.
      *
@@ -49,72 +48,67 @@ public class SongPath {
      *
      * @return the arrangements path scoped to the resulting URL
      */
-    public ArrangementsPath unscopedArrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "unscoped_arrangements/")); }
+    public ArrangementsPath unscopedArrangements() { return new ArrangementsPath(ApiClientUtil.appendPath(client, "unscoped_arrangements/")); }
     /**
      * Navigates to the arrangement path at {@code unscoped_arrangements/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the arrangement path scoped to the resulting URL
      */
-    public ArrangementPath unscopedArrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "unscoped_arrangements/" + id + "/")); }
+    public ArrangementPath unscopedArrangement(String id) { return new ArrangementPath(ApiClientUtil.appendPath(client, "unscoped_arrangements/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the arrangements path at {@code arrangements/} relative to this path.
      *
      * @return the arrangements path scoped to the resulting URL
      */
-    public ArrangementsPath arrangements() { return new ArrangementsPath(RetrofitUtil.appendPath(retrofit, "arrangements/")); }
+    public ArrangementsPath arrangements() { return new ArrangementsPath(ApiClientUtil.appendPath(client, "arrangements/")); }
     /**
      * Navigates to the arrangement path at {@code arrangements/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the arrangement path scoped to the resulting URL
      */
-    public ArrangementPath arrangement(String id) { return new ArrangementPath(RetrofitUtil.appendPath(retrofit, "arrangements/" + id + "/")); }
+    public ArrangementPath arrangement(String id) { return new ArrangementPath(ApiClientUtil.appendPath(client, "arrangements/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the attachments path at {@code attachments/} relative to this path.
      *
      * @return the attachments path scoped to the resulting URL
      */
-    public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
+    public AttachmentsPath attachments() { return new AttachmentsPath(ApiClientUtil.appendPath(client, "attachments/")); }
     /**
      * Navigates to the attachment path at {@code attachments/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the attachment path scoped to the resulting URL
      */
-    public AttachmentPath attachment(String id) { return new AttachmentPath(RetrofitUtil.appendPath(retrofit, "attachments/" + id + "/")); }
+    public AttachmentPath attachment(String id) { return new AttachmentPath(ApiClientUtil.appendPath(client, "attachments/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the tag path at {@code tags/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the tag path scoped to the resulting URL
      */
-    public TagPath tag(String id) { return new TagPath(RetrofitUtil.appendPath(retrofit, "tags/" + id + "/")); }
+    public TagPath tag(String id) { return new TagPath(ApiClientUtil.appendPath(client, "tags/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the tags path at {@code tags/} relative to this path.
      *
      * @return the tags path scoped to the resulting URL
      */
-    public TagsPath tags() { return new TagsPath(RetrofitUtil.appendPath(retrofit, "tags/")); }
+    public TagsPath tags() { return new TagsPath(ApiClientUtil.appendPath(client, "tags/")); }
     /**
      * Navigates to the item path at {@code last_scheduled_item/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the item path scoped to the resulting URL
      */
-    public ItemPath lastScheduledItem(String id) { return new ItemPath(RetrofitUtil.appendPath(retrofit, "last_scheduled_item/" + id + "/")); }
+    public ItemPath lastScheduledItem(String id) { return new ItemPath(ApiClientUtil.appendPath(client, "last_scheduled_item/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link SongService} interface for this path
      */
-    public SongService api() { return retrofit.create(SongService.class); }
+    public SongService api() { return client.create(SongService.class); }
 }

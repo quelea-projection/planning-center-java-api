@@ -2,8 +2,12 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
-import okhttp3.OkHttpClient;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
+import org.quelea.planningcenter.http.ApiClient;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.ApiResponseBody;
+import org.quelea.planningcenter.http.ApiUrl;
 import org.quelea.planningcenter.auth.AuthToken;
 import org.quelea.planningcenter.model.services.Arrangement;
 import org.quelea.planningcenter.model.services.ArrangementSections;
@@ -68,8 +72,7 @@ import org.quelea.planningcenter.model.services.Tag;
 import org.quelea.planningcenter.model.services.TagGroup;
 import org.quelea.planningcenter.model.services.TimePreferenceOption;
 import org.quelea.planningcenter.path.services.OrganizationPath;
-import org.quelea.planningcenter.util.RetrofitUtil;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.util.ApiClientUtil;
 import java.io.IOException;
 
 import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES;
@@ -79,18 +82,18 @@ import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKN
  *
  * <p>Use an {@link AuthToken} for OAuth or {@link #withPersonalAccessToken(String, String)}
  * for a personal access token. Navigate Services resources using {@link #services()},
- * then call {@code api()} on a path to obtain a Retrofit service. Service methods
+ * then call {@code api()} on a path to obtain a service. Service methods
  * return calls that do not perform network I/O until executed or enqueued.
- * Inspect the Retrofit response's status before using its body.</p>
+ * Inspect the response's status before using its body.</p>
  *
  * <p>The typed Services, Current and Webhooks APIs have separate resource registries.
- * {@link #request(String, String, okhttp3.RequestBody)} provides raw access to
+ * {@link #request(String, String, ApiRequestBody)} provides raw access to
  * other endpoints. A client sends credentials with its requests; keep tokens and
  * secrets out of logs and source control.</p>
  */
 public class PlanningCenterClient {
 
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
      * Creates a client using an OAuth token that can refresh as needed.
@@ -116,23 +119,18 @@ public class PlanningCenterClient {
     }
 
     static PlanningCenterClient withPersonalAccessToken(String clientId, String secret, String baseUrl) {
-        String authorization = okhttp3.Credentials.basic(
-                java.util.Objects.requireNonNull(clientId, "clientId"),
-                java.util.Objects.requireNonNull(secret, "secret"));
+        String credentials = java.util.Objects.requireNonNull(clientId, "clientId") + ":"
+                + java.util.Objects.requireNonNull(secret, "secret");
+        String authorization = "Basic " + java.util.Base64.getEncoder().encodeToString(
+                credentials.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1));
         return new PlanningCenterClient(() -> authorization, baseUrl);
     }
 
     private PlanningCenterClient(java.util.function.Supplier<String> authorization, String baseUrl) {
-        retrofit = new Retrofit.Builder()
+        client = new ApiClient.Builder()
                 .baseUrl(baseUrl)
-                .client(new OkHttpClient.Builder()
-                        .addInterceptor(chain ->
-                                chain.proceed(chain.request().newBuilder()
-                                        .header("Authorization", authorization.get())
-                                        .build())
-                        )
-                        .build())
-                .addConverterFactory(new JSONAPIConverterFactory(
+                .authorization(authorization)
+                .converter(new ResourceConverter(
                         new ObjectMapper()
                                 .registerModule(new JavaTimeModule())
                                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
@@ -145,44 +143,37 @@ public class PlanningCenterClient {
     /**
      * Creates an authenticated raw request to the configured API origin.
      * The caller owns the response and must close it after execution.
-     * @param method HTTP method accepted by OkHttp
+     * @param method HTTP method
      * @param path relative API path, for example {@code people/v2/people}
      * @param body request body, or null when allowed by the HTTP method
      * @return a call that has not yet been executed
      * @throws IllegalArgumentException if the resolved URL is outside the API origin
      */
-    public okhttp3.Call request(String method, String path, okhttp3.RequestBody body) {
-        okhttp3.HttpUrl base = retrofit.baseUrl();
-        okhttp3.HttpUrl target = base.resolve(java.util.Objects.requireNonNull(path, "path"));
+    public ApiCall<ApiResponseBody> request(String method, String path, ApiRequestBody body) {
+        ApiUrl base = client.baseUrl();
+        ApiUrl target = base.resolve(java.util.Objects.requireNonNull(path, "path"));
         if (target == null || !target.scheme().equals(base.scheme()) || !target.host().equals(base.host())
                 || target.port() != base.port() || target.username().length() != 0 || target.password().length() != 0) {
             throw new IllegalArgumentException("Request must use the configured API origin");
         }
-        okhttp3.Request request = new okhttp3.Request.Builder().url(target)
-                .method(method, body).build();
-        return retrofit.callFactory().newCall(request);
+        return client.rawCall(method, target, body);
     }
 
     /**
      * Creates a multipart upload request to Planning Center's file-upload service.
      * The raw JSON:API response contains the uploaded file UUID; close the response
-     * after reading it.
+     * after reading it. Use {@link ApiRequestBody#fromFile(java.nio.file.Path,
+     * org.quelea.planningcenter.http.ApiMediaType)} to stream a file from disk.
      * @param filename filename sent with the file part
      * @param file file contents and media type
      * @return a call that has not yet been executed
      */
-    public okhttp3.Call uploadFile(String filename, okhttp3.RequestBody file) {
-        return uploadFile(filename, file, okhttp3.HttpUrl.get("https://upload.planningcenteronline.com/v2/files"));
+    public ApiCall<ApiResponseBody> uploadFile(String filename, ApiRequestBody file) {
+        return uploadFile(filename, file, ApiUrl.get("https://upload.planningcenteronline.com/v2/files"));
     }
 
-    okhttp3.Call uploadFile(String filename, okhttp3.RequestBody file, okhttp3.HttpUrl uploadUrl) {
-        okhttp3.RequestBody multipart = new okhttp3.MultipartBody.Builder()
-                .setType(okhttp3.MultipartBody.FORM)
-                .addFormDataPart("file", java.util.Objects.requireNonNull(filename, "filename"),
-                        java.util.Objects.requireNonNull(file, "file"))
-                .build();
-        okhttp3.Request request = new okhttp3.Request.Builder().url(uploadUrl).post(multipart).build();
-        return retrofit.callFactory().newCall(request);
+    ApiCall<ApiResponseBody> uploadFile(String filename, ApiRequestBody file, ApiUrl uploadUrl) {
+        return client.rawCall("POST", uploadUrl, ApiRequestBody.multipartFile(filename, file));
     }
 
     /**
@@ -202,10 +193,9 @@ public class PlanningCenterClient {
      * @return Current API operations
      */
     public org.quelea.planningcenter.service.current.CurrentService current() {
-        Retrofit current = new Retrofit.Builder()
-                .baseUrl(retrofit.baseUrl().resolve("current/v2/"))
-                .callFactory(retrofit.callFactory())
-                .addConverterFactory(new JSONAPIConverterFactory(
+        ApiClient current = client.newBuilder()
+                .baseUrl(client.baseUrl().resolve("current/v2/"))
+                .converter(new ResourceConverter(
                         new ObjectMapper().registerModule(new JavaTimeModule()).configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
                         org.quelea.planningcenter.model.current.CurrentPerson.class,
                         org.quelea.planningcenter.model.current.CurrentOrganization.class))
@@ -218,10 +208,9 @@ public class PlanningCenterClient {
      * @return Webhooks API operations
      */
     public org.quelea.planningcenter.service.webhooks.WebhooksService webhooks() {
-        Retrofit webhooks = new Retrofit.Builder()
-                .baseUrl(retrofit.baseUrl().resolve("webhooks/v2/"))
-                .callFactory(retrofit.callFactory())
-                .addConverterFactory(new JSONAPIConverterFactory(
+        ApiClient webhooks = client.newBuilder()
+                .baseUrl(client.baseUrl().resolve("webhooks/v2/"))
+                .converter(new ResourceConverter(
                         new ObjectMapper().registerModule(new JavaTimeModule()).configure(FAIL_ON_UNKNOWN_PROPERTIES, false),
                         org.quelea.planningcenter.model.webhooks.WebhookOrganization.class,
                         org.quelea.planningcenter.model.webhooks.AvailableEvent.class,
@@ -237,7 +226,7 @@ public class PlanningCenterClient {
      * @return Services organization path
      */
     public OrganizationPath services() {
-        return new OrganizationPath(RetrofitUtil.appendPath(retrofit, "services/v2/"));
+        return new OrganizationPath(ApiClientUtil.appendPath(client, "services/v2/"));
     }
 
 }

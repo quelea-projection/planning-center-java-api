@@ -1,20 +1,20 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Media;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
-import retrofit2.http.POST;
-import retrofit2.http.PATCH;
-import retrofit2.http.DELETE;
-import retrofit2.http.Body;
-import okhttp3.RequestBody;
-import okhttp3.ResponseBody;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.PATCH;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.ApiResponseBody;
 
 /**
- * Retrofit operations for media.
+ * HTTP operations for media.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -34,7 +34,7 @@ public interface MediaService {
      * @param document JSON:API tag assignment containing all desired tags
      * @return an unexecuted call with no response body
      */
-    @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
+    @POST("assign_tags") ApiCall<Void> assignTags(@Body ApiRequestBody document);
 
     /**
      * Archives immediately, or at the optional time in a MediaArchive document.
@@ -43,21 +43,21 @@ public interface MediaService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning the raw response body
      */
-    @POST("archive") Call<ResponseBody> archive(@Body RequestBody document);
+    @POST("archive") ApiCall<ApiResponseBody> archive(@Body ApiRequestBody document);
     /**
      * Performs the archive operation.
      *
      * <p>HTTP POST <code>archive</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning the raw response body
      */
-    @POST("archive") Call<ResponseBody> archive();
+    @POST("archive") ApiCall<ApiResponseBody> archive();
     /**
      * Performs the unarchive operation.
      *
      * <p>HTTP POST <code>unarchive</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning the raw response body
      */
-    @POST("unarchive") Call<ResponseBody> unarchive();
+    @POST("unarchive") ApiCall<ApiResponseBody> unarchive();
 
     /**
      * Retrieves the media.
@@ -66,7 +66,7 @@ public interface MediaService {
      * @return an unexecuted call returning a JSON:API resource document
      */
     @GET(".")
-    Call<JSONAPIDocument<Media>> get();
+    ApiCall<JSONAPIDocument<Media>> get();
     /**
      * Retrieves the media.
      *
@@ -74,7 +74,7 @@ public interface MediaService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<Media>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<Media>> get(@QueryMap Map<String, String> parameters);
     /**
      * Updates the media.
      *
@@ -82,7 +82,7 @@ public interface MediaService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<Media>> update(@Body RequestBody document);
+    @PATCH(".") ApiCall<JSONAPIDocument<Media>> update(@Body ApiRequestBody document);
     /**
      * Updates the media.
      *
@@ -91,12 +91,12 @@ public interface MediaService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<Media>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @PATCH(".") ApiCall<JSONAPIDocument<Media>> update(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
     /**
      * Deletes the resource.
      *
      * <p>HTTP DELETE <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call with no response body
      */
-    @DELETE(".") Call<Void> delete();
+    @DELETE(".") ApiCall<Void> delete();
 }

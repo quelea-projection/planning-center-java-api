@@ -2,7 +2,7 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.ResourceConverter;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.model.services.Campus;

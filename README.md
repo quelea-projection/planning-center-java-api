@@ -5,18 +5,19 @@ This is a Java implementation of the planning center API (v2). It's written to b
 ## Setup
 
 Java 21 or later is required to build and use this library. The dependency
-examples below refer to version 0.4.1; check that it has been published before
+examples below refer to version 0.5.0; check that it has been published before
 using them. See [the release notes](RELEASE_NOTES.md) for migration details.
+For changes from 0.4.1, see [the 0.5 migration guide](MIGRATION_0.5.md).
 
 ### Maven
     <dependency>
         <groupId>org.quelea</groupId>
         <artifactId>planning-center</artifactId>
-        <version>0.4.1</version>
+        <version>0.5.0</version>
     </dependency>
 
 ### Gradle
-    implementation 'org.quelea:planning-center:0.4.1'
+    implementation 'org.quelea:planning-center:0.5.0'
 
 The library provides typed access to a broad range of Services resources and operations, alongside raw requests for endpoints without a typed wrapper. See [the Services endpoint inventory](SERVICES_ENDPOINT_INVENTORY.md) and [API coverage progress](API_COVERAGE_PROGRESS.md) for tested coverage and documented uncertainties.
 

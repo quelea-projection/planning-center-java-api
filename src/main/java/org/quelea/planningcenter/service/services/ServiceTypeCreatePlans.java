@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds the create_plans action document described by Planning Center staff. */
 public final class ServiceTypeCreatePlans {
@@ -26,7 +26,7 @@ public final class ServiceTypeCreatePlans {
      * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2575791423">Planning Center staff example</a>
      * @see <a href="https://github.com/planningcenter/developers/issues/1256#issuecomment-2578577514">Template ordering clarification</a>
      */
-    public static RequestBody document(ObjectNode attributes, String planId, Iterable<String> templateIds) {
+    public static ApiRequestBody document(ObjectNode attributes, String planId, Iterable<String> templateIds) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");
         data.put("type", "plan");
@@ -45,6 +45,6 @@ public final class ServiceTypeCreatePlans {
             plan.put("type", "Plan");
             plan.put("id", planId);
         }
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

@@ -2,7 +2,7 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +15,7 @@ import org.quelea.planningcenter.model.services.LiveController;
 import org.quelea.planningcenter.model.services.Person;
 import org.quelea.planningcenter.path.services.LiveControllerPath;
 import org.quelea.planningcenter.path.services.LiveControllersPath;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LiveControllerTest {

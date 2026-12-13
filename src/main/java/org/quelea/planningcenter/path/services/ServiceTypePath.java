@@ -1,8 +1,8 @@
 package org.quelea.planningcenter.path.services;
 
 import org.quelea.planningcenter.service.services.ServiceTypeService;
-import org.quelea.planningcenter.util.RetrofitUtil;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.util.ApiClientUtil;
+import org.quelea.planningcenter.http.ApiClient;
 
 /**
  * Navigation and service access for one Services service type.
@@ -15,16 +15,16 @@ import retrofit2.Retrofit;
  */
 public class ServiceTypePath {
 
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public ServiceTypePath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public ServiceTypePath(ApiClient client) {
+        this.client = client;
     }
 
     /**
@@ -32,123 +32,115 @@ public class ServiceTypePath {
      *
      * @return the team positions path scoped to the resulting URL
      */
-    public TeamPositionsPath teamPositions() { return new TeamPositionsPath(RetrofitUtil.appendPath(retrofit, "team_positions/")); }
+    public TeamPositionsPath teamPositions() { return new TeamPositionsPath(ApiClientUtil.appendPath(client, "team_positions/")); }
     /**
      * Navigates to the team position path at {@code team_positions/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the team position path scoped to the resulting URL
      */
-    public TeamPositionPath teamPosition(String id) { return new TeamPositionPath(RetrofitUtil.appendPath(retrofit, "team_positions/" + id + "/")); }
+    public TeamPositionPath teamPosition(String id) { return new TeamPositionPath(ApiClientUtil.appendPath(client, "team_positions/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the time preference options path at {@code time_preference_options/} relative to this path.
      *
      * @return the time preference options path scoped to the resulting URL
      */
-    public TimePreferenceOptionsPath timePreferenceOptions() { return new TimePreferenceOptionsPath(RetrofitUtil.appendPath(retrofit, "time_preference_options/")); }
+    public TimePreferenceOptionsPath timePreferenceOptions() { return new TimePreferenceOptionsPath(ApiClientUtil.appendPath(client, "time_preference_options/")); }
     /**
      * Navigates to the time preference option path at {@code time_preference_options/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the time preference option path scoped to the resulting URL
      */
-    public TimePreferenceOptionPath timePreferenceOption(String id) { return new TimePreferenceOptionPath(RetrofitUtil.appendPath(retrofit, "time_preference_options/" + id + "/")); }
+    public TimePreferenceOptionPath timePreferenceOption(String id) { return new TimePreferenceOptionPath(ApiClientUtil.appendPath(client, "time_preference_options/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the plan person times path at {@code plan_person_times/} relative to this path.
      *
      * @return the plan person times path scoped to the resulting URL
      */
-    public PlanPersonTimesPath planPersonTimes() { return new PlanPersonTimesPath(RetrofitUtil.appendPath(retrofit, "plan_person_times/")); }
+    public PlanPersonTimesPath planPersonTimes() { return new PlanPersonTimesPath(ApiClientUtil.appendPath(client, "plan_person_times/")); }
     /**
      * Navigates to the plan person time path at {@code plan_person_times/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan person time path scoped to the resulting URL
      */
-    public PlanPersonTimePath planPersonTime(String id) { return new PlanPersonTimePath(RetrofitUtil.appendPath(retrofit, "plan_person_times/" + id + "/")); }
+    public PlanPersonTimePath planPersonTime(String id) { return new PlanPersonTimePath(ApiClientUtil.appendPath(client, "plan_person_times/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the public views path at {@code public_view/} relative to this path.
      *
      * @return the public views path scoped to the resulting URL
      */
-    public PublicViewsPath publicViews() { return new PublicViewsPath(RetrofitUtil.appendPath(retrofit, "public_view/")); }
+    public PublicViewsPath publicViews() { return new PublicViewsPath(ApiClientUtil.appendPath(client, "public_view/")); }
     /**
      * Navigates to the public view path at {@code public_view/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the public view path scoped to the resulting URL
      */
-    public PublicViewPath publicView(String id) { return new PublicViewPath(RetrofitUtil.appendPath(retrofit, "public_view/" + id + "/")); }
+    public PublicViewPath publicView(String id) { return new PublicViewPath(ApiClientUtil.appendPath(client, "public_view/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the item note categories path at {@code item_note_categories/} relative to this path.
      *
      * @return the item note categories path scoped to the resulting URL
      */
-    public ItemNoteCategoriesPath itemNoteCategories() { return new ItemNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/")); }
+    public ItemNoteCategoriesPath itemNoteCategories() { return new ItemNoteCategoriesPath(ApiClientUtil.appendPath(client, "item_note_categories/")); }
     /**
      * Navigates to the item note category path at {@code item_note_categories/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the item note category path scoped to the resulting URL
      */
-    public ItemNoteCategoryPath itemNoteCategory(String id) { return new ItemNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "item_note_categories/" + id + "/")); }
+    public ItemNoteCategoryPath itemNoteCategory(String id) { return new ItemNoteCategoryPath(ApiClientUtil.appendPath(client, "item_note_categories/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the attachments path at {@code attachments/} relative to this path.
      *
      * @return the attachments path scoped to the resulting URL
      */
-    public AttachmentsPath attachments() { return new AttachmentsPath(RetrofitUtil.appendPath(retrofit, "attachments/")); }
+    public AttachmentsPath attachments() { return new AttachmentsPath(ApiClientUtil.appendPath(client, "attachments/")); }
     /**
      * Navigates to the live controllers path at {@code live_controllers/} relative to this path.
      *
      * @return the live controllers path scoped to the resulting URL
      */
-    public LiveControllersPath liveControllers() { return new LiveControllersPath(RetrofitUtil.appendPath(retrofit, "live_controllers/")); }
+    public LiveControllersPath liveControllers() { return new LiveControllersPath(ApiClientUtil.appendPath(client, "live_controllers/")); }
     /**
      * Navigates to the live controller path at {@code live_controllers/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the live controller path scoped to the resulting URL
      */
-    public LiveControllerPath liveController(String id) { return new LiveControllerPath(RetrofitUtil.appendPath(retrofit, "live_controllers/" + id + "/")); }
+    public LiveControllerPath liveController(String id) { return new LiveControllerPath(ApiClientUtil.appendPath(client, "live_controllers/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the team path at {@code teams/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the team path scoped to the resulting URL
      */
-    public TeamPath team(String id) { return new TeamPath(RetrofitUtil.appendPath(retrofit, "teams/" + id + "/")); }
+    public TeamPath team(String id) { return new TeamPath(ApiClientUtil.appendPath(client, "teams/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the teams path at {@code teams/} relative to this path.
      *
      * @return the teams path scoped to the resulting URL
      */
-    public TeamsPath teams() { return new TeamsPath(RetrofitUtil.appendPath(retrofit, "teams/")); }
+    public TeamsPath teams() { return new TeamsPath(ApiClientUtil.appendPath(client, "teams/")); }
     /**
      * Navigates to the plan times path at {@code plan_times/} relative to this path.
      *
      * @return the plan times path scoped to the resulting URL
      */
     public PlanTimesPath planTimes() {
-        return new PlanTimesPath(RetrofitUtil.appendPath(retrofit, "plan_times/"));
+        return new PlanTimesPath(ApiClientUtil.appendPath(client, "plan_times/"));
     }
 
     /**
      * Navigates to the plan time path at {@code plan_times/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan time path scoped to the resulting URL
      */
     public PlanTimePath planTime(String id) {
-        return new PlanTimePath(RetrofitUtil.appendPath(retrofit, "plan_times/" + id + "/"));
+        return new PlanTimePath(ApiClientUtil.appendPath(client, "plan_times/" + ApiClientUtil.pathSegment(id) + "/"));
     }
 
     /**
@@ -157,29 +149,27 @@ public class ServiceTypePath {
      * @return the plan templates path scoped to the resulting URL
      */
     public PlanTemplatesPath planTemplates() {
-        return new PlanTemplatesPath(RetrofitUtil.appendPath(retrofit, "plan_templates/"));
+        return new PlanTemplatesPath(ApiClientUtil.appendPath(client, "plan_templates/"));
     }
 
     /**
      * Navigates to the plan template path at {@code plan_templates/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan template path scoped to the resulting URL
      */
     public PlanTemplatePath planTemplate(String id) {
-        return new PlanTemplatePath(RetrofitUtil.appendPath(retrofit, "plan_templates/" + id + "/"));
+        return new PlanTemplatePath(ApiClientUtil.appendPath(client, "plan_templates/" + ApiClientUtil.pathSegment(id) + "/"));
     }
 
     /**
      * Navigates to the plan note category path at {@code plan_note_categories/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan note category path scoped to the resulting URL
      */
     public PlanNoteCategoryPath planNoteCategory(String id) {
-        return new PlanNoteCategoryPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/" + id + "/"));
+        return new PlanNoteCategoryPath(ApiClientUtil.appendPath(client, "plan_note_categories/" + ApiClientUtil.pathSegment(id) + "/"));
     }
 
     /**
@@ -188,7 +178,7 @@ public class ServiceTypePath {
      * @return the plan note categories path scoped to the resulting URL
      */
     public PlanNoteCategoriesPath planNoteCategories() {
-        return new PlanNoteCategoriesPath(RetrofitUtil.appendPath(retrofit, "plan_note_categories/"));
+        return new PlanNoteCategoriesPath(ApiClientUtil.appendPath(client, "plan_note_categories/"));
     }
 
     /**
@@ -199,45 +189,43 @@ public class ServiceTypePath {
      *
      * @return the plans path scoped to the resulting URL
      */
-    public PlansPath unscopedPlans() { return new PlansPath(RetrofitUtil.appendPath(retrofit, "unscoped_plans/")); }
+    public PlansPath unscopedPlans() { return new PlansPath(ApiClientUtil.appendPath(client, "unscoped_plans/")); }
     /**
      * Navigates to the plan path at {@code unscoped_plans/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan path scoped to the resulting URL
      */
-    public PlanPath unscopedPlan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "unscoped_plans/" + id + "/")); }
+    public PlanPath unscopedPlan(String id) { return new PlanPath(ApiClientUtil.appendPath(client, "unscoped_plans/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the plans path at {@code plans/} relative to this path.
      *
      * @return the plans path scoped to the resulting URL
      */
     public PlansPath plans() {
-        return new PlansPath(RetrofitUtil.appendPath(retrofit, "plans/"));
+        return new PlansPath(ApiClientUtil.appendPath(client, "plans/"));
     }
 
     /**
      * Navigates to the plan path at {@code plans/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan path scoped to the resulting URL
      */
     public PlanPath plan(String id) {
-        return new PlanPath(RetrofitUtil.appendPath(retrofit, "plans/" + id + "/"));
+        return new PlanPath(ApiClientUtil.appendPath(client, "plans/" + ApiClientUtil.pathSegment(id) + "/"));
     }
 
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link ServiceTypeService} interface for this path
      */
     public ServiceTypeService api() {
-        return retrofit.create(ServiceTypeService.class);
+        return client.create(ServiceTypeService.class);
     }
 
 }

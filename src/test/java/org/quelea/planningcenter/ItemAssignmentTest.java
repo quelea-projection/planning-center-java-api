@@ -1,7 +1,7 @@
 package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
 import java.net.InetSocketAddress;
@@ -16,7 +16,7 @@ import org.quelea.planningcenter.model.services.TeamPosition;
 import org.quelea.planningcenter.path.services.ItemAssignmentPath;
 import org.quelea.planningcenter.path.services.ItemAssignmentsPath;
 import org.quelea.planningcenter.service.services.ItemAssignmentWrite;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ItemAssignmentTest {

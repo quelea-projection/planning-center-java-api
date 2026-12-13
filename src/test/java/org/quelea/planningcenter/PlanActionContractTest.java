@@ -11,12 +11,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.model.services.PlanImportMetadata;
 import org.quelea.planningcenter.service.services.PlanItemReorder;
-import retrofit2.Response;
+import org.quelea.planningcenter.http.ApiResponse;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlanActionContractTest {
@@ -37,12 +37,12 @@ class PlanActionContractTest {
             attributes.put("source_id", 7).put("copy_items", true).put("copy_people", true).put("copy_notes", false);
             attributes.putArray("team_ids").add(4).add(5); attributes.putArray("additional_target_ids").add(9).add(10);
             ObjectNode root = mapper.createObjectNode(); root.putObject("data").set("attributes", attributes);
-            RequestBody document = RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
-            Response<com.github.jasminb.jsonapi.JSONAPIDocument<PlanImportMetadata>> plan = c.services().serviceType("1").plan("2").api().importPlan(document).execute();
+            ApiRequestBody document = ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
+            ApiResponse<org.quelea.planningcenter.jsonapi.JSONAPIDocument<PlanImportMetadata>> plan = c.services().serviceType("1").plan("2").api().importPlan(document).execute();
             assertEquals(201, plan.code()); assertTrue(plan.body().get().isAnyPlanPeopleMissingBackgroundCheck());
             attributes.remove("additional_target_ids");
-            RequestBody templateDocument = RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
-            Response<com.github.jasminb.jsonapi.JSONAPIDocument<PlanImportMetadata>> template = c.services().serviceType("1").planTemplate("3").api().importPlan(templateDocument).execute();
+            ApiRequestBody templateDocument = ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
+            ApiResponse<org.quelea.planningcenter.jsonapi.JSONAPIDocument<PlanImportMetadata>> template = c.services().serviceType("1").planTemplate("3").api().importPlan(templateDocument).execute();
             assertEquals(403, template.code()); assertTrue(template.errorBody().string().contains("no permission"));
             assertEquals("POST /services/v2/service_types/1/plans/2/import", requests.get(0));
             assertEquals("POST /services/v2/service_types/1/plan_templates/3/import", requests.get(1));

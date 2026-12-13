@@ -1,16 +1,16 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.PlanNote;
-import okhttp3.RequestBody;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.PATCH;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.PATCH;
 
 /**
- * Retrofit operations for plan note.
+ * HTTP operations for plan note.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -25,7 +25,7 @@ public interface PlanNoteService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<PlanNote>> get();
+    @GET(".") ApiCall<JSONAPIDocument<PlanNote>> get();
     /**
      * Updates the plan note.
      *
@@ -33,12 +33,12 @@ public interface PlanNoteService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<PlanNote>> update(@Body RequestBody document);
+    @PATCH(".") ApiCall<JSONAPIDocument<PlanNote>> update(@Body ApiRequestBody document);
     /**
      * Deletes the resource.
      *
      * <p>HTTP DELETE <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call with no response body
      */
-    @DELETE(".") Call<Void> delete();
+    @DELETE(".") ApiCall<Void> delete();
 }

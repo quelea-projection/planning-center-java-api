@@ -3,8 +3,8 @@ package org.quelea.planningcenter.service.services;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds a scheduled media archive action document. */
 public final class MediaArchive {
@@ -17,12 +17,12 @@ public final class MediaArchive {
      * @return a JSON:API request body
      * @throws NullPointerException if time is null
      */
-    public static RequestBody at(String time) {
+    public static ApiRequestBody at(String time) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "MediaArchive");
         data.putObject("attributes").put("time", Objects.requireNonNull(time, "time"));
         ObjectNode root = MAPPER.createObjectNode();
         root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

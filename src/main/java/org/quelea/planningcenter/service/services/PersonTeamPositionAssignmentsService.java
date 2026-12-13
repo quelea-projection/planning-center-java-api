@@ -1,13 +1,13 @@
 package org.quelea.planningcenter.service.services;
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import java.util.List;
 import java.util.Map;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.quelea.planningcenter.model.services.PersonTeamPositionAssignment;
-import retrofit2.Call;
-import retrofit2.http.*;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.*;
 /**
- * Retrofit operations for person team position assignments.
+ * HTTP operations for person team position assignments.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -22,7 +22,7 @@ public interface PersonTeamPositionAssignmentsService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET(".") Call<JSONAPIDocument<List<PersonTeamPositionAssignment>>> get();
+    @GET(".") ApiCall<JSONAPIDocument<List<PersonTeamPositionAssignment>>> get();
     /**
      * Retrieves a page of person team position assignment resources.
      *
@@ -30,7 +30,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET(".") Call<JSONAPIDocument<List<PersonTeamPositionAssignment>>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<List<PersonTeamPositionAssignment>>> get(@QueryMap Map<String, String> parameters);
     /**
      * Creates a person team position assignment.
      *
@@ -38,7 +38,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<PersonTeamPositionAssignment>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<PersonTeamPositionAssignment>> create(@Body ApiRequestBody document);
     /**
      * Creates a person team position assignment.
      *
@@ -47,7 +47,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<PersonTeamPositionAssignment>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @POST(".") ApiCall<JSONAPIDocument<PersonTeamPositionAssignment>> create(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
     /**
      * Retrieves the person team position assignment.
      *
@@ -55,7 +55,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("{id}/") Call<JSONAPIDocument<PersonTeamPositionAssignment>> get(@Path("id") String id);
+    @GET("{id}/") ApiCall<JSONAPIDocument<PersonTeamPositionAssignment>> get(@Path("id") String id);
     /**
      * Retrieves the person team position assignment.
      *
@@ -64,7 +64,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET("{id}/") Call<JSONAPIDocument<PersonTeamPositionAssignment>> get(@Path("id") String id, @QueryMap Map<String, String> parameters);
+    @GET("{id}/") ApiCall<JSONAPIDocument<PersonTeamPositionAssignment>> get(@Path("id") String id, @QueryMap Map<String, String> parameters);
     /**
      * Updates the person team position assignment.
      *
@@ -74,7 +74,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH("{id}/") Call<JSONAPIDocument<PersonTeamPositionAssignment>> update(@Path("id") String id, @Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @PATCH("{id}/") ApiCall<JSONAPIDocument<PersonTeamPositionAssignment>> update(@Path("id") String id, @Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
     /**
      * Deletes the resource.
      *
@@ -82,7 +82,7 @@ public interface PersonTeamPositionAssignmentsService {
      * @param id value substituted for the <code>id</code> path parameter
      * @return an unexecuted call with no response body
      */
-    @DELETE("{id}/") Call<Void> delete(@Path("id") String id);
+    @DELETE("{id}/") ApiCall<Void> delete(@Path("id") String id);
     /**
      * Filters by preferred time IDs; include filter=time_preference_options in parameters.
      *
@@ -91,5 +91,5 @@ public interface PersonTeamPositionAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET(".") Call<JSONAPIDocument<List<PersonTeamPositionAssignment>>> getByTimePreferences(@Query("time_preference_option_ids[]") List<String> optionIds, @QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<List<PersonTeamPositionAssignment>>> getByTimePreferences(@Query("time_preference_option_ids[]") List<String> optionIds, @QueryMap Map<String, String> parameters);
 }

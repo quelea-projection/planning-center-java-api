@@ -2,14 +2,14 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.model.services.*;
 import org.quelea.planningcenter.path.services.OrganizationPath;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -32,8 +32,8 @@ class ServicesIntegrationTest {
             exchange.close();
         });
         server.start();
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/services/v2/")
-            .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Plan.class, Item.class)).build();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/services/v2/")
+            .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Plan.class, Item.class)).build();
         services = new OrganizationPath(retrofit);
     }
     @AfterEach void stop() { server.stop(0); }
@@ -57,7 +57,7 @@ class ServicesIntegrationTest {
     }
     @Test void compoundResponsePopulatesPlanTimes() {
         String json = "{\"data\":{\"type\":\"Plan\",\"id\":\"1\",\"attributes\":{},\"relationships\":{\"plan_times\":{\"data\":[{\"type\":\"PlanTime\",\"id\":\"2\"}]}}},\"included\":[{\"type\":\"PlanTime\",\"id\":\"2\",\"attributes\":{\"name\":\"Sunday\",\"starts_at\":\"2024-01-01T12:00:00Z\"}}]}";
-        com.github.jasminb.jsonapi.ResourceConverter converter = new com.github.jasminb.jsonapi.ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class, PlanTime.class, Team.class, Person.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, AttachmentType.class, TimePreferenceOption.class, PlanPerson.class);
+        org.quelea.planningcenter.jsonapi.ResourceConverter converter = new org.quelea.planningcenter.jsonapi.ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class, PlanTime.class, Team.class, Person.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, AttachmentType.class, TimePreferenceOption.class, PlanPerson.class);
         Plan plan = converter.readDocument(json.getBytes(StandardCharsets.UTF_8), Plan.class).get();
         assertEquals("Sunday", plan.getPlanTimes().get(0).getName());
         assertEquals(java.time.Instant.parse("2024-01-01T12:00:00Z"), plan.getPlanTimes().get(0).getStartsAt());
@@ -77,7 +77,7 @@ class ServicesIntegrationTest {
         com.fasterxml.jackson.databind.node.ObjectNode time = included.addObject(); time.put("type", "ItemTime"); time.put("id", "3"); time.putObject("attributes").put("length", 60);
         com.fasterxml.jackson.databind.node.ObjectNode media = included.addObject(); media.put("type", "Media"); media.put("id", "4"); media.putObject("attributes").put("title", "Background");
         com.fasterxml.jackson.databind.node.ObjectNode attachment = included.addObject(); attachment.put("type", "Attachment"); attachment.put("id", "5"); attachment.putObject("attributes").put("filename", "image.jpg");
-        com.github.jasminb.jsonapi.ResourceConverter converter = new com.github.jasminb.jsonapi.ResourceConverter(mapper, Item.class, ItemNote.class, ItemNoteCategory.class, ItemTime.class, Media.class, Attachment.class, AttachmentType.class, Arrangement.class, Key.class, Layout.class, Song.class, Person.class, Plan.class, PlanTime.class, PlanPerson.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, Team.class, TimePreferenceOption.class);
+        org.quelea.planningcenter.jsonapi.ResourceConverter converter = new org.quelea.planningcenter.jsonapi.ResourceConverter(mapper, Item.class, ItemNote.class, ItemNoteCategory.class, ItemTime.class, Media.class, Attachment.class, AttachmentType.class, Arrangement.class, Key.class, Layout.class, Song.class, Person.class, Plan.class, PlanTime.class, PlanPerson.class, Schedule.class, Contributor.class, Series.class, ServiceType.class, org.quelea.planningcenter.model.services.Folder.class, Team.class, TimePreferenceOption.class);
         Item item = converter.readDocument(mapper.writeValueAsBytes(root), Item.class).get();
         assertEquals("Worship", item.getItemNotes().get(0).getCategoryName());
         assertEquals("Sing softly", item.getItemNotes().get(0).getContent());
@@ -86,8 +86,8 @@ class ServicesIntegrationTest {
         assertEquals("Background", item.getMedia().getTitle()); assertEquals("image.jpg", item.getSelectedAttachment().getFilename());
     }
     @Test void songArrangementAndKeyPaths() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
-                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Arrangement.class, Key.class, Attachment.class)).build();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("https://example.com/services/v2/")
+                .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Arrangement.class, Key.class, Attachment.class)).build();
         OrganizationPath root = new OrganizationPath(retrofit);
         assertTrue(root.song("1").api().get().request().url().encodedPath().endsWith("/songs/1/"));
         assertTrue(root.song("1").arrangements().api().get().request().url().encodedPath().endsWith("/songs/1/arrangements/"));
@@ -96,19 +96,19 @@ class ServicesIntegrationTest {
         assertTrue(root.song("1").attachments().api().get().request().url().encodedPath().endsWith("/songs/1/attachments/"));
     }
     @Test void planAndItemAttachmentPaths() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
-                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Attachment.class, AttachmentActivity.class)).build();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("https://example.com/services/v2/")
+                .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Attachment.class, AttachmentActivity.class)).build();
         org.quelea.planningcenter.path.services.PlanPath plan = new OrganizationPath(retrofit).serviceType("1").plan("2");
         assertTrue(plan.attachments().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/attachments/"));
         assertTrue(plan.item("3").attachments().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/items/3/attachments/"));
         assertTrue(plan.item("3").attachment("4").api().open().request().url().encodedPath().endsWith("/items/3/attachments/4/open"));
     }
     @Test void planTimesAndTeamMembersSupportQueries() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
-                .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), PlanTime.class, PlanPerson.class)).build();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("https://example.com/services/v2/")
+                .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), PlanTime.class, PlanPerson.class)).build();
         org.quelea.planningcenter.path.services.PlanPath plan = new OrganizationPath(retrofit).serviceType("1").plan("2");
         assertTrue(plan.planTimes().api().get().request().url().encodedPath().endsWith("/service_types/1/plans/2/plan_times/"));
-        okhttp3.HttpUrl url = plan.teamMembers().api().get(Collections.singletonMap("filter", "confirmed")).request().url();
+        org.quelea.planningcenter.http.ApiUrl url = plan.teamMembers().api().get(Collections.singletonMap("filter", "confirmed")).request().url();
         assertTrue(url.encodedPath().endsWith("/service_types/1/plans/2/team_members/"));
         assertEquals("confirmed", url.queryParameter("filter"));
     }

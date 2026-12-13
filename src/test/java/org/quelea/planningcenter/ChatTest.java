@@ -1,7 +1,7 @@
 package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.model.services.Chat;
 import org.quelea.planningcenter.path.services.ChatPath;
 import org.quelea.planningcenter.path.services.ChatsPath;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChatTest {

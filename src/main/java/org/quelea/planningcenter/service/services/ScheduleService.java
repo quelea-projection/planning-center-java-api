@@ -1,16 +1,16 @@
 package org.quelea.planningcenter.service.services;
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import java.util.Map;
-import okhttp3.RequestBody;
-import okhttp3.ResponseBody;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.ApiResponseBody;
 import org.quelea.planningcenter.model.services.Schedule;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 /**
- * Retrofit operations for schedule.
+ * HTTP operations for schedule.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -23,7 +23,7 @@ public interface ScheduleService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<Schedule>> get();
+    @GET(".") ApiCall<JSONAPIDocument<Schedule>> get();
     /**
      * Retrieves the schedule.
      *
@@ -31,7 +31,7 @@ public interface ScheduleService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<Schedule>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<Schedule>> get(@QueryMap Map<String, String> parameters);
     /**
      * The server accepts an empty JSON object or a partial-accept document.
      *
@@ -39,7 +39,7 @@ public interface ScheduleService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning the raw response body
      */
-    @POST("accept") Call<ResponseBody> accept(@Body RequestBody document);
+    @POST("accept") ApiCall<ApiResponseBody> accept(@Body ApiRequestBody document);
     /**
      * Performs the decline operation.
      *
@@ -47,5 +47,5 @@ public interface ScheduleService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning the raw response body
      */
-    @POST("decline") Call<ResponseBody> decline(@Body RequestBody document);
+    @POST("decline") ApiCall<ApiResponseBody> decline(@Body ApiRequestBody document);
 }

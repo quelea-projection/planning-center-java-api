@@ -2,12 +2,12 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.annotations.Relationship;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.annotations.Relationship;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.model.services.*;
 import org.quelea.planningcenter.service.services.*;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import java.time.LocalDate;
 import java.util.Collections;
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +22,8 @@ class ContractRegressionTest {
         assertEquals("scheduled_by", PlanPerson.class.getDeclaredField("scheduledBy").getAnnotation(Relationship.class).value());
     }
     @Test void collectionQueriesAllowPaginationAndPlansKeepIncludes() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/services/v2/")
-            .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Plan.class)).build();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("https://example.com/services/v2/")
+            .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Song.class, Plan.class)).build();
         String songs = retrofit.create(SongsService.class).get(Collections.singletonMap("offset", "25")).request().url().toString();
         assertTrue(songs.contains("offset=25"));
         String plans = retrofit.create(PlansService.class).get(Collections.singletonMap("offset", "25")).request().url().toString();
@@ -37,9 +37,9 @@ class ContractRegressionTest {
         assertEquals(java.time.Instant.parse("2024-02-01T10:00:00Z"), attachment.getCreatedAt());
     }
     @Test void customIncludeReplacesDefault() {
-        Retrofit retrofit = new Retrofit.Builder().baseUrl("https://example.com/")
-            .addConverterFactory(new JSONAPIConverterFactory(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class)).build();
-        okhttp3.HttpUrl url = retrofit.create(PlansService.class).get(Collections.singletonMap("include", "series")).request().url();
+        ApiClient retrofit = new ApiClient.Builder().baseUrl("https://example.com/")
+            .converter(new ResourceConverter(new ObjectMapper().registerModule(new JavaTimeModule()), Plan.class)).build();
+        org.quelea.planningcenter.http.ApiUrl url = retrofit.create(PlansService.class).get(Collections.singletonMap("include", "series")).request().url();
         assertEquals(Collections.singletonList("series"), url.queryParameterValues("include"));
     }
 }

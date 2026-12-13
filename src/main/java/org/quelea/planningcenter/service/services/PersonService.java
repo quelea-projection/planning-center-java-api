@@ -1,16 +1,16 @@
 package org.quelea.planningcenter.service.services;
-import com.github.jasminb.jsonapi.JSONAPIDocument;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.quelea.planningcenter.model.services.Person;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.GET;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
-import retrofit2.http.POST;
-import retrofit2.http.PATCH;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.PATCH;
 /**
- * Retrofit operations for person.
+ * HTTP operations for person.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -26,7 +26,7 @@ public interface PersonService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call with no response body
      */
-    @POST("collapse_service_types") Call<Void> collapseServiceTypes(@Body RequestBody document);
+    @POST("collapse_service_types") ApiCall<Void> collapseServiceTypes(@Body ApiRequestBody document);
     /**
      * Performs the expand service types operation.
      *
@@ -34,7 +34,7 @@ public interface PersonService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call with no response body
      */
-    @POST("expand_service_types") Call<Void> expandServiceTypes(@Body RequestBody document);
+    @POST("expand_service_types") ApiCall<Void> expandServiceTypes(@Body ApiRequestBody document);
     /**
      * Replaces all tags assigned to this person.
      *
@@ -46,14 +46,14 @@ public interface PersonService {
      * @param document JSON:API tag assignment containing all desired tags
      * @return an unexecuted call with no response body
      */
-    @POST("assign_tags") Call<Void> assignTags(@Body RequestBody document);
+    @POST("assign_tags") ApiCall<Void> assignTags(@Body ApiRequestBody document);
     /**
      * Retrieves the person.
      *
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<Person>> get();
+    @GET(".") ApiCall<JSONAPIDocument<Person>> get();
     /**
      * Retrieves the person.
      *
@@ -61,7 +61,7 @@ public interface PersonService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<Person>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<Person>> get(@QueryMap Map<String, String> parameters);
     /**
      * Updates the person.
      *
@@ -69,7 +69,7 @@ public interface PersonService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<Person>> update(@Body RequestBody document);
+    @PATCH(".") ApiCall<JSONAPIDocument<Person>> update(@Body ApiRequestBody document);
     /**
      * Updates the person.
      *
@@ -78,5 +78,5 @@ public interface PersonService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<Person>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @PATCH(".") ApiCall<JSONAPIDocument<Person>> update(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
 }

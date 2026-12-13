@@ -1,8 +1,8 @@
 package org.quelea.planningcenter.path.services;
 
 import org.quelea.planningcenter.service.services.LiveService;
-import org.quelea.planningcenter.util.RetrofitUtil;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.util.ApiClientUtil;
+import org.quelea.planningcenter.http.ApiClient;
 
 /**
  * Navigation and service access for live resources in the current Services scope.
@@ -11,108 +11,102 @@ import retrofit2.Retrofit;
  * requests for this URL. Navigation itself does not contact the server.
  */
 public class LivePath {
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public LivePath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public LivePath(ApiClient client) {
+        this.client = client;
     }
     /**
      * Navigates to the person path at {@code controller/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the person path scoped to the resulting URL
      */
-    public PersonPath controller(String id) { return new PersonPath(RetrofitUtil.appendPath(retrofit, "controller/" + id + "/")); }
+    public PersonPath controller(String id) { return new PersonPath(ApiClientUtil.appendPath(client, "controller/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the item time path at {@code current_item_time/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the item time path scoped to the resulting URL
      */
-    public ItemTimePath currentItemTime(String id) { return new ItemTimePath(RetrofitUtil.appendPath(retrofit, "current_item_time/" + id + "/")); }
+    public ItemTimePath currentItemTime(String id) { return new ItemTimePath(ApiClientUtil.appendPath(client, "current_item_time/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the item time path at {@code next_item_time/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the item time path scoped to the resulting URL
      */
-    public ItemTimePath nextItemTime(String id) { return new ItemTimePath(RetrofitUtil.appendPath(retrofit, "next_item_time/" + id + "/")); }
+    public ItemTimePath nextItemTime(String id) { return new ItemTimePath(ApiClientUtil.appendPath(client, "next_item_time/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the item path at {@code items/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the item path scoped to the resulting URL
      */
-    public ItemPath item(String id) { return new ItemPath(RetrofitUtil.appendPath(retrofit, "items/" + id + "/")); }
+    public ItemPath item(String id) { return new ItemPath(ApiClientUtil.appendPath(client, "items/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the service type path at {@code service_type/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the service type path scoped to the resulting URL
      */
-    public ServiceTypePath serviceType(String id) { return new ServiceTypePath(RetrofitUtil.appendPath(retrofit, "service_type/" + id + "/")); }
+    public ServiceTypePath serviceType(String id) { return new ServiceTypePath(ApiClientUtil.appendPath(client, "service_type/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Navigates to the plan path at {@code watchable_plans/{id}/} relative to this path.
      *
-     * @param id identifier appended directly to the path; it must not contain URL
-     *        delimiters or form a dot segment such as {@code ..}
+     * @param id unencoded resource identifier, encoded as one URL path segment
      * @return the plan path scoped to the resulting URL
      */
-    public PlanPath watchablePlan(String id) { return new PlanPath(RetrofitUtil.appendPath(retrofit, "watchable_plans/" + id + "/")); }
+    public PlanPath watchablePlan(String id) { return new PlanPath(ApiClientUtil.appendPath(client, "watchable_plans/" + ApiClientUtil.pathSegment(id) + "/")); }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link LiveService} interface for this path
      */
-    public LiveService api() { return retrofit.create(LiveService.class); }
+    public LiveService api() { return client.create(LiveService.class); }
     /**
      * Navigates to the person path at {@code controller/} relative to this path.
      *
      * @return the person path scoped to the resulting URL
      */
-    public PersonPath controller() { return new PersonPath(RetrofitUtil.appendPath(retrofit, "controller/")); }
+    public PersonPath controller() { return new PersonPath(ApiClientUtil.appendPath(client, "controller/")); }
     /**
      * Navigates to the item time path at {@code current_item_time/} relative to this path.
      *
      * @return the item time path scoped to the resulting URL
      */
-    public ItemTimePath currentItemTime() { return new ItemTimePath(RetrofitUtil.appendPath(retrofit, "current_item_time/")); }
+    public ItemTimePath currentItemTime() { return new ItemTimePath(ApiClientUtil.appendPath(client, "current_item_time/")); }
     /**
      * Navigates to the item time path at {@code next_item_time/} relative to this path.
      *
      * @return the item time path scoped to the resulting URL
      */
-    public ItemTimePath nextItemTime() { return new ItemTimePath(RetrofitUtil.appendPath(retrofit, "next_item_time/")); }
+    public ItemTimePath nextItemTime() { return new ItemTimePath(ApiClientUtil.appendPath(client, "next_item_time/")); }
     /**
      * Navigates to the items path at {@code items/} relative to this path.
      *
      * @return the items path scoped to the resulting URL
      */
-    public ItemsPath items() { return new ItemsPath(RetrofitUtil.appendPath(retrofit, "items/")); }
+    public ItemsPath items() { return new ItemsPath(ApiClientUtil.appendPath(client, "items/")); }
     /**
      * Navigates to the service type path at {@code service_type/} relative to this path.
      *
      * @return the service type path scoped to the resulting URL
      */
-    public ServiceTypePath serviceType() { return new ServiceTypePath(RetrofitUtil.appendPath(retrofit, "service_type/")); }
+    public ServiceTypePath serviceType() { return new ServiceTypePath(ApiClientUtil.appendPath(client, "service_type/")); }
     /**
      * Navigates to the plans path at {@code watchable_plans/} relative to this path.
      *
      * @return the plans path scoped to the resulting URL
      */
-    public PlansPath watchablePlans() { return new PlansPath(RetrofitUtil.appendPath(retrofit, "watchable_plans/")); }
+    public PlansPath watchablePlans() { return new PlansPath(ApiClientUtil.appendPath(client, "watchable_plans/")); }
 }

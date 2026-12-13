@@ -1,8 +1,8 @@
 package org.quelea.planningcenter;
 
 import com.sun.net.httpserver.HttpServer;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +23,7 @@ class PlanImportTest {
         }); server.start();
         try {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
-            RequestBody input = RequestBody.create("{\"data\":{\"attributes\":{\"source_id\":7,\"copy_items\":true}}}", MediaType.get("application/vnd.api+json"));
+            ApiRequestBody input = ApiRequestBody.create("{\"data\":{\"attributes\":{\"source_id\":7,\"copy_items\":true}}}", ApiMediaType.get("application/vnd.api+json"));
             assertTrue(client.services().serviceType("1").plan("2").api().importPlan(input).execute().body().get().isAnyPlanPeopleMissingBackgroundCheck());
             assertTrue(client.services().serviceType("1").planTemplate("3").api().importPlan(input).execute().body().get().isAnyPlanPeopleMissingBackgroundCheck());
             assertTrue(requests.get(0).startsWith("POST /services/v2/service_types/1/plans/2/import "));

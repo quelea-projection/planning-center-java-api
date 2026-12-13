@@ -1,24 +1,24 @@
 package org.quelea.planningcenter.util;
 
 import org.junit.jupiter.api.Test;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class RetrofitUtilTest {
+class ApiClientUtilTest {
 
     @Test
     void appendPath() {
-        Retrofit base = new Retrofit.Builder()
+        ApiClient base = new ApiClient.Builder()
                 .baseUrl("https://test.com/")
                 .build();
 
         String toAppend = "hello/world/";
 
-        Retrofit expected = new Retrofit.Builder()
+        ApiClient expected = new ApiClient.Builder()
                 .baseUrl("https://test.com/hello/world/")
                 .build();
-        Retrofit actual = RetrofitUtil.appendPath(base, toAppend);
+        ApiClient actual = ApiClientUtil.appendPath(base, toAppend);
 
         assertEquals(expected.baseUrl(), actual.baseUrl());
 

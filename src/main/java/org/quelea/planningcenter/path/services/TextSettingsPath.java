@@ -1,6 +1,6 @@
 package org.quelea.planningcenter.path.services;
 import org.quelea.planningcenter.service.services.TextSettingsService;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 /**
  * Navigation and service access for text settings resources in the current Services scope.
  *
@@ -8,24 +8,24 @@ import retrofit2.Retrofit;
  * requests for this URL. Navigation itself does not contact the server.
  */
 public class TextSettingsPath {
-    private final Retrofit retrofit;
+    private final ApiClient client;
 
     /**
-     * Creates a path representing the supplied Retrofit client's base URL.
+     * Creates a path representing the supplied API client's base URL.
      * Applications normally obtain this path from the client or a parent path.
      *
-     * @param retrofit client configured with this resource's base URL
+     * @param client client configured with this resource's base URL
      */
-    public TextSettingsPath(Retrofit retrofit) {
-        this.retrofit = retrofit;
+    public TextSettingsPath(ApiClient client) {
+        this.client = client;
     }
     /**
      * Creates the service interface for requests at this path.
      *
      * <p>Creating the interface does not send a request; execute or enqueue
-     * the returned Retrofit calls to contact Planning Center.
+     * the returned ApiClient calls to contact Planning Center.
      *
      * @return the {@link TextSettingsService} interface for this path
      */
-    public TextSettingsService api() { return retrofit.create(TextSettingsService.class); }
+    public TextSettingsService api() { return client.create(TextSettingsService.class); }
 }

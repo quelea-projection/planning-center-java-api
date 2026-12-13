@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds person service-type collapse and expand action documents. */
 public final class ServiceTypeVisibility {
@@ -18,7 +18,7 @@ public final class ServiceTypeVisibility {
      * @return a JSON:API request body
      * @throws NullPointerException if the iterable or an ID is null
      */
-    public static RequestBody collapse(Iterable<String> serviceTypeIds) {
+    public static ApiRequestBody collapse(Iterable<String> serviceTypeIds) {
         return document("CollapseServiceTypes", serviceTypeIds);
     }
 
@@ -28,11 +28,11 @@ public final class ServiceTypeVisibility {
      * @return a JSON:API request body
      * @throws NullPointerException if the iterable or an ID is null
      */
-    public static RequestBody expand(Iterable<String> serviceTypeIds) {
+    public static ApiRequestBody expand(Iterable<String> serviceTypeIds) {
         return document("ExpandServiceTypes", serviceTypeIds);
     }
 
-    private static RequestBody document(String type, Iterable<String> serviceTypeIds) {
+    private static ApiRequestBody document(String type, Iterable<String> serviceTypeIds) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");
         data.put("type", type);
@@ -43,6 +43,6 @@ public final class ServiceTypeVisibility {
             entry.put("type", "ServiceType");
             entry.put("id", Objects.requireNonNull(id, "service type id"));
         }
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

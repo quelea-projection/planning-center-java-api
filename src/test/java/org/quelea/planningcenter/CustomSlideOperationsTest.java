@@ -2,7 +2,7 @@ package org.quelea.planningcenter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.github.jasminb.jsonapi.retrofit.JSONAPIConverterFactory;
+import org.quelea.planningcenter.jsonapi.ResourceConverter;
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
 import java.net.InetSocketAddress;
@@ -17,7 +17,7 @@ import org.quelea.planningcenter.model.services.Item;
 import org.quelea.planningcenter.path.services.CustomSlidePath;
 import org.quelea.planningcenter.path.services.CustomSlidesPath;
 import org.quelea.planningcenter.service.services.CustomSlideWrite;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CustomSlideOperationsTest {

@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import okhttp3.HttpUrl;
-import okhttp3.Response;
+import org.quelea.planningcenter.http.ApiResponse;
+import org.quelea.planningcenter.http.ApiResponseBody;
 
 /** Read-only, deliberately redacted checks for unresolved Services routes. */
 final class ServicesReadProbe {
@@ -16,7 +16,7 @@ final class ServicesReadProbe {
     static List<String> run(PlanningCenterClient client) throws IOException {
         try {
             List<String> results = new ArrayList<>();
-            try (Response response = client.request("GET", "/services/v2/me", null).execute()) {
+            try (ApiResponse<ApiResponseBody> response = client.request("GET", "/services/v2/me", null).execute()) {
                 if (response.code() != 200) throw new IOException("Authentication failed");
             }
             inspect(client, "chat", results);
@@ -31,7 +31,7 @@ final class ServicesReadProbe {
 
     private static void inspect(PlanningCenterClient client, String route, List<String> output) throws IOException {
         JsonNode data = null;
-        try (Response response = client.request("GET", "/services/v2/" + route + "?per_page=1", null).execute()) {
+        try (ApiResponse<ApiResponseBody> response = client.request("GET", "/services/v2/" + route + "?per_page=1", null).execute()) {
             if (response.isSuccessful() && response.body() != null) {
                 JsonNode root = JSON.readTree(response.body().byteStream());
                 data = root == null ? null : root.get("data");
@@ -44,9 +44,9 @@ final class ServicesReadProbe {
             output.add(route + " individual: not checked (no resource ID)");
             return;
         }
-        String path = HttpUrl.get("https://api.planningcenteronline.com/").newBuilder()
-                .addPathSegments("services/v2/" + route).addPathSegment(id.asText()).build().encodedPath();
-        try (Response response = client.request("GET", path, null).execute()) {
+        String path = "/services/v2/" + route + "/" + java.net.URLEncoder
+                .encode(id.asText(), java.nio.charset.StandardCharsets.UTF_8).replace("+", "%20");
+        try (ApiResponse<ApiResponseBody> response = client.request("GET", path, null).execute()) {
             JsonNode result = null;
             if (response.isSuccessful() && response.body() != null) {
                 JsonNode root = JSON.readTree(response.body().byteStream());

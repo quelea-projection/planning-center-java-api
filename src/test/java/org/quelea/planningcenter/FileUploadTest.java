@@ -1,16 +1,44 @@
 package org.quelea.planningcenter;
 
 import com.sun.net.httpserver.HttpServer;
-import okhttp3.HttpUrl;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiUrl;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FileUploadTest {
+    @Test void streamsFileContentsWhenTheUploadIsExecuted(@TempDir Path directory) throws Exception {
+        Path file = directory.resolve("sample.txt");
+        Files.writeString(file, "old contents");
+        ApiRequestBody fileBody = ApiRequestBody.fromFile(file, ApiMediaType.get("text/plain"));
+        Files.writeString(file, "updated contents");
+        AtomicReference<String> received = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v2/files", exchange -> {
+            received.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            exchange.sendResponseHeaders(204, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            String base = "http://127.0.0.1:" + server.getAddress().getPort();
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", base + "/");
+            try (var response = client.uploadFile("sample.txt", fileBody, ApiUrl.get(base + "/v2/files")).execute()) {
+                assertEquals(204, response.code());
+            }
+            assertTrue(received.get().contains("filename=\"sample.txt\""));
+            assertTrue(received.get().contains("updated contents"));
+            assertFalse(received.get().contains("old contents"));
+        } finally { server.stop(0); }
+    }
+
     @Test void sendsAuthenticatedMultipartFileAndReturnsResponse() throws Exception {
         AtomicReference<String> body = new AtomicReference<>(); AtomicReference<String> authorization = new AtomicReference<>(); AtomicReference<String> contentType = new AtomicReference<>();
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -25,10 +53,10 @@ class FileUploadTest {
         try {
             String base = "http://127.0.0.1:" + server.getAddress().getPort();
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", base + "/");
-            try (okhttp3.Response response = client.uploadFile("hello.txt", RequestBody.create("contents", MediaType.get("text/plain")), HttpUrl.get(base + "/v2/files")).execute()) {
+            try (org.quelea.planningcenter.http.ApiResponse<org.quelea.planningcenter.http.ApiResponseBody> response = client.uploadFile("hello.txt", ApiRequestBody.create("contents", ApiMediaType.get("text/plain")), ApiUrl.get(base + "/v2/files")).execute()) {
                 assertEquals(200, response.code()); assertTrue(response.body().string().contains("file-uuid"));
             }
-            assertEquals(okhttp3.Credentials.basic("id", "secret"), authorization.get());
+            assertEquals("Basic aWQ6c2VjcmV0", authorization.get());
             assertTrue(contentType.get().startsWith("multipart/form-data;"));
             assertTrue(body.get().contains("name=\"file\"; filename=\"hello.txt\"")); assertTrue(body.get().contains("contents"));
         } finally { server.stop(0); }

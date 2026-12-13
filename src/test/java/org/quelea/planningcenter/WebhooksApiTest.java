@@ -42,11 +42,11 @@ class WebhooksApiTest {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
             org.quelea.planningcenter.model.webhooks.WebhookSubscription subscription = client.webhooks().subscriptions().execute().body().get().get(0);
             assertEquals("sensitive", subscription.getAuthenticitySecret()); assertFalse(subscription.toString().contains("sensitive"));
-            okhttp3.RequestBody body = okhttp3.RequestBody.create("{\"data\":{\"type\":\"WebhookSubscription\",\"attributes\":{\"active\":true}}}", okhttp3.MediaType.get("application/vnd.api+json"));
+            org.quelea.planningcenter.http.ApiRequestBody body = org.quelea.planningcenter.http.ApiRequestBody.create("{\"data\":{\"type\":\"WebhookSubscription\",\"attributes\":{\"active\":true}}}", org.quelea.planningcenter.http.ApiMediaType.get("application/vnd.api+json"));
             assertEquals("3", client.webhooks().subscription("3").execute().body().get().getId());
             assertTrue(client.webhooks().createSubscription(body).execute().isSuccessful());
             assertTrue(client.webhooks().updateSubscription("3", body).execute().isSuccessful());
-            try (okhttp3.ResponseBody response = client.webhooks().rotateSecret("3").execute().body()) { assertNotNull(response); }
+            try (org.quelea.planningcenter.http.ApiResponseBody response = client.webhooks().rotateSecret("3").execute().body()) { assertNotNull(response); }
             assertTrue(client.webhooks().deleteSubscription("3").execute().isSuccessful());
             assertEquals("PATCH /webhooks/v2/webhook_subscriptions/3", requests.get(3));
             assertEquals("POST /webhooks/v2/webhook_subscriptions/3/rotate_secret", requests.get(4));

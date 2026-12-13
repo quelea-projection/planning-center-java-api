@@ -9,7 +9,7 @@
  *
  * <p>{@link org.quelea.planningcenter.util.WebhookAuthenticity} verifies a
  * webhook signature against the original request bytes.
- * {@link org.quelea.planningcenter.util.RetrofitUtil} is a lower-level helper
- * for building Retrofit clients at related URLs.
+ * {@link org.quelea.planningcenter.util.ApiClientUtil} is a lower-level helper
+ * for building HTTP clients at related URLs.
  */
 package org.quelea.planningcenter.util;

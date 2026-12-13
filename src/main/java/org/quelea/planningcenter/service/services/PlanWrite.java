@@ -2,8 +2,8 @@ package org.quelea.planningcenter.service.services;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /**
  * Builds JSON:API request bodies for creating or updating a Services plan.
@@ -15,18 +15,18 @@ import okhttp3.RequestBody;
  * <pre>{@code
  * ObjectNode attributes = new ObjectMapper().createObjectNode();
  * attributes.put("title", "Evening service");
- * RequestBody body = PlanWrite.document(planId, attributes);
- * Call<JSONAPIDocument<Plan>> call = client.services()
+ * ApiRequestBody body = PlanWrite.document(planId, attributes);
+ * ApiCall<JSONAPIDocument<Plan>> call = client.services()
  *         .serviceType(serviceTypeId).plan(planId).api().update(body);
  * }</pre>
  *
  * <p>This example uses Jackson's {@code ObjectMapper} and {@code ObjectNode},
- * OkHttp's {@code RequestBody}, Retrofit's {@code Call}, and this library's
+ * the library's {@code ApiRequestBody}, the library's {@code ApiCall}, and this library's
  * {@code Plan} model. It constructs a call but does not execute it. See the
  * <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/plan">Plan reference</a>
  * for fields assignable to each operation.</p>
- * @see PlanService#update(RequestBody)
- * @see PlansService#create(RequestBody)
+ * @see PlanService#update(ApiRequestBody)
+ * @see PlansService#create(ApiRequestBody)
  */
 public final class PlanWrite {
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -40,12 +40,12 @@ public final class PlanWrite {
      * @return a request body with the JSON:API media type
      * @throws NullPointerException if {@code attributes} is null
      */
-    public static RequestBody document(String id, ObjectNode attributes) {
+    public static ApiRequestBody document(String id, ObjectNode attributes) {
         ObjectNode data = MAPPER.createObjectNode();
         data.put("type", "Plan");
         if (id != null) data.put("id", id);
         data.set("attributes", java.util.Objects.requireNonNull(attributes, "attributes"));
         ObjectNode root = MAPPER.createObjectNode(); root.set("data", data);
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

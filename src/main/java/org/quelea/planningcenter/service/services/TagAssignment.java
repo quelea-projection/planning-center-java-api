@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.Objects;
-import okhttp3.MediaType;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiMediaType;
+import org.quelea.planningcenter.http.ApiRequestBody;
 
 /** Builds a request that replaces all tags assigned to a Services resource. */
 public final class TagAssignment {
@@ -19,7 +19,7 @@ public final class TagAssignment {
      * @return a JSON:API request body
      * @throws NullPointerException if the iterable or a tag ID is null
      */
-    public static RequestBody document(Iterable<String> tagIds) {
+    public static ApiRequestBody document(Iterable<String> tagIds) {
         ObjectNode root = MAPPER.createObjectNode();
         ObjectNode data = root.putObject("data");
         data.put("type", "TagAssignment");
@@ -30,6 +30,6 @@ public final class TagAssignment {
             tag.put("type", "Tag");
             tag.put("id", Objects.requireNonNull(id, "tag id"));
         }
-        return RequestBody.create(root.toString(), MediaType.get("application/vnd.api+json"));
+        return ApiRequestBody.create(root.toString(), ApiMediaType.get("application/vnd.api+json"));
     }
 }

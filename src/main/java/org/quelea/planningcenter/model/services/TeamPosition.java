@@ -2,8 +2,8 @@ package org.quelea.planningcenter.model.services;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.github.jasminb.jsonapi.annotations.Relationship;
-import com.github.jasminb.jsonapi.annotations.Type;
+import org.quelea.planningcenter.jsonapi.annotations.Relationship;
+import org.quelea.planningcenter.jsonapi.annotations.Type;
 import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

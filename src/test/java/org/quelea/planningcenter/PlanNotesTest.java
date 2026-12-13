@@ -37,7 +37,7 @@ class PlanNotesTest {
         }); server.start();
         try {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
-            okhttp3.RequestBody create = org.quelea.planningcenter.service.services.PlanNoteWrite.content(null, "Hello", "9");
+            org.quelea.planningcenter.http.ApiRequestBody create = org.quelea.planningcenter.service.services.PlanNoteWrite.content(null, "Hello", "9");
             assertTrue(client.services().serviceType("1").plan("2").notes().api().create(create).execute().isSuccessful());
             org.quelea.planningcenter.service.services.PlanNoteService note = client.services().serviceType("1").planTemplate("4").note("3").api();
             assertEquals("Hello", note.get().execute().body().get().getContent());

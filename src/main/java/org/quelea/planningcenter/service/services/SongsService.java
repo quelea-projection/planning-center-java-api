@@ -1,18 +1,18 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Song;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.Body;
-import okhttp3.RequestBody;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
 import java.util.List;
 
 /**
- * Retrofit operations for songs.
+ * HTTP operations for songs.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -29,7 +29,7 @@ public interface SongsService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Song>>> get();
+    ApiCall<JSONAPIDocument<List<Song>>> get();
 
     /**
      * Retrieves a page of songs using the supplied query parameters.
@@ -43,7 +43,7 @@ public interface SongsService {
      * Map<String, String> query = new HashMap<>();
      * query.put("where[author]", "Example Author");
      * query.put("order", "title");
-     * Call<JSONAPIDocument<List<Song>>> call = client.services().songs().api().get(query);
+     * ApiCall<JSONAPIDocument<List<Song>>> call = client.services().songs().api().get(query);
      * }</pre>
      * <p>The call does not run until executed or enqueued. See the
      * <a href="https://api.planningcenteronline.com/docs/apps/services/versions/2018-11-01/vertices/song">Song reference</a>
@@ -54,7 +54,7 @@ public interface SongsService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Song>>> get(@QueryMap Map<String, String> paramsMap);
+    ApiCall<JSONAPIDocument<List<Song>>> get(@QueryMap Map<String, String> paramsMap);
     /**
      * Creates a song.
      *
@@ -62,7 +62,7 @@ public interface SongsService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Song>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<Song>> create(@Body ApiRequestBody document);
     /**
      * Creates a song.
      *
@@ -71,5 +71,5 @@ public interface SongsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Song>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @POST(".") ApiCall<JSONAPIDocument<Song>> create(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
 }

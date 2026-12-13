@@ -1,18 +1,18 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.PlanPerson;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.Body;
-import okhttp3.RequestBody;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.ApiRequestBody;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Retrofit operations for team members.
+ * HTTP operations for team members.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -26,7 +26,7 @@ public interface TeamMembersService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<PlanPerson>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<PlanPerson>> create(@Body ApiRequestBody document);
     /**
      * Creates a plan person.
      *
@@ -35,7 +35,7 @@ public interface TeamMembersService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<PlanPerson>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @POST(".") ApiCall<JSONAPIDocument<PlanPerson>> create(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
     /**
      * Retrieves a page of plan person resources.
      *
@@ -43,7 +43,7 @@ public interface TeamMembersService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<PlanPerson>>> get();
+    ApiCall<JSONAPIDocument<List<PlanPerson>>> get();
 
     /**
      * Retrieves a page of plan person resources.
@@ -53,5 +53,5 @@ public interface TeamMembersService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<PlanPerson>>> get(@QueryMap Map<String, String> params);
+    ApiCall<JSONAPIDocument<List<PlanPerson>>> get(@QueryMap Map<String, String> params);
 }

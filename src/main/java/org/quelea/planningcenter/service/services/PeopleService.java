@@ -1,15 +1,15 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Person;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 import java.util.Map;
 import java.util.List;
 
 /**
- * Retrofit operations for people.
+ * HTTP operations for people.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -24,7 +24,7 @@ public interface PeopleService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Person>>> get();
+    ApiCall<JSONAPIDocument<List<Person>>> get();
 
     /**
      * Retrieves a page of person resources.
@@ -34,5 +34,5 @@ public interface PeopleService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Person>>> get(@QueryMap Map<String, String> paramsMap);
+    ApiCall<JSONAPIDocument<List<Person>>> get(@QueryMap Map<String, String> paramsMap);
 }

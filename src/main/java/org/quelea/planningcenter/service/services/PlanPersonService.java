@@ -1,16 +1,16 @@
 package org.quelea.planningcenter.service.services;
-import com.github.jasminb.jsonapi.JSONAPIDocument;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import java.util.Map;
 import org.quelea.planningcenter.model.services.PlanPerson;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.DELETE;
-import retrofit2.http.GET;
-import retrofit2.http.PATCH;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.DELETE;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.PATCH;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 /**
- * Retrofit operations for plan person.
+ * HTTP operations for plan person.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -25,7 +25,7 @@ public interface PlanPersonService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<PlanPerson>> get();
+    @GET(".") ApiCall<JSONAPIDocument<PlanPerson>> get();
     /**
      * Retrieves the plan person.
      *
@@ -33,7 +33,7 @@ public interface PlanPersonService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @GET(".") Call<JSONAPIDocument<PlanPerson>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<PlanPerson>> get(@QueryMap Map<String, String> parameters);
     /**
      * Updates the plan person.
      *
@@ -41,7 +41,7 @@ public interface PlanPersonService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<PlanPerson>> update(@Body RequestBody document);
+    @PATCH(".") ApiCall<JSONAPIDocument<PlanPerson>> update(@Body ApiRequestBody document);
     /**
      * Updates the plan person.
      *
@@ -50,12 +50,12 @@ public interface PlanPersonService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @PATCH(".") Call<JSONAPIDocument<PlanPerson>> update(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @PATCH(".") ApiCall<JSONAPIDocument<PlanPerson>> update(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
     /**
      * Deletes the resource.
      *
      * <p>HTTP DELETE <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call with no response body
      */
-    @DELETE(".") Call<Void> delete();
+    @DELETE(".") ApiCall<Void> delete();
 }

@@ -7,11 +7,11 @@ import java.io.ByteArrayOutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicReference;
-import okhttp3.ResponseBody;
+import org.quelea.planningcenter.http.ApiResponseBody;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.service.services.PlanAutoschedule;
-import retrofit2.Response;
-import retrofit2.Retrofit;
+import org.quelea.planningcenter.http.ApiResponse;
+import org.quelea.planningcenter.http.ApiClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlanAutoscheduleTest {
@@ -32,7 +32,7 @@ class PlanAutoscheduleTest {
         server.start();
         try {
             PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret", "http://127.0.0.1:" + server.getAddress().getPort() + "/");
-            Response<ResponseBody> result = client.services().serviceType("1").plan("2").api().autoschedule(PlanAutoschedule.document(17)).execute();
+            ApiResponse<ApiResponseBody> result = client.services().serviceType("1").plan("2").api().autoschedule(PlanAutoschedule.document(17)).execute();
             assertEquals(201, result.code());
             assertEquals("9", new ObjectMapper().readTree(result.body().string()).at("/data/0/id").asText());
             assertEquals("POST /services/v2/service_types/1/plans/2/autoschedule", request.get());

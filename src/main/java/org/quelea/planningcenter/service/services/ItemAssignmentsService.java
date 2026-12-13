@@ -1,18 +1,18 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import java.util.List;
 import java.util.Map;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import org.quelea.planningcenter.model.services.ItemAssignment;
-import retrofit2.Call;
-import retrofit2.http.Body;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 
 /**
- * Retrofit operations for item assignments.
+ * HTTP operations for item assignments.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -27,7 +27,7 @@ public interface ItemAssignmentsService {
      * <p>HTTP GET <code>.</code>, relative to the URL of this service.</p>
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET(".") Call<JSONAPIDocument<List<ItemAssignment>>> get();
+    @GET(".") ApiCall<JSONAPIDocument<List<ItemAssignment>>> get();
     /**
      * Retrieves a page of item assignment resources.
      *
@@ -35,7 +35,7 @@ public interface ItemAssignmentsService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API collection document
      */
-    @GET(".") Call<JSONAPIDocument<List<ItemAssignment>>> get(@QueryMap Map<String, String> parameters);
+    @GET(".") ApiCall<JSONAPIDocument<List<ItemAssignment>>> get(@QueryMap Map<String, String> parameters);
     /**
      * Creates an item assignment.
      *
@@ -43,5 +43,5 @@ public interface ItemAssignmentsService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<ItemAssignment>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<ItemAssignment>> create(@Body ApiRequestBody document);
 }

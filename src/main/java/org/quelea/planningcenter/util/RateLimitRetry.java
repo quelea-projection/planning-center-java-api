@@ -1,7 +1,7 @@
 package org.quelea.planningcenter.util;
 
-import retrofit2.Call;
-import retrofit2.Response;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.ApiResponse;
 import java.io.IOException;
 
 /** Explicitly retries a GET when the server returns 429 and a valid Retry-After header. */
@@ -32,11 +32,11 @@ public final class RateLimitRetry {
      * @throws IOException if execution fails or the retry wait is interrupted;
      *         interruption also restores the thread's interrupted status
      */
-    public static <T> Response<T> execute(Call<T> request, int maxRetries) throws IOException {
+    public static <T> ApiResponse<T> execute(ApiCall<T> request, int maxRetries) throws IOException {
         if (maxRetries < 0) throw new IllegalArgumentException("maxRetries must not be negative");
         if (!"GET".equals(request.request().method())) throw new IllegalArgumentException("Only GET requests can be retried");
         for (int attempt = 0; ; attempt++) {
-            Response<T> response = request.clone().execute();
+            ApiResponse<T> response = request.clone().execute();
             if (response.code() != 429 || attempt >= maxRetries) return response;
             String header = response.headers().get("Retry-After");
             long seconds;

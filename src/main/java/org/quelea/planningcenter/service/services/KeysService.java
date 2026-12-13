@@ -1,18 +1,18 @@
 package org.quelea.planningcenter.service.services;
 
-import com.github.jasminb.jsonapi.JSONAPIDocument;
+import org.quelea.planningcenter.jsonapi.JSONAPIDocument;
 import org.quelea.planningcenter.model.services.Key;
-import retrofit2.Call;
-import retrofit2.http.GET;
-import retrofit2.http.POST;
-import retrofit2.http.Body;
-import okhttp3.RequestBody;
+import org.quelea.planningcenter.http.ApiCall;
+import org.quelea.planningcenter.http.annotation.GET;
+import org.quelea.planningcenter.http.annotation.POST;
+import org.quelea.planningcenter.http.annotation.Body;
+import org.quelea.planningcenter.http.ApiRequestBody;
 import java.util.List;
 import java.util.Map;
-import retrofit2.http.QueryMap;
+import org.quelea.planningcenter.http.annotation.QueryMap;
 
 /**
- * Retrofit operations for keys.
+ * HTTP operations for keys.
  *
  * <p>Obtain an instance from the corresponding path object. Calls are not executed
  * until {@code execute()} or {@code enqueue()} is invoked. See the package
@@ -28,7 +28,7 @@ public interface KeysService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Key>>> get();
+    ApiCall<JSONAPIDocument<List<Key>>> get();
     /**
      * Retrieves a page of key resources.
      *
@@ -37,7 +37,7 @@ public interface KeysService {
      * @return an unexecuted call returning a JSON:API collection document
      */
     @GET(".")
-    Call<JSONAPIDocument<List<Key>>> get(@QueryMap Map<String, String> params);
+    ApiCall<JSONAPIDocument<List<Key>>> get(@QueryMap Map<String, String> params);
     /**
      * Creates a key.
      *
@@ -45,7 +45,7 @@ public interface KeysService {
      * @param document request body in the format required by this operation
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Key>> create(@Body RequestBody document);
+    @POST(".") ApiCall<JSONAPIDocument<Key>> create(@Body ApiRequestBody document);
     /**
      * Creates a key.
      *
@@ -54,5 +54,5 @@ public interface KeysService {
      * @param parameters query parameter names and values to include in the request
      * @return an unexecuted call returning a JSON:API resource document
      */
-    @POST(".") Call<JSONAPIDocument<Key>> create(@Body RequestBody document, @QueryMap Map<String, String> parameters);
+    @POST(".") ApiCall<JSONAPIDocument<Key>> create(@Body ApiRequestBody document, @QueryMap Map<String, String> parameters);
 }
