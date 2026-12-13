@@ -1,9 +1,10 @@
 package org.quelea.planningcenter.auth;
 
 import com.sun.net.httpserver.HttpServer;
-import okhttp3.OkHttpClient;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
 import java.time.Instant;
 import java.util.TimeZone;
 import static org.junit.jupiter.api.Assertions.*;
@@ -39,10 +40,10 @@ class RegressionTest {
             .base("https://example.org/planning-center/")
             .scope("people services")
             .build();
-        okhttp3.HttpUrl url = okhttp3.HttpUrl.get(flow.getBrowserRedirectUrl());
-        assertEquals("example.org", url.host());
-        assertEquals("/planning-center/oauth/authorize", url.encodedPath());
-        assertEquals("people services", url.queryParameter("scope"));
+        URI url = URI.create(flow.getBrowserRedirectUrl());
+        assertEquals("example.org", url.getHost());
+        assertEquals("/planning-center/oauth/authorize", url.getRawPath());
+        assertEquals("people services", TestUrls.queryParameter(url, "scope"));
     }
     @Test void rejectsFailedTokenResponse() throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -54,7 +55,7 @@ class RegressionTest {
         });
         server.start();
         try {
-            TokenClient client = new TokenClient("http://127.0.0.1:" + server.getAddress().getPort() + "/token", new OkHttpClient());
+            TokenClient client = new TokenClient("http://127.0.0.1:" + server.getAddress().getPort() + "/token", HttpClient.newHttpClient());
             assertThrows(java.io.UncheckedIOException.class, () -> client.getNewRefreshToken(new ClientDetails("id", "secret"), new RefreshToken("old")));
         } finally { server.stop(0); }
     }
@@ -66,7 +67,7 @@ class RegressionTest {
         ClientDetails details = new ClientDetails("client", "secret");
         OAuthRedirectFlow normal = OAuthRedirectFlow.builder().clientDetails(details).redirect("http://localhost:1234/").build();
         OAuthRedirectFlow combined = OAuthRedirectFlow.builder().clientDetails(details).redirect("http://localhost:1234/").scope("services people check_ins").build();
-        assertEquals("services", okhttp3.HttpUrl.get(normal.getBrowserRedirectUrl()).queryParameter("scope"));
-        assertEquals("services people check_ins", okhttp3.HttpUrl.get(combined.getBrowserRedirectUrl()).queryParameter("scope"));
+        assertEquals("services", TestUrls.queryParameter(URI.create(normal.getBrowserRedirectUrl()), "scope"));
+        assertEquals("services people check_ins", TestUrls.queryParameter(URI.create(combined.getBrowserRedirectUrl()), "scope"));
     }
 }

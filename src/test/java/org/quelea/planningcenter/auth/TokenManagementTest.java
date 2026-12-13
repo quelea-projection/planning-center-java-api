@@ -1,10 +1,10 @@
 package org.quelea.planningcenter.auth;
 
 import com.sun.net.httpserver.HttpServer;
-import okhttp3.HttpUrl;
-import okhttp3.OkHttpClient;
 import org.junit.jupiter.api.Test;
 import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,7 +21,7 @@ class TokenManagementTest {
             byte[] data = reply.get().getBytes(StandardCharsets.UTF_8); exchange.sendResponseHeaders(200, data.length); exchange.getResponseBody().write(data); exchange.close();
         }); server.start();
         try {
-            TokenManagementClient client = new TokenManagementClient(HttpUrl.get("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), new OkHttpClient());
+            TokenManagementClient client = new TokenManagementClient(URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), HttpClient.newHttpClient());
             TokenIntrospection active = client.introspect(new ClientDetails("id", "secret"), "token");
             assertTrue(active.isActive()); assertEquals("services", active.getScope()); assertEquals(Long.valueOf(100), active.getExpiresAt());
             assertTrue(request.get().contains("token=token")); assertTrue(request.get().contains("client_id=id"));
@@ -39,7 +39,7 @@ class TokenManagementTest {
             byte[] data = "{}".getBytes(StandardCharsets.UTF_8); exchange.sendResponseHeaders(status.get(), data.length); exchange.getResponseBody().write(data); exchange.close();
         }); server.start();
         try {
-            TokenManagementClient client = new TokenManagementClient(HttpUrl.get("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), new OkHttpClient());
+            TokenManagementClient client = new TokenManagementClient(URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/oauth/"), HttpClient.newHttpClient());
             client.revoke(new ClientDetails("id", "secret"), "token", TokenManagementClient.TokenType.REFRESH_TOKEN);
             assertTrue(request.get().contains("token=token")); assertTrue(request.get().contains("token_type_hint=refresh_token"));
             status.set(400);
