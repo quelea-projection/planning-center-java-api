@@ -47,8 +47,22 @@ class RateLimitRetryEdgeTest {
         thread.start();
         try {
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-            while (thread.getState() != Thread.State.TIMED_WAITING && thread.isAlive() && System.nanoTime() < deadline) Thread.yield();
-            assertEquals(Thread.State.TIMED_WAITING, thread.getState());
+            boolean retrySleepStarted = false;
+            while (thread.isAlive() && System.nanoTime() < deadline) {
+                StackTraceElement[] stack = thread.getStackTrace();
+                boolean inSleep = false;
+                boolean inRetry = false;
+                for (StackTraceElement frame : stack) {
+                    inSleep |= frame.getClassName().equals(Thread.class.getName()) && frame.getMethodName().equals("sleep");
+                    inRetry |= frame.getClassName().equals(RateLimitRetry.class.getName()) && frame.getMethodName().equals("execute");
+                }
+                if (inSleep && inRetry) {
+                    retrySleepStarted = true;
+                    break;
+                }
+                Thread.sleep(1);
+            }
+            assertTrue(retrySleepStarted, "retry did not enter its sleep before the deadline");
             thread.interrupt(); thread.join(5000);
             assertFalse(thread.isAlive()); assertTrue(failure.get() instanceof java.io.IOException); assertTrue(interrupted.get()); assertEquals(1, requests.get());
         } finally { thread.interrupt(); thread.join(5000); }

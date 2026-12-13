@@ -1,5 +1,24 @@
 # Release notes
 
+## 0.4.1
+
+Updates runtime dependencies, including Jackson, OkHttp and the JSON:API
+converter, and updates the Lombok and JUnit build dependencies. This addresses
+the known Jackson dependency advisories affecting 0.4.0. Java 21 remains the
+minimum runtime and build version.
+
+The updated versions are Jackson 2.23.0, OkHttp 5.5.1, JSON:API Converter
+0.15, Lombok 1.18.48 and JUnit Jupiter 6.1.3. Retrofit remains at 3.0.0, its
+latest stable release at the time of preparation.
+
+OkHttp 5.5.1 has an [unreviewed certificate-pinning advisory](https://github.com/advisories/GHSA-p22c-cv6w-qc6x)
+with no patched release listed. It concerns configured certificate pins and
+trailing-dot hostnames; this library does not configure certificate pinning.
+Applications using OkHttp separately should assess whether it affects them.
+Applications that explicitly depend on OkHttp 4 should align that dependency
+with OkHttp 5.5.1: the OkHttp 4 and 5 JVM artifacts use different Maven
+coordinates but contain classes in the same packages.
+
 ## 0.4.0
 
 This release expands the Planning Center Services client with many additional
