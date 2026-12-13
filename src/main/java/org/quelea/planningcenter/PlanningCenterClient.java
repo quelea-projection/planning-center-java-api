@@ -74,6 +74,7 @@ import org.quelea.planningcenter.model.services.TimePreferenceOption;
 import org.quelea.planningcenter.path.services.OrganizationPath;
 import org.quelea.planningcenter.util.ApiClientUtil;
 import java.io.IOException;
+import java.time.Duration;
 
 import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES;
 
@@ -93,43 +94,84 @@ import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKN
  */
 public class PlanningCenterClient {
 
+    private static final Duration DEFAULT_REQUEST_TIMEOUT = Duration.ofSeconds(30);
     private final ApiClient client;
 
     /**
-     * Creates a client using an OAuth token that can refresh as needed.
+     * Creates a client using an OAuth token that can refresh as needed. API
+     * HTTP exchanges time out after 30 seconds by default.
      * @param authToken OAuth credentials and refresh-token state
      */
     public PlanningCenterClient(AuthToken authToken) {
-        this(authToken, "https://api.planningcenteronline.com/");
+        this(authToken, DEFAULT_REQUEST_TIMEOUT);
+    }
+
+    /**
+     * Creates an OAuth client with a timeout for each API HTTP exchange.
+     * The timeout includes the response body. OAuth token exchanges have their
+     * own timeout; this setting does not limit token refresh or retry delays.
+     *
+     * @param authToken OAuth credentials and refresh-token state
+     * @param timeout maximum duration of each API HTTP exchange
+     * @throws NullPointerException if timeout is null
+     * @throws IllegalArgumentException if timeout is zero or negative
+     */
+    public PlanningCenterClient(AuthToken authToken, Duration timeout) {
+        this(authToken, "https://api.planningcenteronline.com/", timeout);
     }
 
     PlanningCenterClient(AuthToken authToken, String baseUrl) {
-        this(() -> "Bearer " + authToken.getCurrentAccessToken().orElse("0"), baseUrl);
+        this(authToken, baseUrl, DEFAULT_REQUEST_TIMEOUT);
+    }
+
+    PlanningCenterClient(AuthToken authToken, String baseUrl, Duration timeout) {
+        this(() -> "Bearer " + authToken.getCurrentAccessToken().orElse("0"), baseUrl, timeout);
     }
 
     /**
      * Creates a client authenticated as the owner of a personal access token.
+     * API HTTP exchanges time out after 30 seconds by default.
      * @param clientId personal access token application ID
      * @param secret personal access token secret
      * @return an authenticated client
      * @throws NullPointerException if either credential is null
      */
     public static PlanningCenterClient withPersonalAccessToken(String clientId, String secret) {
-        return withPersonalAccessToken(clientId, secret, "https://api.planningcenteronline.com/");
+        return withPersonalAccessToken(clientId, secret, DEFAULT_REQUEST_TIMEOUT);
+    }
+
+    /**
+     * Creates a personal-access-token client with a timeout for each API HTTP
+     * exchange, including the response body. Retry delays are not included.
+     *
+     * @param clientId personal access token application ID
+     * @param secret personal access token secret
+     * @param timeout maximum duration of each API HTTP exchange
+     * @return an authenticated client
+     * @throws NullPointerException if a credential or timeout is null
+     * @throws IllegalArgumentException if timeout is zero or negative
+     */
+    public static PlanningCenterClient withPersonalAccessToken(String clientId, String secret, Duration timeout) {
+        return withPersonalAccessToken(clientId, secret, "https://api.planningcenteronline.com/", timeout);
     }
 
     static PlanningCenterClient withPersonalAccessToken(String clientId, String secret, String baseUrl) {
+        return withPersonalAccessToken(clientId, secret, baseUrl, DEFAULT_REQUEST_TIMEOUT);
+    }
+
+    static PlanningCenterClient withPersonalAccessToken(String clientId, String secret, String baseUrl, Duration timeout) {
         String credentials = java.util.Objects.requireNonNull(clientId, "clientId") + ":"
                 + java.util.Objects.requireNonNull(secret, "secret");
         String authorization = "Basic " + java.util.Base64.getEncoder().encodeToString(
                 credentials.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1));
-        return new PlanningCenterClient(() -> authorization, baseUrl);
+        return new PlanningCenterClient(() -> authorization, baseUrl, timeout);
     }
 
-    private PlanningCenterClient(java.util.function.Supplier<String> authorization, String baseUrl) {
+    private PlanningCenterClient(java.util.function.Supplier<String> authorization, String baseUrl, Duration timeout) {
         client = new ApiClient.Builder()
                 .baseUrl(baseUrl)
                 .authorization(authorization)
+                .timeout(timeout)
                 .converter(new ResourceConverter(
                         new ObjectMapper()
                                 .registerModule(new JavaTimeModule())

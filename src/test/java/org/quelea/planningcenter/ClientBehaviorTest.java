@@ -3,13 +3,55 @@ package org.quelea.planningcenter;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 import org.quelea.planningcenter.auth.*;
+import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ClientBehaviorTest {
+    @Test void customTimeoutStopsAnUnresponsiveApiExchange() throws Exception {
+        CountDownLatch requestReceived = new CountDownLatch(1);
+        CountDownLatch releaseResponse = new CountDownLatch(1);
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            requestReceived.countDown();
+            try {
+                releaseResponse.await(10, TimeUnit.SECONDS);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            } finally {
+                exchange.close();
+            }
+        });
+        server.start();
+        try {
+            String baseUrl = "http://127.0.0.1:" + server.getAddress().getPort() + "/";
+            PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken(
+                    "id", "secret", baseUrl, Duration.ofSeconds(1));
+            assertTimeoutPreemptively(Duration.ofSeconds(4), () ->
+                    assertThrows(IOException.class, () -> client.services().api().get().execute()));
+            assertEquals(0, requestReceived.getCount(), "the server received the request");
+        } finally {
+            releaseResponse.countDown();
+            server.stop(0);
+        }
+    }
+
+    @Test void configuredTimeoutMustBePositiveForBothAuthenticationMethods() {
+        AuthToken token = new AuthToken(new ClientDetails("id", "secret"), new RefreshToken("refresh"));
+        assertThrows(NullPointerException.class, () -> new PlanningCenterClient(token, (Duration) null));
+        assertThrows(IllegalArgumentException.class, () -> new PlanningCenterClient(token, Duration.ZERO));
+        assertThrows(IllegalArgumentException.class, () -> new PlanningCenterClient(token, Duration.ofSeconds(-1)));
+        assertThrows(NullPointerException.class, () -> PlanningCenterClient.withPersonalAccessToken("id", "secret", (Duration) null));
+        assertThrows(IllegalArgumentException.class, () -> PlanningCenterClient.withPersonalAccessToken("id", "secret", Duration.ZERO));
+        assertThrows(IllegalArgumentException.class, () -> PlanningCenterClient.withPersonalAccessToken("id", "secret", Duration.ofSeconds(-1)));
+    }
+
     @Test void pathIdentifiersAreEncodedAsSingleSegments() {
         PlanningCenterClient client = PlanningCenterClient.withPersonalAccessToken("id", "secret");
         String path = client.services().song("a/b?x=# %")

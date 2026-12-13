@@ -6,8 +6,8 @@ and JSON:API types. Java 21 remains the minimum. Recompile your application and
 any libraries that use the Planning Center client after updating; 0.4.1
 bytecode that references the old types is not binary compatible.
 
-These notes describe the 0.5.0 API under development. Do not switch the Maven
-or Gradle dependency to 0.5.0 until that version has been published.
+These notes describe the 0.5.0 API. Check that the version has been published
+before switching a Maven or Gradle dependency to it.
 
 ## Replace HTTP and document types
 
@@ -128,6 +128,13 @@ forwarded to a redirect target. API calls retain credentials for same-origin
 redirects. Cross-origin GET and HEAD redirects are followed without credentials;
 redirects that would forward a body across origins and HTTPS-to-HTTP downgrades
 are rejected.
+
+API HTTP exchanges have a default timeout of 30 seconds, including reading the
+response body. To use a different positive duration, pass it as the final
+argument to `new PlanningCenterClient(authToken, timeout)` or
+`PlanningCenterClient.withPersonalAccessToken(clientId, secret, timeout)`.
+The timeout applies to each HTTP exchange, not to retry delays or OAuth token
+exchanges, which have their own timeout.
 
 The migration is tested with local fixtures. It has not been verified end to
 end against a live Planning Center account; the documented Services contract

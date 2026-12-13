@@ -8,11 +8,14 @@ import java.lang.reflect.Type;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 import java.util.zip.GZIPInputStream;
@@ -42,6 +45,8 @@ public final class ApiCall<T> implements Cloneable {
 
     /**
      * Executes this call synchronously.
+     * The configured timeout applies separately to each HTTP exchange, including
+     * receipt of its full response body, when redirects are followed.
      * @return HTTP response; check its status before using the body
      * @throws IOException on transport, cancellation or decoding failure
      * @throws IllegalStateException if this call was already executed
@@ -107,7 +112,14 @@ public final class ApiCall<T> implements Cloneable {
             try {
                 inFlight=client.sendAsync(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
                 if (canceled) inFlight.cancel(true);
-                raw=inFlight.get();
+                // HttpRequest's timeout may finish once headers arrive; wait for the
+                // entire buffered body with the same per-exchange time limit.
+                raw=inFlight.get(timeoutNanos(timeout), TimeUnit.NANOSECONDS);
+            } catch (TimeoutException ex) {
+                if (inFlight != null) inFlight.cancel(true);
+                HttpTimeoutException failure = new HttpTimeoutException("HTTP request timed out after " + timeout);
+                failure.initCause(ex);
+                throw failure;
             } catch (InterruptedException ex) {
                 if (inFlight != null) inFlight.cancel(true);
                 Thread.currentThread().interrupt();
@@ -126,7 +138,10 @@ public final class ApiCall<T> implements Cloneable {
                 ApiUrl next=current.url().resolve(location);
                 if (next == null || !next.username().isEmpty() || !next.password().isEmpty()) throw new IOException("Invalid redirect URL");
                 String method=current.method(); ApiRequestBody nextBody=current.body();
-                if (status == 303 || ((status==301 || status==302) && !method.equals("GET") && !method.equals("HEAD"))) {
+                if (status == 303) {
+                    if (!method.equals("HEAD")) method="GET";
+                    nextBody=null;
+                } else if ((status==301 || status==302) && !method.equals("GET") && !method.equals("HEAD")) {
                     method="GET"; nextBody=null;
                 }
                 if (!sameOrigin(current.url(),next)) {
@@ -152,6 +167,11 @@ public final class ApiCall<T> implements Cloneable {
             T decoded = decode(responseBody,status,headers.get("Content-Type"));
             return new ApiResponse<>(decoded,null,headers,response);
         }
+    }
+
+    private static long timeoutNanos(Duration timeout) {
+        try { return timeout.toNanos(); }
+        catch (ArithmeticException ex) { return Long.MAX_VALUE; }
     }
 
     private static boolean sameOrigin(ApiUrl first, ApiUrl second) {

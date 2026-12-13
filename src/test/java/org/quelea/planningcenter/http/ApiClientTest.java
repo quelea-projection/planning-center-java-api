@@ -4,6 +4,7 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.ByteArrayOutputStream;
 import java.net.InetSocketAddress;
+import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
@@ -88,6 +89,30 @@ class ApiClientTest {
             ApiResponse<ApiResponseBody> response = client.rawCall("GET", client.baseUrl().resolve("start"), null).execute();
             assertEquals("ok", response.body().string()); assertEquals("Bearer test", authorization.get());
             assertEquals("/done", response.raw().request().url().encodedPath());
+        } finally { server.stop(0); }
+    }
+
+    @Test void headRemainsHeadAfterSeeOtherRedirect() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        AtomicReference<String> redirectedMethod = new AtomicReference<>();
+        server.createContext("/start", exchange -> {
+            exchange.getResponseHeaders().add("Location", "/done");
+            exchange.sendResponseHeaders(303, -1);
+            exchange.close();
+        });
+        server.createContext("/done", exchange -> {
+            redirectedMethod.set(exchange.getRequestMethod());
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            ApiClient client = new ApiClient.Builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/").build();
+            try (ApiResponse<ApiResponseBody> response = client.rawCall("HEAD", client.baseUrl().resolve("start"), null).execute()) {
+                assertEquals(200, response.code());
+                assertEquals("HEAD", redirectedMethod.get());
+                assertEquals("HEAD", response.raw().request().method());
+            }
         } finally { server.stop(0); }
     }
 
@@ -198,6 +223,41 @@ class ApiClientTest {
             ApiClient client = new ApiClient.Builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/")
                     .timeout(Duration.ofMillis(250)).build();
             assertThrows(IOException.class, () -> client.rawCall("GET", client.baseUrl(), null).execute());
+        } finally { release.countDown(); server.stop(0); }
+    }
+
+    @Test void requestTimeoutIncludesAStalledResponseBody() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        CountDownLatch bodyStarted = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        server.createContext("/", exchange -> {
+            try {
+                exchange.sendResponseHeaders(200, 100);
+                exchange.getResponseBody().write('x');
+                exchange.getResponseBody().flush();
+                bodyStarted.countDown();
+                release.await(10, TimeUnit.SECONDS);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            } finally { exchange.close(); }
+        });
+        server.start();
+        try {
+            ApiClient client = new ApiClient.Builder().baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/")
+                    .timeout(Duration.ofSeconds(1)).build();
+            ApiCall<ApiResponseBody> call = client.rawCall("GET", client.baseUrl(), null);
+            CompletableFuture<Throwable> result = new CompletableFuture<>();
+            call.enqueue(new ApiCallback<>() {
+                @Override public void onResponse(ApiCall<ApiResponseBody> c, ApiResponse<ApiResponseBody> response) {
+                    result.completeExceptionally(new AssertionError("Stalled response completed"));
+                }
+                @Override public void onFailure(ApiCall<ApiResponseBody> c, Throwable failure) { result.complete(failure); }
+            });
+            assertTrue(bodyStarted.await(5, TimeUnit.SECONDS), "server did not start the response body");
+            Throwable failure = result.get(4, TimeUnit.SECONDS);
+            assertInstanceOf(HttpTimeoutException.class, failure);
+            assertTrue(failure.getMessage().contains("timed out"));
+            assertFalse(call.isCanceled(), "timeout is distinct from explicit cancellation");
         } finally { release.countDown(); server.stop(0); }
     }
 }
