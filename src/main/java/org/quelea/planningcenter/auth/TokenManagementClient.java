@@ -2,10 +2,10 @@ package org.quelea.planningcenter.auth;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
 /** OAuth token management operations. */
 public class TokenManagementClient {
@@ -13,6 +13,7 @@ public class TokenManagementClient {
             .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     private final URI base;
     private final HttpClient client;
+    private final Duration requestTimeout;
 
     /** Creates a client for Planning Center's OAuth management endpoints. */
     public TokenManagementClient() {
@@ -20,8 +21,13 @@ public class TokenManagementClient {
     }
 
     TokenManagementClient(URI base, HttpClient client) {
+        this(base, client, AuthHttp.REQUEST_TIMEOUT);
+    }
+
+    TokenManagementClient(URI base, HttpClient client, Duration requestTimeout) {
         this.base = base;
         this.client = client;
+        this.requestTimeout = requestTimeout;
     }
 
     /** Token kind supplied as a hint to the revocation endpoint. */
@@ -44,10 +50,8 @@ public class TokenManagementClient {
     public void revoke(ClientDetails credentials, String token, TokenType type) throws IOException {
         String form = AuthHttp.form("token", token, "token_type_hint", java.util.Objects.requireNonNull(type, "type").hint,
                 "client_id", credentials.getClientId(), "client_secret", credentials.getClientSecret());
-        HttpResponse<InputStream> response = AuthHttp.post(client, base.resolve("revoke"), form);
-        try (InputStream body = response.body()) {
-            if (!AuthHttp.successful(response.statusCode())) throw new IOException("Token revocation failed with HTTP " + response.statusCode());
-        }
+        HttpResponse<byte[]> response = AuthHttp.post(client, base.resolve("revoke"), form, requestTimeout);
+        if (!AuthHttp.successful(response.statusCode())) throw new IOException("Token revocation failed with HTTP " + response.statusCode());
     }
 
     /**
@@ -59,12 +63,10 @@ public class TokenManagementClient {
      */
     public TokenIntrospection introspect(ClientDetails credentials, String token) throws IOException {
         String form = AuthHttp.form("token", token, "client_id", credentials.getClientId(), "client_secret", credentials.getClientSecret());
-        HttpResponse<InputStream> response = AuthHttp.post(client, base.resolve("introspect"), form);
-        try (InputStream body = response.body()) {
-            if (!AuthHttp.successful(response.statusCode()) || body == null) {
-                throw new IOException("Token introspection failed with HTTP " + response.statusCode());
-            }
-            return MAPPER.readValue(body, TokenIntrospection.class);
+        HttpResponse<byte[]> response = AuthHttp.post(client, base.resolve("introspect"), form, requestTimeout);
+        if (!AuthHttp.successful(response.statusCode()) || response.body() == null) {
+            throw new IOException("Token introspection failed with HTTP " + response.statusCode());
         }
+        return MAPPER.readValue(response.body(), TokenIntrospection.class);
     }
 }

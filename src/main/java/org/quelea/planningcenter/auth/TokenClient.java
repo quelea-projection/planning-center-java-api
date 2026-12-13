@@ -3,11 +3,11 @@ package org.quelea.planningcenter.auth;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
 import static com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES;
 
@@ -16,6 +16,7 @@ public class TokenClient {
 
     private final String tokenUrl;
     private final HttpClient client;
+    private final Duration requestTimeout;
 
     /** Creates a client for Planning Center's token endpoint. */
     public TokenClient() {
@@ -23,8 +24,13 @@ public class TokenClient {
     }
 
     TokenClient(String tokenUrl, HttpClient client) {
+        this(tokenUrl, client, AuthHttp.REQUEST_TIMEOUT);
+    }
+
+    TokenClient(String tokenUrl, HttpClient client, Duration requestTimeout) {
         this.tokenUrl = tokenUrl;
         this.client = client;
+        this.requestTimeout = requestTimeout;
     }
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
@@ -74,17 +80,15 @@ public class TokenClient {
 
     private RefreshToken makeRequest(String formBody) {
         try {
-            HttpResponse<InputStream> response = AuthHttp.post(client, URI.create(tokenUrl), formBody);
-            try (InputStream body = response.body()) {
-                if (!AuthHttp.successful(response.statusCode()) || body == null) {
-                    throw new IOException("Token request failed with HTTP " + response.statusCode());
-                }
-                RefreshToken result = OBJECT_MAPPER.readValue(body, RefreshToken.class);
-                if (result.getAccessToken() == null || result.getRefreshToken() == null || result.getExpiresInSeconds() <= 0) {
-                    throw new IOException("Token response is missing required fields");
-                }
-                return result;
+            HttpResponse<byte[]> response = AuthHttp.post(client, URI.create(tokenUrl), formBody, requestTimeout);
+            if (!AuthHttp.successful(response.statusCode()) || response.body() == null) {
+                throw new IOException("Token request failed with HTTP " + response.statusCode());
             }
+            RefreshToken result = OBJECT_MAPPER.readValue(response.body(), RefreshToken.class);
+            if (result.getAccessToken() == null || result.getRefreshToken() == null || result.getExpiresInSeconds() <= 0) {
+                throw new IOException("Token response is missing required fields");
+            }
+            return result;
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }
